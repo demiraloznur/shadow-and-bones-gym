@@ -562,12 +562,132 @@
   }
 }
 
-/* ---------- Geçici footer ---------- */
+/* ---------- 7. İLETİŞİM ---------- */
+.contact {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-l);
+  padding: 6rem var(--gutter);
+}
+
+.contact__info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-m);
+}
+.contact__lede {
+  max-width: 36ch;
+  color: var(--color-text-muted);
+}
+
+.contact__details {
+  display: grid;
+  gap: var(--space-m);
+  margin: var(--space-m) 0 0;
+}
+.contact__details dt {
+  color: var(--color-accent);
+  font-size: var(--fs-eyebrow);
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+.contact__details dd {
+  margin: 0.25rem 0 0;
+}
+
+.contact-form {
+  display: grid;
+  gap: var(--space-m);
+  align-content: start;
+  padding: var(--space-l) var(--space-m);
+  background: var(--color-surface);
+  border: 1px solid rgb(255 255 255 / 0.08);
+}
+
+.field {
+  display: grid;
+  gap: 0.4rem;
+}
+.field label {
+  font-size: var(--fs-small);
+  font-weight: 600;
+}
+.field__optional {
+  color: var(--color-text-muted);
+  font-weight: 400;
+}
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  padding: 0.8em 0.9em;
+  border: 1px solid rgb(255 255 255 / 0.25);
+  border-radius: var(--radius);
+  background: var(--color-bg);
+  color: var(--color-text);
+  font: inherit;
+}
+.field textarea {
+  resize: vertical;
+}
+/* Odakta çerçeve vurgu rengine döner (genel :focus-visible halkasına ek olarak) */
+.field input:focus-visible,
+.field select:focus-visible,
+.field textarea:focus-visible {
+  border-color: var(--color-accent);
+}
+
+.contact-form .button {
+  justify-self: start;
+  border: 0;
+  cursor: pointer;
+  font-family: inherit;
+}
+.contact-form__status {
+  color: var(--color-accent);
+  font-weight: 600;
+}
+.contact-form__status:empty {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .contact {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-l) clamp(2rem, 6vw, 6rem);
+  }
+  .contact-form {
+    padding: var(--space-l);
+  }
+}
+
+/* ---------- Footer ---------- */
 .site-footer {
-  padding: var(--space-l) var(--gutter);
+  display: grid;
+  gap: var(--space-m);
+  /* Alt boşluk: sabit "Başa dön" butonu footer metninin üstüne binmesin */
+  padding: var(--space-l) var(--gutter) 6rem;
+  border-top: 1px solid rgb(255 255 255 / 0.08);
   color: var(--color-text-muted);
   font-size: var(--fs-small);
-  border-top: 1px solid var(--color-surface);
+}
+.site-footer__brand {
+  color: var(--color-text);
+  font-family: var(--font-display);
+  font-weight: var(--fw-display);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.site-footer__brand span {
+  color: var(--color-accent);
+}
+@media (min-width: 768px) {
+  .site-footer {
+    grid-template-columns: auto 1fr;
+    align-items: start;
+    gap: var(--space-l);
+  }
 }
 
 /* ---------- Mobil (768px altı — config.js BREAKPOINT_MD) ---------- */
@@ -579,5 +699,65 @@
   .philosophy__stage {
     min-height: auto;
     padding-block: 6rem;
+  }
+}
+
+/* ---------- Başa dön (sabit buton) ---------- */
+.back-to-top {
+  position: fixed;
+  right: clamp(1rem, 3vw, 2rem);
+  bottom: clamp(1rem, 3vw, 2rem);
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 50%;
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.45);
+  /* Gizli hal: görünmez, tıklanamaz ve Tab sırasından çıkar */
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(1rem);
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease,
+    visibility 0s linear 0.3s,
+    background-color 0.2s ease;
+}
+.back-to-top.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease,
+    visibility 0s,
+    background-color 0.2s ease;
+}
+.back-to-top:hover {
+  background: var(--color-text);
+}
+.back-to-top svg {
+  transition: transform 0.2s ease;
+}
+.back-to-top:hover svg {
+  transform: translateY(-2px);
+}
+
+@media (max-width: 767px) {
+  .back-to-top {
+    width: 3rem;
+    height: 3rem;
+  }
+}
+
+/* Hareket azaltılmışsa: belirme ve ok kayması anında olur */
+@media (prefers-reduced-motion: reduce) {
+  .back-to-top,
+  .back-to-top.is-visible,
+  .back-to-top svg {
+    transition: none;
   }
 }

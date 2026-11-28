@@ -7,8 +7,19 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { LENIS } from '../config.js';
 
+// Aktif Lenis örneği (reduced-motion'da null kalır). Başa dön butonu kullanır.
+let activeLenis = null;
+
+// Sayfanın en üstüne kaydırır: Lenis varsa onun üzerinden (yumuşak),
+// yoksa tarayıcının kendi kaydırmasıyla (reduced-motion'da anında).
+export function scrollToTop() {
+  if (activeLenis) activeLenis.scrollTo(0);
+  else window.scrollTo({ top: 0 });
+}
+
 export function initSmoothScroll() {
   const lenis = new Lenis({ lerp: LENIS.lerp, anchors: true, autoRaf: false });
+  activeLenis = lenis;
 
   // Lenis her kaydırdığında ScrollTrigger konumları güncellesin
   lenis.on('scroll', ScrollTrigger.update);
@@ -24,5 +35,6 @@ export function initSmoothScroll() {
     gsap.ticker.remove(tick);
     gsap.ticker.lagSmoothing(500, 33);
     lenis.destroy();
+    activeLenis = null;
   };
 }

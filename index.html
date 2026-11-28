@@ -301,7 +301,7 @@
               <span class="plan-card__period">/ ay</span>
             </p>
             <ul class="plan-card__features">
-              <li>Salon kullanımı, her gün 06:00–23:00</li>
+              <li>Salon kullanımı, tüm açık saatlerde</li>
               <li>Soyunma odası ve duş</li>
               <li>İlk ölçüm ve antrenman planı</li>
             </ul>
@@ -337,13 +337,76 @@
         </ul>
         <p class="membership__note">Fiyatlar örnektir. Tüm planlar aylık, taahhütsüz.</p>
       </section>
+
+      <!-- 7. İLETİŞİM -->
+      <section class="contact" id="iletisim" aria-labelledby="contact-title">
+        <div class="contact__info">
+          <h2 id="contact-title" class="eyebrow">İletişim</h2>
+          <p class="section-statement">İlk dersin bizden.</p>
+          <p class="contact__lede">Formu doldur, deneme dersi için seni arayalım. Ya da doğrudan uğra.</p>
+
+          <dl class="contact__details">
+            <div>
+              <dt>Adres</dt>
+              <dd>Atölye Sokak No: 7<br />Kadıköy, İstanbul</dd>
+            </div>
+            <div>
+              <dt>Çalışma saatleri</dt>
+              <dd>Hafta içi 06:00–23:00<br />Hafta sonu 08:00–22:00</dd>
+            </div>
+            <div>
+              <dt>E-posta</dt>
+              <!-- .example alan adı ayrılmış bir test alan adıdır; gerçek bir adrese gitmez -->
+              <dd>merhaba@shadowandbones.example</dd>
+            </div>
+          </dl>
+        </div>
+
+        <!-- Demo form: hiçbir yere gönderilmez; submit'te bilgilendirme mesajı gösterilir -->
+        <form class="contact-form">
+          <div class="field">
+            <label for="cf-name">Ad soyad</label>
+            <input id="cf-name" name="name" type="text" autocomplete="name" required />
+          </div>
+          <div class="field">
+            <label for="cf-email">E-posta</label>
+            <input id="cf-email" name="email" type="email" autocomplete="email" required />
+          </div>
+          <div class="field">
+            <label for="cf-program">İlgilendiğin program</label>
+            <select id="cf-program" name="program">
+              <option>Henüz karar vermedim</option>
+              <option>Güç</option>
+              <option>Kardiyo</option>
+              <option>Boks</option>
+              <option>Yoga / Esneme</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="cf-message">Mesaj <span class="field__optional">(isteğe bağlı)</span></label>
+            <textarea id="cf-message" name="message" rows="4"></textarea>
+          </div>
+          <button class="button" type="submit">Gönder</button>
+          <p class="contact-form__status" role="status" aria-live="polite"></p>
+        </form>
+      </section>
     </main>
 
-    <!-- Geçici footer: 7. bölümde iletişimle birlikte tamamlanacak -->
     <footer class="site-footer">
-      <p>Shadow and Bones Gym hayali bir markadır; bu site bir portfolyo projesidir.</p>
-      <p>Fotoğraflar: Unsplash ve Pexels</p>
+      <p class="site-footer__brand">Shadow and Bones <span>Gym</span></p>
+      <div class="site-footer__notes">
+        <!-- Bu not kaldırılmamalı: sitenin gerçek bir işletme olmadığını belirtir -->
+        <p>Shadow and Bones Gym hayali bir markadır; bu site bir portfolyo projesidir.</p>
+        <p>Fotoğraflar: Unsplash ve Pexels</p>
+      </div>
     </footer>
+
+    <!-- Sağ altta sabit "Başa dön" butonu; hero geçilince görünür (src/lib/back-to-top.js) -->
+    <a class="back-to-top" href="#" aria-label="Başa dön">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
+        <path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </a>
 
     <script type="module" src="/src/main.js"></script>
   </body>

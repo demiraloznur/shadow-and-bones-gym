@@ -13,6 +13,8 @@ import { SplitText } from 'gsap/SplitText';
 
 import { MEDIA } from './config.js';
 import { initMediaPlaceholders, resolveOptionalImages } from './lib/media.js';
+import { initContactForm } from './lib/contact-form.js';
+import { initBackToTop } from './lib/back-to-top.js';
 import { initSmoothScroll } from './lib/smooth-scroll.js';
 import { initHero } from './animations/hero.js';
 import { initPhilosophy } from './animations/philosophy.js';
@@ -25,6 +27,9 @@ gsap.registerPlugin(ScrollTrigger, SplitText);
 
 async function start() {
   initMediaPlaceholders();
+  // Form animasyondan bağımsız: reduced-motion'da da çalışmalı
+  initContactForm();
+  initBackToTop();
 
   // Harf bölme font yüklenmeden yapılırsa ölçüler kayar; sporcu görselinin
   // var olup olmadığı da parallax kurulmadan önce bilinmeli.
