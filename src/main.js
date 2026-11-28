@@ -18,6 +18,7 @@ import { initHero } from './animations/hero.js';
 import { initPhilosophy } from './animations/philosophy.js';
 import { initPrograms } from './animations/programs.js';
 import { initSteps } from './animations/steps.js';
+import { initCoaches } from './animations/coaches.js';
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
 
@@ -39,7 +40,13 @@ async function start() {
     const destroyScroll = initSmoothScroll();
     const flags = { isDesktop: desktop };
 
-    const cleanups = [initHero(flags), initPhilosophy(flags), initPrograms(flags), initSteps(flags)];
+    const cleanups = [
+      initHero(flags),
+      initPhilosophy(flags),
+      initPrograms(flags),
+      initSteps(flags),
+      initCoaches(flags),
+    ];
 
     return () => {
       cleanups.forEach((fn) => fn && fn());

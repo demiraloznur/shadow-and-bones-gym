@@ -38,6 +38,14 @@ export const STEPS = {
   fadeTo: 0.5, // ve görünür opaklığı (karartma katmanıyla, bkz. steps.js)
 };
 
+export const COACHES = {
+  rise: 60, // kartın aşağıdan yükseldiği mesafe (px)
+  duration: 1.1,
+  stagger: 0.15, // kartlar arası gecikme (saniye)
+  ease: 'power3.out',
+  start: 'top 85%', // kart ekranın %85'ine geldiğinde başlar
+};
+
 export const LENIS = {
   lerp: 0.1, // 0-1: küçüldükçe daha yumuşak/yavaş
 };
