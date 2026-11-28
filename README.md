@@ -70,14 +70,23 @@ src/
 
 ## Neler öğrendim
 
-- **Lenis ile ScrollTrigger'ı senkronlamak:** Lenis'i kendi döngüsü yerine `gsap.ticker`'a bağlamak, yumuşak kaydırma ile scrub animasyonlarının aynı karede hesaplanmasını sağladı.
-- **`gsap.matchMedia()` ile responsive animasyon:** Masaüstü, mobil ve reduced-motion için ayrı bağlamlar kurmak; pencere daralınca ya da sistem ayarı değişince her şeyin kendiliğinden geri alınması.
-- **Yatay kaydırma içinde parallax:** `containerAnimation` ile kart içindeki görseli dikey kaydırmaya değil, yatay şeridin hareketine bağlamak.
-- **Pin yerine sticky:** Üst üste binen kartlarda CSS `position: sticky` daha sade ve sağlam çıktı. Kartı yarı saydam yapmak alttaki kartın yazısını gösterdiği için soldurmayı ayrı bir karartma katmanıyla yaptım.
-- **clip-path yerine transform maske:** Dış katmanı yukarı, görseli ters yönde kaydırarak aynı "alttan açılma" etkisini yalnızca transform ile elde etmek.
-- **Türkçe tipografi:** Büyük harfte Ç/Ş çengelleri ve İ noktaları satırlar arasına girdiği için font seçimini, satır aralığını ve optik boşlukları buna göre ayarlamak.
-- **Fotoğraf üstünde kontrast:** Metnin arkasındaki pikselleri ölçüp en kötü noktada 4.5:1'i sağlayacak kadar karartma katmanı eklemek.
-- **GitHub Pages'e yayın:** Alt yolda çalışan bir site için Vite `base` ayarı ve GitHub Actions ile otomatik yayın.
+- **Lenis ile ScrollTrigger'ı senkronlamak:** Lenis'i kendi döngüsünde bırakınca yumuşak kaydırma ile scrub animasyonları arasında küçük kaymalar oluyordu. Lenis'i `gsap.ticker`'a bağlayınca ikisi aynı karede hesaplanmaya başladı.
+- **`gsap.matchMedia()` ile responsive animasyon:** Masaüstü, mobil ve reduced-motion için üç ayrı bağlam kurdum. Pencereyi daralttığımda ya da sistem ayarını değiştirdiğimde her şeyin kendiliğinden geri alınması, temizleme kodunu elle yazmaktan çok daha güvenli oldu.
+- **Yatay kaydırma içinde parallax:** Kart içindeki görseli dikey kaydırmaya değil, yatay şeridin hareketine bağlamak için `containerAnimation` kullandım. Kaydırma mesafesini pencere genişliğiyle değil, kaydırma çubuğu hariç görünür alanla ölçmem gerektiğini de son kartın birkaç piksel taşmasından öğrendim.
+- **Pin yerine sticky:** Üst üste binen kartlarda üç ayrı pin yerine CSS `position: sticky` kullandım; daha sade ve sağlam çıktı. Alttaki kartı yarı saydam yapınca yazısı üstteki kartın içinden görünüyordu. Bu yüzden kartın kendi opaklığını değil, üstündeki koyu bir katmanın opaklığını değiştirdim.
+- **clip-path yerine transform maske:** Antrenör fotoğraflarının "alttan açılma" efektinde dış katmanı yukarı, görseli ters yönde kaydırdım. Görüntü aynı kaldı ama animasyon yalnızca transform ile yapıldı.
+- **Fotoğraf üstünde kontrast:** Gözle "okunuyor" demek yetmedi. Başlığın arkasındaki pikselleri ölçtüm, en kötü noktanın 1.7:1'e düştüğünü gördüm ve 4.5:1'i sağlayacak kadar karartma katmanı ekledim.
+- **GitHub Pages'e yayın:** Site alt yolda çalıştığı için Vite'ın `base` ayarını yalnızca derlemede kullandım. Yayını da GitHub Actions ile otomatik hale getirdim.
+
+## En çok zorlandığım kısım: Türkçe büyük harf tipografisi
+
+Beni en çok uğraştıran animasyonlar değil, büyük harfli Türkçe başlıklar oldu.
+
+İlk tercihim dar ve iri bir başlık fontuydu (Anton). Ama "GÜÇ" kelimesindeki Ç'nin çengeli alt satırdaki "BURADA"nın içine giriyordu. Daha yumuşak bir fonta (Manrope) geçtim; bu kez çengel uzun ve kıvrık durdu, "DİSİPLİN"deki İ'nin noktasına değdi. Archivo'yu denedim, sonunda sitenin tamamında Instrument Sans'ta karar kıldım. Her seferinde fontları yan yana koyup sadece Ç, Ş ve İ harflerine bakarak karşılaştırdım.
+
+Font değişince asıl sorun ortaya çıktı: "Güç. / Disiplin. / Topluluk." satırlarının arası eşit görünmüyordu. Satır kutularını ölçtüğümde üçü de tam olarak aynı yükseklikteydi (156px). Fark, Ç'nin çengeli ile İ'nin noktalarının yalnızca ilk iki satırın arasına girmesinden kaynaklanıyordu. Matematiksel olarak eşit olan boşluk, gözle eşit görünmüyordu.
+
+Çözüm olarak satır aralığını daralttım ve sadece aksanlı satırın altına küçük bir optik boşluk ekledim (`philosophy__line--optical-gap`). Buradan çıkardığım ders: Türkçe metinle çalışırken font seçimini ve satır aralığını İngilizce örnek metinle değil, Ç, Ş, Ğ ve İ içeren gerçek başlıklarla test etmek gerekiyor.
 
 ## Görseller
 
