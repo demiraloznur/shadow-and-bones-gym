@@ -27,6 +27,12 @@ export const PHILOSOPHY = {
   dimOpacity: 0.15,
 };
 
+export const PROGRAMS = {
+  // Kart içi görselin yatay kayması (xPercent, ±). Görsel kartın %120'si
+  // genişliğinde olduğu için ±7 güvenli; daha büyüğü kenar boşluğu gösterir.
+  innerShift: 7,
+};
+
 export const LENIS = {
   lerp: 0.1, // 0-1: küçüldükçe daha yumuşak/yavaş
 };

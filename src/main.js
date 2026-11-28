@@ -17,6 +17,7 @@ import { initMediaPlaceholders, resolveOptionalImages } from './lib/media.js';
 import { initSmoothScroll } from './lib/smooth-scroll.js';
 import { initHero } from './animations/hero.js';
 import { initPhilosophy } from './animations/philosophy.js';
+import { initPrograms } from './animations/programs.js';
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
 
@@ -38,7 +39,7 @@ async function start() {
     const destroyScroll = initSmoothScroll();
     const flags = { isDesktop: desktop };
 
-    const cleanups = [initHero(flags), initPhilosophy(flags)];
+    const cleanups = [initHero(flags), initPhilosophy(flags), initPrograms(flags)];
 
     return () => {
       cleanups.forEach((fn) => fn && fn());

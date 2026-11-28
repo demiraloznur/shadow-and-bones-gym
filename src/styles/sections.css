@@ -112,7 +112,7 @@
   z-index: -2;
 }
 .philosophy__bg img {
-  object-position: 50% 60%;
+  object-position: 62% 45%; /* el ve dambıl mobilde de kadrajda kalsın */
   will-change: transform;
 }
 
@@ -159,6 +159,125 @@
 }
 .philosophy__lit {
   color: var(--color-accent);
+}
+
+/* ---------- 3. PROGRAMLAR ---------- */
+/* Varsayılan: statik ızgara (mobil ve reduced-motion bunu görür) */
+.programs {
+  padding: 6rem var(--gutter);
+}
+
+.programs__track {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-m);
+}
+
+.programs__intro {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-m);
+  padding-bottom: var(--space-m);
+}
+.programs__statement {
+  font-family: var(--font-display);
+  font-weight: var(--fw-display);
+  font-size: clamp(2.5rem, 5.5vw, 5rem);
+  line-height: 1.05;
+  letter-spacing: var(--ls-display);
+  text-transform: uppercase;
+}
+.programs__lede {
+  max-width: 34ch;
+  color: var(--color-text-muted);
+}
+
+.program-card {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: var(--color-surface);
+}
+
+.program-card__media {
+  position: absolute;
+  inset: 0;
+}
+/* Görsel karttan %20 geniş: kart içi parallax kayınca kenar boşluğu görünmesin */
+.program-card__media img {
+  width: 120%;
+  max-width: none;
+  margin-left: -10%;
+  object-position: center;
+}
+
+/* Metnin altında koyu gradyan: görselin üstündeki yazı okunur kalır */
+.program-card__body {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+  padding: 5rem var(--space-m) var(--space-m);
+  background: linear-gradient(
+    to top,
+    rgb(var(--shade-rgb) / 0.95) 0%,
+    rgb(var(--shade-rgb) / 0.85) 55%,
+    rgb(var(--shade-rgb) / 0) 100%
+  );
+}
+.program-card__index {
+  font-size: var(--fs-small);
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  color: var(--color-accent);
+}
+.program-card__title {
+  font-family: var(--font-display);
+  font-weight: var(--fw-display);
+  font-size: clamp(1.75rem, 2.6vw, 2.5rem);
+  line-height: 1.05;
+  letter-spacing: var(--ls-display);
+  text-transform: uppercase;
+}
+.program-card p {
+  max-width: 30ch;
+  color: var(--color-text);
+}
+
+@media (min-width: 768px) {
+  .programs__track {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .programs__intro {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Yatay mod: yalnızca masaüstü + hareket açıkken JS ekler */
+.programs.is-horizontal {
+  height: 100svh;
+  padding: 0;
+  overflow: hidden;
+}
+.programs.is-horizontal .programs__track {
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 2vw, 2rem);
+  width: max-content;
+  height: 100%;
+  padding-inline: var(--gutter);
+  will-change: transform;
+}
+.programs.is-horizontal .programs__intro {
+  width: clamp(320px, 30vw, 440px);
+  padding: 0 var(--space-l) 0 0;
+}
+.programs.is-horizontal .program-card {
+  flex: none;
+  width: auto;
+  height: 74svh;
+  aspect-ratio: 3 / 4;
 }
 
 /* ---------- Geçici footer ---------- */
