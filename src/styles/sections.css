@@ -60,13 +60,21 @@
   position: absolute;
   inset: 0;
   z-index: -2;
-  background: linear-gradient(
-    to top,
-    rgb(var(--shade-rgb) / 0.55) 0%,
-    rgb(var(--shade-rgb) / 0.2) 30%,
-    rgb(var(--shade-rgb) / 0.7) 62%,
-    rgb(var(--shade-rgb) / 0.92) 100%
-  );
+  background:
+    /* Soldan sağa: başlığın arkasındaki parlak pencereleri bastırır (kontrast ≥ 4.5:1) */
+    linear-gradient(
+      to right,
+      rgb(var(--shade-rgb) / 0.6) 0%,
+      rgb(var(--shade-rgb) / 0.45) 45%,
+      rgb(var(--shade-rgb) / 0) 70%
+    ),
+    linear-gradient(
+      to top,
+      rgb(var(--shade-rgb) / 0.55) 0%,
+      rgb(var(--shade-rgb) / 0.2) 30%,
+      rgb(var(--shade-rgb) / 0.7) 62%,
+      rgb(var(--shade-rgb) / 0.92) 100%
+    );
 }
 
 .hero__content {
