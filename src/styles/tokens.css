@@ -1,0 +1,40 @@
+/* Tasarım değişkenleri: renk, font ve ölçüler YALNIZCA burada tanımlanır.
+   Koyu nötr zemin, kırık beyaz metin, tek ve az kullanılan asit lime vurgu. */
+:root {
+  /* Renkler */
+  --color-bg: #0c0d0d;
+  --color-surface: #161818;
+  --color-placeholder: #2a2c2c;
+  --color-text: #ecebe6;
+  --color-text-muted: #a9a8a2;   /* zemin üzerinde ~8:1 */
+  --color-accent: #c9f23a;       /* zemin üzerinde ~15:1 */
+  --color-accent-ink: #0c0d0d;   /* vurgu zemini üstündeki metin */
+  --shade-rgb: 12 13 13;         /* gradyanlar için zemin rengi (rgb) */
+
+  /* Fontlar (npm @fontsource ile yerelden sunulur) */
+  --font-display: 'Manrope Variable', 'Segoe UI', system-ui, sans-serif;
+  --fw-display: 800;
+  --ls-display: -0.035em;   /* büyük puntoda harfleri hafif sıkılaştırır */
+  --font-body: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* Tipografi ölçeği */
+  --fs-hero: clamp(3.5rem, 10.5vw, 9.5rem);
+  --fs-display: clamp(3rem, 9vw, 8rem);
+  --fs-body: 1.0625rem;
+  --fs-small: 0.875rem;
+  --fs-eyebrow: 0.8125rem;
+
+  /* Boşluk ve düzen */
+  --gutter: clamp(1.25rem, 5vw, 4.5rem);
+  --space-s: 0.75rem;
+  --space-m: 1.5rem;
+  --space-l: 3rem;
+  --radius: 2px;
+
+  /* Odak halkası */
+  --focus-ring: 2px solid var(--color-accent);
+  --focus-offset: 3px;
+}
+
+/* NOT: Kırılım noktası (768px) CSS değişkeniyle media query'de kullanılamaz.
+   Aynı değer src/config.js içindeki BREAKPOINT_MD ile eşleşmelidir. */

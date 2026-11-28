@@ -1,0 +1,32 @@
+// Sabit değerler tek yerde: kırılım noktası, scrub yumuşaklığı ve animasyon ölçüleri.
+// Renk ve fontlar burada değil, src/styles/tokens.css içinde.
+
+// tokens.css içindeki "768px" notuyla aynı olmalı
+export const BREAKPOINT_MD = 768;
+
+// gsap.matchMedia() koşulları
+export const MEDIA = {
+  desktop: `(min-width: ${BREAKPOINT_MD}px) and (prefers-reduced-motion: no-preference)`,
+  mobile: `(max-width: ${BREAKPOINT_MD - 1}px) and (prefers-reduced-motion: no-preference)`,
+  reduce: '(prefers-reduced-motion: reduce)',
+};
+
+// scrub: true = kaydırmaya birebir bağlı; sayı = o kadar saniyede yetişir (yumuşak)
+export const SCRUB = 0.6;
+
+export const HERO = {
+  bgShift: 18, // arka plan yPercent (aşağı kayar → daha yavaş görünür)
+  athleteShift: -22, // sporcu yPercent (yukarı kayar → daha hızlı görünür)
+  charStagger: 0.05, // harfler arası gecikme (timeline birimi)
+  charDuration: 0.4, // tek harfin kayboluş süresi (timeline birimi)
+};
+
+export const PHILOSOPHY = {
+  pinLength: '+=220%', // pin süresi: ekran yüksekliğinin %220'si kadar kaydırma
+  bgScale: 1.15,
+  dimOpacity: 0.15,
+};
+
+export const LENIS = {
+  lerp: 0.1, // 0-1: küçüldükçe daha yumuşak/yavaş
+};

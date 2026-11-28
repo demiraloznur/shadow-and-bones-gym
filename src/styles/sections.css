@@ -1,0 +1,185 @@
+/* Bölüm düzenleri. Buradaki varsayılan hal = statik, tam görünür içerik
+   (reduced-motion ve JS'siz durum). Animasyon başlangıç halleri JS'te verilir. */
+
+/* ---------- Üst bar ---------- */
+.site-header {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-m) var(--gutter);
+}
+.site-header__brand {
+  font-family: var(--font-display);
+  font-weight: var(--fw-display);
+  font-size: 1rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+.site-header__brand span {
+  color: var(--color-accent);
+}
+
+/* ---------- 1. HERO ---------- */
+.hero {
+  position: relative;
+  height: 100svh;
+  min-height: 560px;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* Arka plan üstten/alttan taşar: parallax kayınca kenar boşluğu görünmesin */
+.hero__bg {
+  position: absolute;
+  inset: -10% 0 -10%;
+  z-index: -3;
+}
+.hero__bg img {
+  object-position: 50% 35%;
+  will-change: transform;
+}
+
+.hero__athlete {
+  position: absolute;
+  right: 6%;
+  bottom: -6%;
+  z-index: -1;
+  width: auto;
+  height: 92%;
+  max-width: none;
+  will-change: transform;
+}
+
+/* Alttan yukarı koyulaşan katman: başlık üstteki karanlık tavan bölgesinde.
+   En altta da hafif koyulaşma var ki sonraki bölüme dikiş görünmesin. */
+.hero__shade {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: linear-gradient(
+    to top,
+    rgb(var(--shade-rgb) / 0.55) 0%,
+    rgb(var(--shade-rgb) / 0.2) 30%,
+    rgb(var(--shade-rgb) / 0.7) 62%,
+    rgb(var(--shade-rgb) / 0.92) 100%
+  );
+}
+
+.hero__content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-l);
+  padding: clamp(6rem, 17vh, 11rem) var(--gutter) 0;
+}
+
+.hero__title {
+  max-width: 9ch;
+  font-family: var(--font-display);
+  font-size: var(--fs-hero);
+  font-weight: var(--fw-display);
+  line-height: 1.02;
+  letter-spacing: var(--ls-display);
+  text-transform: uppercase;
+}
+/* SplitText'in ürettiği kelime kutuları: kelime içinde satır kırılmasın */
+.hero__title > div {
+  white-space: nowrap;
+}
+
+/* ---------- 2. FELSEFE ---------- */
+.philosophy {
+  position: relative;
+}
+
+.philosophy__stage {
+  position: relative;
+  min-height: 100svh;
+  display: grid;
+  align-items: center;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.philosophy__bg {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+}
+.philosophy__bg img {
+  object-position: 50% 60%;
+  will-change: transform;
+}
+
+/* Kenarlarda zemine eriyen, ortada metni okunur kılan katman */
+.philosophy__shade {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(
+      to bottom,
+      rgb(var(--shade-rgb) / 1) 0%,
+      rgb(var(--shade-rgb) / 0) 22%,
+      rgb(var(--shade-rgb) / 0) 78%,
+      rgb(var(--shade-rgb) / 1) 100%
+    ),
+    linear-gradient(to right, rgb(var(--shade-rgb) / 0.85) 0%, rgb(var(--shade-rgb) / 0.45) 70%);
+}
+
+.philosophy__content {
+  padding: var(--space-l) var(--gutter);
+}
+
+.philosophy__lines {
+  margin-top: var(--space-m);
+}
+
+.philosophy__line {
+  display: grid;
+  font-family: var(--font-display);
+  font-size: var(--fs-display);
+  font-weight: var(--fw-display);
+  line-height: 1.08; /* Ç çengeli ile alttaki İ noktası çakışmasın */
+  letter-spacing: var(--ls-display);
+  text-transform: uppercase;
+}
+/* İki katman aynı hücrede üst üste */
+.philosophy__base,
+.philosophy__lit {
+  grid-area: 1 / 1;
+}
+.philosophy__base {
+  color: var(--color-text);
+}
+.philosophy__lit {
+  color: var(--color-accent);
+}
+
+/* ---------- Geçici footer ---------- */
+.site-footer {
+  padding: var(--space-l) var(--gutter);
+  color: var(--color-text-muted);
+  font-size: var(--fs-small);
+  border-top: 1px solid var(--color-surface);
+}
+
+/* ---------- Mobil (768px altı — config.js BREAKPOINT_MD) ---------- */
+@media (max-width: 767px) {
+  .hero__athlete {
+    right: -12%;
+    height: 70%;
+  }
+  .philosophy__stage {
+    min-height: auto;
+    padding-block: 6rem;
+  }
+  .philosophy__line + .philosophy__line {
+    margin-top: 0.15em;
+  }
+}

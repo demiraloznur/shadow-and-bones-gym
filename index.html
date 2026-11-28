@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shadow and Bones Gym — Güç burada başlar</title>
+    <meta name="description" content="Shadow and Bones Gym: güç, kardiyo, boks ve esneme programları. Hayali bir marka için portfolyo projesi." />
+    <meta name="theme-color" content="#0c0d0d" />
+  </head>
+  <body>
+    <a class="skip-link" href="#icerik">İçeriğe geç</a>
+
+    <header class="site-header">
+      <a class="site-header__brand" href="#">Shadow and Bones <span>Gym</span></a>
+    </header>
+
+    <main id="icerik">
+      <!-- 1. HERO -->
+      <section class="hero" aria-labelledby="hero-title">
+        <figure class="hero__bg media" data-file="hero-bg.jpg">
+          <img
+            src="/images/hero-bg.jpg"
+            alt="Loş ışıklı spor salonu: squat rack'ler, plakalar ve geniş camların önünde sıralanmış ekipmanlar"
+            width="1343"
+            height="896"
+            fetchpriority="high"
+          />
+        </figure>
+        <!-- Ön katman: dosya yoksa JS bu görseli DOM'dan kaldırır (placeholder gösterilmez) -->
+        <img
+          class="hero__athlete"
+          data-optional
+          src="/images/hero-athlete.png"
+          alt="Antrenmana hazırlanan sporcu"
+          width="900"
+          height="1200"
+        />
+        <div class="hero__shade" aria-hidden="true"></div>
+
+        <div class="hero__content">
+          <h1 id="hero-title" class="hero__title">Güç burada başlar</h1>
+          <a class="button" href="#iletisim">Ücretsiz deneme dersi</a>
+        </div>
+      </section>
+
+      <!-- 2. FELSEFE -->
+      <section class="philosophy" aria-labelledby="philosophy-title">
+        <div class="philosophy__stage">
+          <figure class="philosophy__bg media" data-file="about.jpg">
+            <img
+              src="/images/about.jpg"
+              alt="Sisli salonda air bike süren bir sporcunun bacakları"
+              width="1345"
+              height="896"
+              loading="lazy"
+            />
+          </figure>
+          <div class="philosophy__shade" aria-hidden="true"></div>
+
+          <div class="philosophy__content">
+            <h2 id="philosophy-title" class="eyebrow">Felsefemiz</h2>
+            <!-- Her satır iki katman: soluk taban + vurgu renginde kopya.
+                 Animasyon sadece opaklıkla yapılır (renk animasyonu yok). -->
+            <ul class="philosophy__lines">
+              <li class="philosophy__line">
+                <span class="philosophy__base">Güç.</span>
+                <span class="philosophy__lit" aria-hidden="true">Güç.</span>
+              </li>
+              <li class="philosophy__line">
+                <span class="philosophy__base">Disiplin.</span>
+                <span class="philosophy__lit" aria-hidden="true">Disiplin.</span>
+              </li>
+              <li class="philosophy__line">
+                <span class="philosophy__base">Topluluk.</span>
+                <span class="philosophy__lit" aria-hidden="true">Topluluk.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Geçici footer: 7. bölümde iletişimle birlikte tamamlanacak -->
+    <footer class="site-footer">
+      <p>Shadow and Bones Gym hayali bir markadır; bu site bir portfolyo projesidir.</p>
+      <p>Fotoğraflar: Unsplash ve Pexels</p>
+    </footer>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
