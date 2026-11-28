@@ -453,6 +453,115 @@
   }
 }
 
+/* ---------- 6. ÜYELİK ---------- */
+.membership {
+  padding: 6rem var(--gutter);
+}
+.membership__intro {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-m);
+  margin-bottom: var(--space-l);
+}
+
+.membership__list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-m);
+  align-items: stretch;
+}
+
+.plan-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-m);
+  padding: var(--space-l) var(--space-m);
+  background: var(--color-surface);
+  border: 1px solid rgb(255 255 255 / 0.08);
+}
+/* Önerilen plan: vurgu çerçevesi + rozet (ölçek animasyonu yok, statik) */
+.plan-card--recommended {
+  border-color: var(--color-accent);
+  background: #1b1e1c;
+}
+.plan-card__badge {
+  position: absolute;
+  top: 0;
+  right: var(--space-m);
+  transform: translateY(-50%);
+  padding: 0.3em 0.8em;
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
+  font-size: var(--fs-eyebrow);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.plan-card__name {
+  font-family: var(--font-display);
+  font-weight: var(--fw-display);
+  font-size: 1.5rem;
+  letter-spacing: var(--ls-display);
+  text-transform: uppercase;
+}
+.plan-card__price {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+}
+.plan-card__amount {
+  font-family: var(--font-display);
+  font-weight: var(--fw-display);
+  font-size: clamp(2.5rem, 4vw, 3.5rem);
+  line-height: 1;
+  letter-spacing: var(--ls-display);
+}
+.plan-card__period {
+  color: var(--color-text-muted);
+}
+
+.plan-card__features {
+  display: grid;
+  gap: var(--space-s);
+  padding-top: var(--space-m);
+  border-top: 1px solid rgb(255 255 255 / 0.08);
+  color: var(--color-text-muted);
+}
+.plan-card__features li {
+  position: relative;
+  padding-left: 1.4em;
+}
+/* Madde işareti: kısa lime çizgi */
+.plan-card__features li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.8em;
+  width: 0.8em;
+  height: 2px;
+  background: var(--color-accent);
+}
+
+/* Buton kartın en altına yaslanır; kartlar farklı uzunlukta olsa da hizalı kalır */
+.plan-card .button {
+  margin-top: auto;
+  text-align: center;
+}
+
+.membership__note {
+  margin-top: var(--space-m);
+  color: var(--color-text-muted);
+  font-size: var(--fs-small);
+}
+
+@media (min-width: 768px) {
+  .membership__list {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
 /* ---------- Geçici footer ---------- */
 .site-footer {
   padding: var(--space-l) var(--gutter);

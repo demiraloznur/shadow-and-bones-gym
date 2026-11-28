@@ -19,6 +19,7 @@ import { initPhilosophy } from './animations/philosophy.js';
 import { initPrograms } from './animations/programs.js';
 import { initSteps } from './animations/steps.js';
 import { initCoaches } from './animations/coaches.js';
+import { initMembership } from './animations/membership.js';
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
 
@@ -46,6 +47,7 @@ async function start() {
       initPrograms(flags),
       initSteps(flags),
       initCoaches(flags),
+      initMembership(flags),
     ];
 
     return () => {

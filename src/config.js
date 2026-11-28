@@ -38,13 +38,19 @@ export const STEPS = {
   fadeTo: 0.5, // ve görünür opaklığı (karartma katmanıyla, bkz. steps.js)
 };
 
-export const COACHES = {
-  rise: 60, // kartın aşağıdan yükseldiği mesafe (px)
-  duration: 1.1,
-  stagger: 0.15, // kartlar arası gecikme (saniye)
+// Ekrana girince bir kez oynayan "reveal" efektlerinin ortak değerleri
+export const REVEAL = {
+  rise: 50, // kartın aşağıdan yükseldiği mesafe (px)
+  duration: 0.9,
+  stagger: 0.12, // kartlar arası gecikme (saniye)
   ease: 'power3.out',
   start: 'top 85%', // kart ekranın %85'ine geldiğinde başlar
 };
+
+// Antrenör kartları biraz daha uzun ve ağır yükselir (fotoğraf açılımıyla birlikte)
+export const COACHES = { ...REVEAL, rise: 60, duration: 1.1, stagger: 0.15 };
+
+export const MEMBERSHIP = { ...REVEAL };
 
 export const LENIS = {
   lerp: 0.1, // 0-1: küçüldükçe daha yumuşak/yavaş

@@ -91,6 +91,16 @@ a {
 .button:hover {
   background: var(--color-text);
 }
+/* İkincil buton: çerçeveli, dolgusuz */
+.button--ghost {
+  background: transparent;
+  color: var(--color-text);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.35);
+}
+.button--ghost:hover {
+  background: var(--color-text);
+  color: var(--color-accent-ink);
+}
 
 /* Görsel kapsayıcısı. Dosya yüklenemezse JS .is-missing ekler:
    koyu gri zemin + ortada dosya adı görünür, oran korunur. */
