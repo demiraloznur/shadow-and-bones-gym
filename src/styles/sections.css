@@ -83,7 +83,7 @@
   font-family: var(--font-display);
   font-size: var(--fs-hero);
   font-weight: var(--fw-display);
-  line-height: 1.02;
+  line-height: 1.12; /* Ç/Ş çengeli alt satıra değmesin */
   letter-spacing: var(--ls-display);
   text-transform: uppercase;
 }
@@ -145,11 +145,16 @@
   font-family: var(--font-display);
   font-size: var(--fs-display);
   font-weight: var(--fw-display);
-  line-height: 1.08; /* Ç çengeli ile alttaki İ noktası çakışmasın */
+  line-height: 1.08;
   letter-spacing: var(--ls-display);
   text-transform: uppercase;
 }
 /* İki katman aynı hücrede üst üste */
+/* Optik denge: satır kutuları eşit olsa da Ç çengeli ve İ noktaları araya girince
+   o aralık dar görünür. Altında aksanlı satır olan satıra ekstra boşluk verilir. */
+.philosophy__line--optical-gap {
+  margin-bottom: 0.16em;
+}
 .philosophy__base,
 .philosophy__lit {
   grid-area: 1 / 1;
@@ -280,6 +285,117 @@
   aspect-ratio: 3 / 4;
 }
 
+/* ---------- 4. NASIL BAŞLARSIN ---------- */
+/* Varsayılan: alt alta normal kartlar (mobil ve reduced-motion) */
+.steps {
+  padding: 6rem var(--gutter);
+}
+
+.steps__intro {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-m);
+  margin-bottom: var(--space-l);
+}
+.steps__statement {
+  font-family: var(--font-display);
+  font-weight: var(--fw-display);
+  font-size: clamp(2.5rem, 5.5vw, 5rem);
+  line-height: 1.05;
+  letter-spacing: var(--ls-display);
+  text-transform: uppercase;
+  max-width: 14ch;
+}
+
+.steps__list {
+  display: grid;
+  gap: var(--space-m);
+}
+
+.step-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr;
+  overflow: hidden;
+  background: var(--color-surface);
+  border: 1px solid rgb(255 255 255 / 0.06);
+}
+
+.step-card__media {
+  aspect-ratio: 4 / 3;
+}
+.step-card__media img {
+  object-position: 50% 40%;
+}
+
+.step-card__body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-m);
+  padding: var(--space-l) var(--space-m);
+}
+.step-card__index {
+  font-family: var(--font-display);
+  font-weight: var(--fw-display);
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  line-height: 1;
+  letter-spacing: var(--ls-display);
+  color: var(--color-accent);
+}
+.step-card__title {
+  font-family: var(--font-display);
+  font-weight: var(--fw-display);
+  font-size: clamp(1.75rem, 3vw, 2.75rem);
+  line-height: 1.05;
+  letter-spacing: var(--ls-display);
+  text-transform: uppercase;
+}
+.step-card p {
+  max-width: 38ch;
+  color: var(--color-text-muted);
+}
+/* Soldurma katmanı: kartın kendisi yarı saydam olursa alttaki kart içinden görünür.
+   Bunun yerine üstüne zemin renginde bir katman koyup onun opaklığını artırıyoruz. */
+.step-card__shade {
+  position: absolute;
+  inset: 0;
+  background: var(--color-bg);
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (min-width: 768px) {
+  /* Görsel yarım alan, metin yarım alan */
+  .step-card {
+    grid-template-columns: 1fr 1fr;
+    min-height: 420px;
+  }
+  .step-card__media {
+    aspect-ratio: auto;
+  }
+  .step-card__body {
+    padding: var(--space-l);
+  }
+}
+
+/* Üst üste binme modu: yalnızca masaüstü + hareket açıkken JS ekler */
+.steps.is-stacking .steps__list {
+  display: block;
+}
+.steps.is-stacking .step-card {
+  position: sticky;
+  /* Her kart bir öncekinden 1.5rem aşağıda yapışır: alttakinin üst kenarı görünür */
+  top: calc(12svh + var(--i) * 1.5rem);
+  height: 72svh;
+  margin-bottom: 16svh;
+  transform-origin: 50% 0;
+  will-change: transform;
+}
+.steps.is-stacking .step-card:last-child {
+  margin-bottom: 0;
+}
+
 /* ---------- Geçici footer ---------- */
 .site-footer {
   padding: var(--space-l) var(--gutter);
@@ -297,8 +413,5 @@
   .philosophy__stage {
     min-height: auto;
     padding-block: 6rem;
-  }
-  .philosophy__line + .philosophy__line {
-    margin-top: 0.15em;
   }
 }

@@ -2,8 +2,7 @@
 // gsap.matchMedia() üç durumu ayırır: masaüstü, mobil, reduced-motion.
 // Bir koşul değişince (pencere daraltma, sistem ayarı) o bağlamdaki her şey
 // otomatik geri alınır ve uygun bağlam yeniden kurulur.
-import '@fontsource-variable/manrope';
-import '@fontsource-variable/inter';
+import '@fontsource-variable/instrument-sans';
 import './styles/tokens.css';
 import './styles/base.css';
 import './styles/sections.css';
@@ -18,6 +17,7 @@ import { initSmoothScroll } from './lib/smooth-scroll.js';
 import { initHero } from './animations/hero.js';
 import { initPhilosophy } from './animations/philosophy.js';
 import { initPrograms } from './animations/programs.js';
+import { initSteps } from './animations/steps.js';
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
 
@@ -39,7 +39,7 @@ async function start() {
     const destroyScroll = initSmoothScroll();
     const flags = { isDesktop: desktop };
 
-    const cleanups = [initHero(flags), initPhilosophy(flags), initPrograms(flags)];
+    const cleanups = [initHero(flags), initPhilosophy(flags), initPrograms(flags), initSteps(flags)];
 
     return () => {
       cleanups.forEach((fn) => fn && fn());

@@ -62,7 +62,8 @@
             <!-- Her satır iki katman: soluk taban + vurgu renginde kopya.
                  Animasyon sadece opaklıkla yapılır (renk animasyonu yok). -->
             <ul class="philosophy__lines">
-              <li class="philosophy__line">
+              <!-- optical-gap: Ç çengeli ve alttaki İ noktaları aralığı dar gösterdiği için -->
+              <li class="philosophy__line philosophy__line--optical-gap">
                 <span class="philosophy__base">Güç.</span>
                 <span class="philosophy__lit" aria-hidden="true">Güç.</span>
               </li>
@@ -158,6 +159,74 @@
             </div>
           </article>
         </div>
+      </section>
+
+      <!-- 4. NASIL BAŞLARSIN -->
+      <section class="steps" aria-labelledby="steps-title">
+        <div class="steps__intro">
+          <h2 id="steps-title" class="eyebrow">Nasıl başlarsın</h2>
+          <p class="steps__statement">Üç adımda salondasın.</p>
+        </div>
+
+        <!-- Masaüstünde JS .is-stacking ekler: kartlar sticky olur ve üst üste biner.
+             --i: kartın sırası; her kart bir öncekinden biraz aşağıda yapışır. -->
+        <ol class="steps__list">
+          <li class="step-card" style="--i: 0">
+            <figure class="step-card__media media" data-file="step-1.jpg">
+              <img
+                src="/images/step-1.jpg"
+                alt="Elinde telefonla bekleyen antrenörün önünde, iki plakayı tutan sporcu"
+                width="1333"
+                height="2000"
+                style="object-position: 50% 60%"
+                loading="lazy"
+              />
+            </figure>
+            <div class="step-card__body">
+              <span class="step-card__index" aria-hidden="true">01</span>
+              <h3 class="step-card__title">Deneme dersi</h3>
+              <p>Ücretsiz bir deneme dersiyle salonu, antrenörleri ve atmosferi tanı. Taahhüt yok, sadece gel ve dene.</p>
+            </div>
+            <span class="step-card__shade" aria-hidden="true"></span>
+          </li>
+
+          <li class="step-card" style="--i: 1">
+            <figure class="step-card__media media" data-file="step-2.jpg">
+              <img
+                src="/images/step-2.jpg"
+                alt="Koyu bir zemin üzerinde sarkan sarı mezura"
+                width="1335"
+                height="2000"
+                style="object-position: 72% 45%"
+                loading="lazy"
+              />
+            </figure>
+            <div class="step-card__body">
+              <span class="step-card__index" aria-hidden="true">02</span>
+              <h3 class="step-card__title">Kişisel ölçüm ve plan</h3>
+              <p>Ölçümlerin ve hedeflerine göre antrenörün sana özel, ilerlemesi takip edilen bir program hazırlar.</p>
+            </div>
+            <span class="step-card__shade" aria-hidden="true"></span>
+          </li>
+
+          <li class="step-card" style="--i: 2">
+            <figure class="step-card__media media" data-file="step-3.jpg">
+              <img
+                src="/images/step-3.jpg"
+                alt="Sert ışık ve gölge çizgileri arasında zeminde duran dambıl ve 15 kg'lık plaka"
+                width="896"
+                height="1347"
+                loading="lazy"
+              />
+            </figure>
+            <div class="step-card__body">
+              <span class="step-card__index" aria-hidden="true">03</span>
+              <h3 class="step-card__title">Antrenmana başla</h3>
+              <p>Planın hazır. İlk setten itibaren antrenörün yanında; her hafta neyin değiştiğini birlikte görürsünüz.</p>
+            </div>
+            <span class="step-card__shade" aria-hidden="true"></span>
+          </li>
+        </ol>
       </section>
     </main>
 

@@ -33,6 +33,11 @@ export const PROGRAMS = {
   innerShift: 7,
 };
 
+export const STEPS = {
+  scaleTo: 0.9, // üstüne yeni kart binince alttakinin ölçeği
+  fadeTo: 0.5, // ve görünür opaklığı (karartma katmanıyla, bkz. steps.js)
+};
+
 export const LENIS = {
   lerp: 0.1, // 0-1: küçüldükçe daha yumuşak/yavaş
 };

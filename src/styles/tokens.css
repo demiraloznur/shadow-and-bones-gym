@@ -12,10 +12,10 @@
   --shade-rgb: 12 13 13;         /* gradyanlar için zemin rengi (rgb) */
 
   /* Fontlar (npm @fontsource ile yerelden sunulur) */
-  --font-display: 'Manrope Variable', 'Segoe UI', system-ui, sans-serif;
-  --fw-display: 800;
-  --ls-display: -0.035em;   /* büyük puntoda harfleri hafif sıkılaştırır */
-  --font-body: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Instrument Sans Variable', 'Segoe UI', system-ui, sans-serif;
+  --fw-display: 700; /* Instrument Sans en kalın 700 */
+  --ls-display: -0.025em;   /* büyük puntoda harfleri hafif sıkılaştırır */
+  --font-body: 'Instrument Sans Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
   /* Tipografi ölçeği */
   --fs-hero: clamp(3.5rem, 10.5vw, 9.5rem);
