@@ -2,3 +2,5 @@ node_modules
 dist
 .env*
 *.blend1
+blender/*.blend
+blender/onizleme/
