@@ -1,5 +1,5 @@
 """
-Modeli plan.md, Görev 4 tablosuyla karşılaştırır. Fark ya da iç içe geçme varsa hata koduyla biter.
+Modeli docs/plan.md, Görev 4 tablosuyla karşılaştırır. Fark ya da iç içe geçme varsa hata koduyla biter.
 
 Çalıştırma:  blender --background blender/dumbbell.blend --python-exit-code 1 --python blender/check_model.py
 """

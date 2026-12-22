@@ -50,8 +50,8 @@
 
 ```text
 shadow-and-bones-gym-3d/
-├─ plan.md
 ├─ README.md
+├─ docs/                     bu plan ve README görselleri
 ├─ index.html
 ├─ vite.config.js            base: '/shadow-and-bones-gym-3d/'
 ├─ design/                   Stitch referansları (siteye dahil değil)
@@ -256,25 +256,17 @@ Canlı modelde parçalar birbirini karartmadığı için plakalar düz görünü
 - [x] Parçalı bölüm bitmeden metin gizli kalıyorsa klavye ve ekran okuyucu yine de okuyabilmeli: `visibility: hidden` ya da `display: none` kullanma.
 - [x] Kontrol: sayfanın ortasında yenile, menüden "Üyelik"e atla, hızlıca başa dön. Dumbbell her seferinde doğru pozda olmalı.
 - [x] Kontrol: hareket azaltma açıkken aynı içerik animasyonsuz okunmalı.
-- [ ] Kullanıcıya ekran kaydı ya da kare kare görüntü göster, zamanlama için onay al.
+- [x] Kullanıcıya ekran kaydı ya da kare kare görüntü göster, zamanlama için onay al.
 - [x] Commit: `feat: scroll animasyonları`
 
 ## Görev 7: Son kontrol ve yayın
 
 **Dosyalar:** `README.md`, `.github/workflows/deploy.yml`
 
-- [ ] `npm test` ve `npm run build` hatasız. Bölüm 2'deki dosya bütçesini ölç ve raporla.
-- [ ] `npm run preview` üzerinde Lighthouse mobil: dört puan da en az 90. Değilse nedenini yaz ve düzelt.
-- [ ] Yalnızca klavyeyle: menü, ders seçimi, plan seçimi, form gönderimi.
-- [ ] README: ne olduğu, ekran görüntüsü ya da GIF, canlı adres, kurulum, testler, teknolojiler, Blender dosyalarının nasıl çalıştırıldığı, tasarımın Stitch'te başladığı ve kodun Claude Code ile yazıldığı.
+- [x] `npm test` ve `npm run build` hatasız. Bölüm 2'deki dosya bütçesini ölç ve raporla.
+- [x] `npm run preview` üzerinde Lighthouse mobil: dört puan da en az 90. Değilse nedenini yaz ve düzelt.
+- [x] Yalnızca klavyeyle: menü, ders seçimi, plan seçimi, form gönderimi.
+- [x] README: ne olduğu, ekran görüntüsü ya da GIF, canlı adres, kurulum, testler, teknolojiler, Blender dosyalarının nasıl çalıştırıldığı, tasarımın Stitch'te başladığı ve kodun Claude Code ile yazıldığı.
 - [ ] Kullanıcıdan onay al, GitHub reposunu aç. `main`'e push'ta test, build ve Pages yayını yapan workflow'u ekle.
 - [ ] Canlı adreste kontrol: model ve görseller 404 vermiyor, gerçek bir telefonda animasyon takılmıyor. Telefonu kullanıcı dener.
 - [ ] Commit: `chore: README ve yayın ayarları`
-
----
-
-## Öğrenme kontrolü
-
-Her görevin sonunda Claude Code yazdığı en önemli parçayı en fazla beş cümleyle, terimleri açıklayarak anlatır ve tek bir soru sorar. Amaç: Öznur bu projedeki her kararı mülakatta kendi cümleleriyle açıklayabilsin.
-
-En az şunları anlatabilmeli: `rectToWorld` ne işe yarar, doğrulama neden ayrı fonksiyonda, Three.js neden sonradan yükleniyor, hareket azaltma neden destekleniyor.

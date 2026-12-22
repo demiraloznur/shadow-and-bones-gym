@@ -4,7 +4,7 @@ Dumbbell modelini ve malzemelerini kurar, blender/dumbbell.blend olarak kaydeder
 Çalıştırma:  blender --background --factory-startup --python blender/build_dumbbell.py
 
 1 birim = 1 metre. Sap X ekseninde, merkez (0, 0, 0). L = eksi X.
-Ölçüler plan.md, Görev 4 tablosundan gelir. Kodda kolay okunsun diye milimetre yazılır.
+Ölçüler docs/plan.md, Görev 4 tablosundan gelir. Kodda kolay okunsun diye milimetre yazılır.
 """
 
 import math

@@ -16,7 +16,7 @@ import bpy
 from mathutils import Matrix, Vector
 
 FOLDER = os.path.join(os.path.dirname(os.path.abspath(__file__)), "onizleme")
-# Tam açılmış hâlde kayma, metre (plan.md, Görev 5)
+# Tam açılmış hâlde kayma, metre (docs/plan.md, Görev 5)
 EXPLODE = {"plate_5": 0.154, "plate_2_5": 0.2185, "plate_1_25": 0.274, "collar": 0.313}
 # Açılırken iki yandaki parçalar kameraya doğru döner (derece); neon dış yüzler iki yanda da görünür.
 FAN = 24
