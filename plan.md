@@ -115,7 +115,7 @@ Ders verisi (tek kaynak, masaüstü ve mobil aynısını kullanır):
 | Cum | 08:00 Temel | 18:30 Kuvvet | 19:30 Performans (dolu) |
 | Cmt | 10:00 Temel | 12:00 Kuvvet | 14:00 Performans |
 
-- [ ] Önce testleri yaz, kırmızı olduklarını gör:
+- [x] Önce testleri yaz, kırmızı olduklarını gör:
 
 ```js
 expect(getClassesByDay('Pzt').map(c => c.time)).toEqual(['08:00', '18:30', '20:00']);
@@ -123,10 +123,10 @@ expect(getClassesByDay('Sal')[1].isFull).toBe(true);
 expect(getClassesByDay('Paz')).toEqual([]);
 ```
 
-- [ ] Fonksiyonu yaz, `npm test` yeşil olsun.
-- [ ] Arayüz: müsait dersler `<button aria-pressed>`, dolu dersler düğme değil. Aynı anda tek ders seçilir. Mobilde gün seçici, ilk açılışta Pzt.
-- [ ] Üyelik fiyatları `plans.js` içinde. Örnek: Aylık ₺1.900, 6 Aylık ₺9.900, Yıllık ₺16.900. Bölümün altına "Fiyatlar örnektir." yaz.
-- [ ] Commit: `feat: ders programı ve üyelik planları`
+- [x] Fonksiyonu yaz, `npm test` yeşil olsun.
+- [x] Arayüz: müsait dersler `<button aria-pressed>`, dolu dersler düğme değil. Aynı anda tek ders seçilir. Mobilde gün seçici, ilk açılışta Pzt.
+- [x] Üyelik fiyatları `plans.js` içinde. Örnek: Aylık ₺1.900, 6 Aylık ₺9.900, Yıllık ₺16.900. Bölümün altına "Fiyatlar örnektir." yaz.
+- [x] Commit: `feat: ders programı ve üyelik planları`
 
 ## Görev 3: Deneme formu
 

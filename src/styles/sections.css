@@ -454,6 +454,7 @@
 }
 
 .schedule__head,
+.day-picker,
 .days {
   position: relative;
   z-index: var(--layer-content);
@@ -494,6 +495,10 @@
 
 .legend__swatch--selected svg {
   width: 12px;
+}
+
+.legend__swatch--selected svg,
+.lesson__check {
   fill: none;
   stroke: var(--color-on-accent);
   stroke-width: 3;
@@ -504,9 +509,35 @@
   border: 1px dashed var(--color-on-accent);
 }
 
+.schedule :focus-visible {
+  outline-color: var(--color-on-accent);
+}
+
+.day-picker {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  margin-top: var(--space-xl);
+  border-bottom: 2px solid var(--color-on-accent);
+}
+
+.day-picker button {
+  min-height: 48px;
+  padding: 0;
+  background: none;
+  border: 0;
+  font: 800 1.5rem / 1 var(--font-display);
+  text-transform: uppercase;
+  color: var(--color-on-accent);
+  cursor: pointer;
+}
+
+.day-picker button[aria-pressed='true'] {
+  background: var(--color-on-accent);
+  color: var(--color-accent);
+}
+
 .days {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-xl) var(--space-md);
   margin-top: var(--space-xl);
 }
@@ -517,8 +548,16 @@
   font-size: var(--headline-md);
 }
 
-.day abbr {
+.schedule abbr {
   text-decoration: none;
+}
+
+.day li + li {
+  margin-top: var(--space-md);
+}
+
+.day ul {
+  margin-top: var(--space-md);
 }
 
 .lesson {
@@ -526,13 +565,39 @@
   grid-template-columns: 1fr auto;
   align-content: space-between;
   gap: var(--space-xs);
+  width: 100%;
   min-height: 88px;
-  margin-top: var(--space-md);
   padding: 12px;
   border: 1px solid var(--color-on-accent);
   background: var(--color-on-accent);
   color: var(--color-text);
   font-size: var(--label-sm);
+  text-align: left;
+}
+
+button.lesson {
+  cursor: pointer;
+  transition:
+    background-color var(--transition-state),
+    color var(--transition-state);
+}
+
+button.lesson:hover {
+  color: var(--color-accent);
+}
+
+button.lesson[aria-pressed='true'] {
+  background: var(--color-text);
+  color: var(--color-on-accent);
+}
+
+.lesson__check {
+  width: 20px;
+  height: 20px;
+}
+
+.lesson[aria-pressed='false'] .lesson__check {
+  visibility: hidden;
 }
 
 .lesson__program {
@@ -547,7 +612,32 @@
   color: var(--color-on-accent);
 }
 
+@media (max-width: 767.98px) {
+  .day:not(.day--active) {
+    display: none;
+  }
+
+  /* Gün adı zaten gün seçicide görünüyor; başlık ekran okuyucu için kalır. */
+  .day h3 {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    border: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .day ul {
+    margin-top: 0;
+  }
+}
+
 @media (min-width: 768px) {
+  .day-picker {
+    display: none;
+  }
+
   .days {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
@@ -614,6 +704,12 @@
 .plan__price {
   font: 800 var(--headline-lg) / 1 var(--font-display);
   color: var(--color-accent);
+  min-height: 1em; /* fiyat yazılana kadar yer tutar */
+}
+
+.plans__note {
+  margin-top: var(--space-lg);
+  color: var(--color-text-muted);
 }
 
 .plan ul {

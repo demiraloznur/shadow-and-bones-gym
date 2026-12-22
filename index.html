@@ -130,114 +130,10 @@
               <li><span class="legend__swatch legend__swatch--full"></span>Dolu</li>
             </ul>
           </div>
-          <ol class="days">
-            <li class="day">
-              <h3><abbr title="Pazartesi">Pzt</abbr></h3>
-              <ul>
-                <li class="lesson">
-                  <time>08:00</time>
-                  <span class="lesson__program">Temel</span>
-                </li>
-                <li class="lesson">
-                  <time>18:30</time>
-                  <span class="lesson__program">Kuvvet</span>
-                </li>
-                <li class="lesson lesson--full">
-                  <time>20:00</time>
-                  <span>Dolu</span>
-                  <span class="lesson__program">Performans</span>
-                </li>
-              </ul>
-            </li>
-            <li class="day">
-              <h3><abbr title="Salı">Sal</abbr></h3>
-              <ul>
-                <li class="lesson">
-                  <time>09:00</time>
-                  <span class="lesson__program">Kuvvet</span>
-                </li>
-                <li class="lesson lesson--full">
-                  <time>18:30</time>
-                  <span>Dolu</span>
-                  <span class="lesson__program">Temel</span>
-                </li>
-                <li class="lesson">
-                  <time>20:00</time>
-                  <span class="lesson__program">Performans</span>
-                </li>
-              </ul>
-            </li>
-            <li class="day">
-              <h3><abbr title="Çarşamba">Çar</abbr></h3>
-              <ul>
-                <li class="lesson">
-                  <time>08:00</time>
-                  <span class="lesson__program">Temel</span>
-                </li>
-                <li class="lesson">
-                  <time>18:30</time>
-                  <span class="lesson__program">Kuvvet</span>
-                </li>
-                <li class="lesson">
-                  <time>20:00</time>
-                  <span class="lesson__program">Performans</span>
-                </li>
-              </ul>
-            </li>
-            <li class="day">
-              <h3><abbr title="Perşembe">Per</abbr></h3>
-              <ul>
-                <li class="lesson lesson--full">
-                  <time>09:00</time>
-                  <span>Dolu</span>
-                  <span class="lesson__program">Kuvvet</span>
-                </li>
-                <li class="lesson">
-                  <time>18:30</time>
-                  <span class="lesson__program">Temel</span>
-                </li>
-                <li class="lesson">
-                  <time>20:00</time>
-                  <span class="lesson__program">Performans</span>
-                </li>
-              </ul>
-            </li>
-            <li class="day">
-              <h3><abbr title="Cuma">Cum</abbr></h3>
-              <ul>
-                <li class="lesson">
-                  <time>08:00</time>
-                  <span class="lesson__program">Temel</span>
-                </li>
-                <li class="lesson">
-                  <time>18:30</time>
-                  <span class="lesson__program">Kuvvet</span>
-                </li>
-                <li class="lesson lesson--full">
-                  <time>19:30</time>
-                  <span>Dolu</span>
-                  <span class="lesson__program">Performans</span>
-                </li>
-              </ul>
-            </li>
-            <li class="day">
-              <h3><abbr title="Cumartesi">Cmt</abbr></h3>
-              <ul>
-                <li class="lesson">
-                  <time>10:00</time>
-                  <span class="lesson__program">Temel</span>
-                </li>
-                <li class="lesson">
-                  <time>12:00</time>
-                  <span class="lesson__program">Kuvvet</span>
-                </li>
-                <li class="lesson">
-                  <time>14:00</time>
-                  <span class="lesson__program">Performans</span>
-                </li>
-              </ul>
-            </li>
-          </ol>
+          <!-- Günler ve dersler src/data/schedule.js verisinden çizilir. -->
+          <div class="day-picker" role="group" aria-label="Gün seç"></div>
+          <ol class="days"></ol>
+          <noscript>Ders programını görmek için tarayıcında JavaScript'i açmalısın.</noscript>
         </div>
       </section>
 
@@ -249,7 +145,7 @@
               <img src="./design/dumbbell-referans/yuk-1.jpg" width="1376" height="768" alt="Her iki yanında birer plaka takılı dumbbell" loading="lazy" />
               <div class="plan__card">
                 <h3>Aylık</h3>
-                <p class="plan__price">₺0.000</p>
+                <p class="plan__price" data-plan-price="aylik"></p>
                 <ul>
                   <li>Tüm grup derslerine erişim</li>
                   <li>Antrenör eşliğinde başlangıç</li>
@@ -262,7 +158,7 @@
               <img src="./design/dumbbell-referans/yuk-2.jpg" width="1376" height="768" alt="Her iki yanında ikişer plaka takılı dumbbell" loading="lazy" />
               <div class="plan__card">
                 <h3>6 Aylık</h3>
-                <p class="plan__price">₺0.000</p>
+                <p class="plan__price" data-plan-price="alti-aylik"></p>
                 <ul>
                   <li>Tüm programlara sınırsız katılım</li>
                   <li>Kişisel ağırlık artış planı</li>
@@ -275,7 +171,7 @@
               <img src="./design/dumbbell-referans/yuk-3.jpg" width="1376" height="768" alt="Her iki yanında üçer plaka takılı dumbbell" loading="lazy" />
               <div class="plan__card">
                 <h3>Yıllık</h3>
-                <p class="plan__price">₺0.000</p>
+                <p class="plan__price" data-plan-price="yillik"></p>
                 <ul>
                   <li>Tüm programlara öncelikli kayıt</li>
                   <li>Birebir teknik kontrol seansları</li>
@@ -285,6 +181,7 @@
               </div>
             </li>
           </ul>
+          <p class="plans__note">Fiyatlar örnektir.</p>
         </div>
       </section>
 
