@@ -34,6 +34,10 @@ h3 {
   text-transform: uppercase;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 ul,
 ol {
   list-style: none;

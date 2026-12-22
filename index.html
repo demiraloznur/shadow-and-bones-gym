@@ -90,7 +90,7 @@
           <h2 class="section-title">Programlar</h2>
           <ul class="programs__list">
             <li>
-              <a class="program program--small" href="#ucretsiz-dene">
+              <a class="program program--small" data-program="temel" href="#ucretsiz-dene">
                 <img class="plate" src="./design/dumbbell-referans/plaka-onden.jpg" width="1024" height="1024" alt="" loading="lazy" />
                 <h3>Temel</h3>
                 <p>Ağırlıkla ilk kez çalışanlar için.</p>
@@ -98,7 +98,7 @@
               </a>
             </li>
             <li>
-              <a class="program program--medium" href="#ucretsiz-dene">
+              <a class="program program--medium" data-program="kuvvet" href="#ucretsiz-dene">
                 <img class="plate" src="./design/dumbbell-referans/plaka-onden.jpg" width="1024" height="1024" alt="" loading="lazy" />
                 <h3>Kuvvet</h3>
                 <p>Temel hareketleri bilenler için.</p>
@@ -106,7 +106,7 @@
               </a>
             </li>
             <li>
-              <a class="program program--large" href="#ucretsiz-dene">
+              <a class="program program--large" data-program="performans" href="#ucretsiz-dene">
                 <img class="plate" src="./design/dumbbell-referans/plaka-onden.jpg" width="1024" height="1024" alt="" loading="lazy" />
                 <h3>Performans</h3>
                 <p>Hedefi olan sporcular için.</p>
@@ -141,11 +141,11 @@
         <div class="wrap">
           <h2 class="section-title">Yükünü belirle</h2>
           <ul class="plans">
-            <li class="plan">
+            <li class="plan" data-plan="aylik">
               <img src="./design/dumbbell-referans/yuk-1.jpg" width="1376" height="768" alt="Her iki yanında birer plaka takılı dumbbell" loading="lazy" />
               <div class="plan__card">
                 <h3>Aylık</h3>
-                <p class="plan__price" data-plan-price="aylik"></p>
+                <p class="plan__price"></p>
                 <ul>
                   <li>Tüm grup derslerine erişim</li>
                   <li>Antrenör eşliğinde başlangıç</li>
@@ -154,11 +154,11 @@
                 <a class="button button--secondary" href="#ucretsiz-dene">Planı seç<span class="visually-hidden">: Aylık</span></a>
               </div>
             </li>
-            <li class="plan plan--featured">
+            <li class="plan plan--featured" data-plan="alti-aylik">
               <img src="./design/dumbbell-referans/yuk-2.jpg" width="1376" height="768" alt="Her iki yanında ikişer plaka takılı dumbbell" loading="lazy" />
               <div class="plan__card">
                 <h3>6 Aylık</h3>
-                <p class="plan__price" data-plan-price="alti-aylik"></p>
+                <p class="plan__price"></p>
                 <ul>
                   <li>Tüm programlara sınırsız katılım</li>
                   <li>Kişisel ağırlık artış planı</li>
@@ -167,11 +167,11 @@
                 <a class="button button--primary" href="#ucretsiz-dene">Planı seç<span class="visually-hidden">: 6 Aylık</span></a>
               </div>
             </li>
-            <li class="plan">
+            <li class="plan" data-plan="yillik">
               <img src="./design/dumbbell-referans/yuk-3.jpg" width="1376" height="768" alt="Her iki yanında üçer plaka takılı dumbbell" loading="lazy" />
               <div class="plan__card">
                 <h3>Yıllık</h3>
-                <p class="plan__price" data-plan-price="yillik"></p>
+                <p class="plan__price"></p>
                 <ul>
                   <li>Tüm programlara öncelikli kayıt</li>
                   <li>Birebir teknik kontrol seansları</li>
@@ -194,27 +194,58 @@
             <h2 class="section-title">İlk antrenman bizden</h2>
             <!-- Alanlarda bilerek name yok: JavaScript çalışmasa bile bilgiler adrese yazılmaz. -->
             <form class="trial__form" novalidate>
+              <div class="trial__selection">
+                <p data-selected-class hidden></p>
+                <p data-selected-plan hidden></p>
+              </div>
               <div class="field">
                 <label for="ad-soyad">Ad soyad</label>
                 <input id="ad-soyad" type="text" autocomplete="name" placeholder="Adın ve soyadın" />
+                <p class="field__error" id="ad-soyad-hata" hidden>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 7v6M12 16.5v.5" /></svg>
+                  <span></span>
+                </p>
               </div>
               <div class="field">
                 <label for="telefon">Telefon</label>
                 <input id="telefon" type="tel" autocomplete="tel" placeholder="05XX XXX XX XX" />
+                <p class="field__error" id="telefon-hata" hidden>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 7v6M12 16.5v.5" /></svg>
+                  <span></span>
+                </p>
               </div>
               <div class="field">
                 <label for="program">Program</label>
-                <select id="program">
+                <select id="program" autocomplete="off">
                   <option value="temel">Temel</option>
                   <option value="kuvvet">Kuvvet</option>
                   <option value="performans">Performans</option>
                 </select>
+                <p class="field__error" id="program-hata" hidden>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 7v6M12 16.5v.5" /></svg>
+                  <span></span>
+                </p>
               </div>
-              <label class="consent">
-                <input id="aydinlatma" type="checkbox" />
-                KVKK aydınlatma metnini okudum
-              </label>
+              <div class="field">
+                <details class="privacy">
+                  <summary>Aydınlatma metni</summary>
+                  <p>
+                    Bu site kurgusal bir portfolyo projesidir, gerçek bir spor salonuna ait değildir. Bu form veri
+                    toplamaz: yazdıkların hiçbir yere gönderilmez ve kaydedilmez.
+                  </p>
+                </details>
+                <label class="consent">
+                  <input id="aydinlatma" type="checkbox" />
+                  KVKK aydınlatma metnini okudum
+                </label>
+                <p class="field__error" id="aydinlatma-hata" hidden>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 7v6M12 16.5v.5" /></svg>
+                  <span></span>
+                </p>
+              </div>
               <button class="button button--primary" type="submit">Randevu iste</button>
+              <!-- Sayfa açılırken boş durmalı: ekran okuyucu yalnızca sonradan yazılan metni duyurur. -->
+              <p class="trial__status" role="status"></p>
             </form>
           </div>
         </div>

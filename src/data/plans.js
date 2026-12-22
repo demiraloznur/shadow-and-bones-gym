@@ -1,8 +1,8 @@
-/** Örnek üyelik fiyatları, lira. */
+/** Üyelik planları ve örnek fiyatları (lira). */
 export const PLANS = [
-  { id: 'aylik', price: 1900 },
-  { id: 'alti-aylik', price: 9900 },
-  { id: 'yillik', price: 16900 },
+  { id: 'aylik', name: 'Aylık', price: 1900 },
+  { id: 'alti-aylik', name: '6 Aylık', price: 9900 },
+  { id: 'yillik', name: 'Yıllık', price: 16900 },
 ];
 
 /** 1900 -> "₺1.900" */

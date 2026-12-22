@@ -130,11 +130,11 @@ expect(getClassesByDay('Paz')).toEqual([]);
 
 ## Görev 3: Deneme formu
 
-**Dosyalar:** `src/ui/validateTrialForm.js`, `src/ui/trialForm.js`, `tests/validateTrialForm.test.js`
+**Dosyalar:** `src/ui/validateTrialForm.js`, `src/ui/trialSelection.js`, `src/ui/trialForm.js`, `tests/validateTrialForm.test.js`, `tests/trialSelection.test.js`
 **Kullandığı:** `class:selected` olayı.
 **İmza:** `validateTrialForm({ name, phone, program, consent }) -> { [alan]: mesaj }`. Hata yoksa `{}`.
 
-- [ ] Önce testleri yaz (`valid`: `name: 'Ayşe Yılmaz'`, `phone: '0532 123 45 67'`, `program: 'temel'`, `consent: true`):
+- [x] Önce testleri yaz (`valid`: `name: 'Ayşe Yılmaz'`, `phone: '0532 123 45 67'`, `program: 'temel'`, `consent: true`):
 
 ```js
 expect(validateTrialForm(valid)).toEqual({});
@@ -148,12 +148,16 @@ expect(validateTrialForm({ ...valid, consent: false }).consent)
   .toBe('Aydınlatma metnini okuduğunu işaretlemelisin');
 ```
 
-- [ ] Telefon kuralı: rakam dışını sil, sonra `/^(90|0)?5\d{9}$/`.
-- [ ] Gönderince hatalar ilgili alanın altında çıkar (`aria-invalid`, `aria-describedby`), odak ilk hatalı alana gider.
-- [ ] Ders seçilince form "Seçilen ders: Pzt 18:30, Kuvvet" satırını gösterir ve Program alanını doldurur. Program satırına tıklamak da Program alanını doldurur.
-- [ ] Başarı mesajı: "Bu bir demo. Bilgilerin gönderilmedi ve kaydedilmedi." Form hiçbir yere istek atmaz, `localStorage` kullanmaz.
-- [ ] Aydınlatma metni `<details>` içinde, sitenin demo olduğunu ve veri toplamadığını söyler.
-- [ ] Commit: `feat: deneme formu ve doğrulama`
+- [x] Telefon kuralı: rakam dışını sil, sonra `/^(90|0)?5\d{9}$/`.
+- [x] Gönderince hatalar ilgili alanın altında çıkar (`aria-invalid`, `aria-describedby`), odak ilk hatalı alana gider.
+- [x] Ders seçilince form "Seçilen ders: Pzt 18:30, Kuvvet" satırını gösterir ve Program alanını doldurur. Program satırına tıklamak da Program alanını doldurur.
+- [x] Seçili derse tekrar tıklanınca seçim kalkar (`class:selected`, `detail: null`), formdaki "Seçilen ders" satırı silinir.
+- [x] Program alanı seçili dersten farklı bir programa çevrilirse ders seçimi kalkar. Formda ders ve program hiçbir zaman çelişmez.
+- [x] "Planı seç" formda "Seçilen plan: 6 Aylık" satırını gösterir (`plan:selected` olayı). Başka plan seçilince satır güncellenir.
+- [x] Başarı mesajı ekran okuyucuya da duyurulur (`role="status"`). Mesajdan sonra form temizlenir, ders ve plan seçimleri sıfırlanır.
+- [x] Başarı mesajı: "Bu bir demo. Bilgilerin gönderilmedi ve kaydedilmedi." Form hiçbir yere istek atmaz, `localStorage` kullanmaz.
+- [x] Aydınlatma metni `<details>` içinde, sitenin demo olduğunu ve veri toplamadığını söyler.
+- [x] Commit: `feat: deneme formu ve doğrulama`
 
 ## Görev 4: Blender modeli
 

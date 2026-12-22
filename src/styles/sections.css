@@ -767,12 +767,12 @@ button.lesson[aria-pressed='true'] {
   gap: var(--space-sm);
 }
 
-.field label {
+.field > label:not(.consent) {
   font-size: var(--label-sm);
   font-weight: 500;
 }
 
-.field input,
+.field input:not([type='checkbox']),
 .field select {
   width: 100%;
   min-height: 48px;
@@ -806,6 +806,56 @@ button.lesson[aria-pressed='true'] {
   border: 1px solid var(--color-control-border);
   border-radius: var(--radius-control);
   cursor: pointer;
+}
+
+/* Hata açık renk ve ikonla gösterilir; neon yalnızca odak çerçevesinde kalır. */
+.field [aria-invalid='true'] {
+  border-color: var(--color-text);
+  box-shadow: inset 0 0 0 1px var(--color-text);
+}
+
+.field__error {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-size: var(--label-sm);
+  font-weight: 500;
+}
+
+.field__error svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+
+.privacy summary {
+  width: fit-content;
+  padding-block: 10px; /* 24px satırla birlikte 44px dokunma alanı */
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+.privacy p {
+  max-width: 60ch;
+  padding-block: var(--space-xs) var(--space-md);
+  color: var(--color-text-muted);
+}
+
+.trial__selection {
+  font-weight: 600;
+}
+
+.trial__selection:not(:has(p:not([hidden]))),
+.trial__status:empty {
+  margin-bottom: calc(-1 * var(--space-lg)); /* boşken formda aralık bırakmaz */
+}
+
+.trial__status {
+  font-weight: 600;
 }
 
 .consent input:checked {
