@@ -38,9 +38,9 @@ def load_view(count):
 
 REST_VIEW = dict(size=(1200, 900), turn=-32, tilt=14, roll=0, distance=1.8, frame=0.56, power=1.9)
 
-# scale: sitedeki en büyük boyutuna göre çözünürlük çarpanı; limit: KB
+# scale: sitedeki en büyük boyutuna göre çözünürlük çarpanı; limit: KB; small: telefon sürümünün genişliği
 STILLS = {
-    "hero": dict(view=previews.VIEWS["hero"], scale=1.25, limit=150),
+    "hero": dict(view=previews.VIEWS["hero"], scale=1.25, limit=150, small=900),
     "exploded": dict(view=previews.VIEWS["exploded"], scale=1.0, limit=120),
     "plate-front": dict(view=previews.VIEWS["plate"], scale=0.9, limit=120, light="plate"),
     "rest": dict(view=REST_VIEW, scale=1.0, limit=120, floor=True),
@@ -124,6 +124,18 @@ def save_webp(data, path, limit):
     bpy.data.images.remove(image)
 
 
+def save_small(path, width):
+    """Telefonlar için aynı görselin küçüğünü yanına yazar: hero.webp -> hero-900.webp"""
+    image = bpy.data.images.load(path, check_existing=False)
+    image.colorspace_settings.name = "Non-Color"
+    image.scale(width, round(image.size[1] * width / image.size[0]))
+    image.file_format = "WEBP"
+    image.filepath_raw = path.replace(".webp", f"-{width}.webp")
+    image.save(quality=85)
+    print(f"WEBP {os.path.basename(image.filepath_raw)}: {os.path.getsize(image.filepath_raw) / 1024:.0f} KB", flush=True)
+    bpy.data.images.remove(image)
+
+
 if __name__ == "__main__":
     parser = previews.options_parser(STILLS)
     parser.add_argument("--draft", action="store_true")
@@ -159,4 +171,7 @@ if __name__ == "__main__":
             box = box or visible_box(data)
             print("KUTU", name, box, flush=True)
             data = data[box]
-        save_webp(data, os.path.join(folder, options.prefix + name + ".webp"), still["limit"])
+        path = os.path.join(folder, options.prefix + name + ".webp")
+        save_webp(data, path, still["limit"])
+        if "small" in still:
+            save_small(path, still["small"])

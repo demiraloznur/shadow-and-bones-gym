@@ -6,7 +6,19 @@
     <title>SHADOW AND BONES GYM</title>
     <meta name="description" content="Kendi seviyenden başla, antrenörünle ilerle. Kurgusal bir spor salonu için hazırlanmış portfolyo projesi." />
     <meta name="theme-color" content="#000000" />
-    <link rel="icon" href="data:," />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="canonical" href="https://demiraloznur.github.io/shadow-and-bones-gym-3d/" />
+    <!-- Paylaşım önizlemesi: adresler tam yazılır, sosyal ağlar göreli adresi açamaz. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="tr_TR" />
+    <meta property="og:url" content="https://demiraloznur.github.io/shadow-and-bones-gym-3d/" />
+    <meta property="og:title" content="SHADOW AND BONES GYM: Ağırlığı sen seç" />
+    <meta property="og:description" content="Kaydırdıkça parçalarına ayrılan 3D dumbbell'ıyla kurgusal bir spor salonu sitesi." />
+    <meta property="og:image" content="https://demiraloznur.github.io/shadow-and-bones-gym-3d/paylasim.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Siyah zeminde üç plakalı dumbbell ve Ağırlığı sen seç yazısı" />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="stylesheet" href="./src/styles/tokens.css" />
     <link rel="stylesheet" href="./src/styles/base.css" />
     <link rel="stylesheet" href="./src/styles/sections.css" />
@@ -41,7 +53,15 @@
           <div class="hero__visual">
             <h1>Ağırlığı <br />sen <br />seç</h1>
             <div class="hero__stage" data-stage="hero">
-              <img src="/renders/hero.webp" width="1394" height="1170" alt="Üç plakalı, ayarlanabilir dumbbell" fetchpriority="high" />
+              <img
+                src="/renders/hero.webp"
+                srcset="/renders/hero-900.webp 900w, /renders/hero.webp 1394w"
+                sizes="(max-width: 767.98px) min(300px, 100vw - 140px), min(55vw, 1000px)"
+                width="1394"
+                height="1170"
+                alt="Üç plakalı, ayarlanabilir dumbbell"
+                fetchpriority="high"
+              />
             </div>
           </div>
           <div class="hero__content">
