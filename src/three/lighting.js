@@ -29,6 +29,15 @@ const PANELS = [
 // Parçalı görünümde sapı ve plaka yüzlerini aydınlatan ek ön ışıklar.
 const FRONT_PANELS = [-0.9, 0.9].map((x) => ({ position: [x, 0.5, 1.6], size: [0.5, 0.9], power: 15, color: WARM }));
 
+// Zeminde dururken: zemin alttaki paneli ve yan panellerin alt yarısını kapatır (rest.webp'deki gibi).
+const FLOOR_PANELS = [
+  { position: [-0.55, 0.85, 0.7], size: [0.45, 0.45], power: 13, color: WARM },
+  { position: [0.75, 0.25, 0.95], size: [0.2, 0.5], power: 1.5, color: WARM },
+  { position: [0, 0.75, -0.55], size: [1.5, 0.18], power: 53, color: COLD },
+  { position: [-0.85, 0.3, -0.5], size: [0.18, 0.5], power: 7, color: COLD },
+  { position: [0.85, 0.3, -0.5], size: [0.18, 0.5], power: 7, color: COLD },
+];
+
 /** Işık panellerini bir ortam haritasına çevirir. Sahnenin bütün ışığı bu haritadan gelir. */
 function createEnvironment(generator, panels) {
   const studio = new Scene();
@@ -89,13 +98,15 @@ function createMixer(renderer, from, to, target) {
 
 /**
  * Sahnenin ışığı. setExplode, birleşik ve parçalı görünümün ışıkları arasında yumuşakça geçer.
- * @returns {{ texture: Texture, setExplode(explode: number): void, dispose(): void }}
+ * grounded, dumbbell zemindeyken kullanılan ışıktır.
+ * @returns {{ texture: Texture, grounded: Texture, setExplode(explode: number): void, dispose(): void }}
  */
 export function createLighting(renderer) {
   const generator = new PMREMGenerator(renderer);
   const assembled = createEnvironment(generator, PANELS);
   const exploded = createEnvironment(generator, [...PANELS, ...FRONT_PANELS]);
   const mixed = createEnvironment(generator, PANELS);
+  const grounded = createEnvironment(generator, FLOOR_PANELS);
   generator.dispose();
 
   const mixer = createMixer(renderer, assembled, exploded, mixed);
@@ -103,13 +114,14 @@ export function createLighting(renderer) {
 
   return {
     texture: mixed.texture,
+    grounded: grounded.texture,
     setExplode(explode) {
       if (explode === current) return;
       current = explode;
       mixer.mix(explode);
     },
     dispose() {
-      for (const item of [assembled, exploded, mixed, mixer]) item.dispose();
+      for (const item of [assembled, exploded, mixed, grounded, mixer]) item.dispose();
     },
   };
 }

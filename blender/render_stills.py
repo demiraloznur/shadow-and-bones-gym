@@ -1,5 +1,5 @@
 """
-Sitedeki yedi görseli saydam zeminle çizer, boşluğunu kırpar ve public/renders/ içine WebP olarak yazar.
+Sitedeki sekiz görseli saydam zeminle çizer, boşluğunu kırpar ve public/renders/ içine WebP olarak yazar.
 
 Poz, kamera ve ışık render_previews.py'den gelir; burada yalnızca siteye özgü açılar var.
 
@@ -36,17 +36,16 @@ def load_view(count):
     return dict(LOAD_VIEW, only=only, collar_at=collar_at)
 
 
+REST_VIEW = dict(size=(1200, 900), turn=-32, tilt=14, roll=0, distance=1.8, frame=0.56, power=1.9)
+
 # scale: sitedeki en büyük boyutuna göre çözünürlük çarpanı; limit: KB
 STILLS = {
     "hero": dict(view=previews.VIEWS["hero"], scale=1.25, limit=150),
     "exploded": dict(view=previews.VIEWS["exploded"], scale=1.0, limit=120),
     "plate-front": dict(view=previews.VIEWS["plate"], scale=0.9, limit=120, light="plate"),
-    "rest": dict(
-        view=dict(size=(1200, 900), turn=-32, tilt=14, roll=0, distance=1.8, frame=0.56, power=1.9),
-        scale=1.0,
-        limit=120,
-        floor=True,
-    ),
+    "rest": dict(view=REST_VIEW, scale=1.0, limit=120, floor=True),
+    # rest'in dumbbell'sız hâli: yalnızca zemin ve üstüne düşen gölge. Canlı model bunun üstüne iner.
+    "rest-floor": dict(view=REST_VIEW, scale=1.0, limit=80, floor=True, shadow_only=True),
     "load-1": dict(view=load_view(1), scale=1.0, limit=120, crop=False),
     "load-2": dict(view=load_view(2), scale=1.0, limit=120, crop=False),
     "load-3": dict(view=load_view(3), scale=1.0, limit=120, crop=False),
@@ -92,10 +91,17 @@ def fade_edges(data):
     return data
 
 
-def crop(data):
-    """Boş kenarları atar; dumbbell kutunun kenarına tam oturur."""
+def visible_box(data):
+    """Boş kenarların içinde kalan kutu (satır ve sütun aralığı)."""
     ys, xs = np.nonzero(data[..., 3] > 0.03)
-    return data[ys.min() : ys.max() + 1, xs.min() : xs.max() + 1]
+    return slice(ys.min(), ys.max() + 1), slice(xs.min(), xs.max() + 1)
+
+
+def hide_dumbbell():
+    """Parçalar kameraya görünmez, ama gölgeleri ve yansımaları kalır."""
+    for part in bpy.data.objects:
+        if part.type == "MESH" and part.name != "zemin":
+            part.visible_camera = False
 
 
 def save_webp(data, path, limit):
@@ -135,10 +141,22 @@ if __name__ == "__main__":
         scene.render.film_transparent = True
         scene.render.image_settings.color_mode = "RGBA"
         raw = os.path.join(bpy.app.tempdir, name + ".png")
-        previews.write(name, raw)
-        data = pixels_of(raw)
-        if still.get("floor"):
-            data = fade_edges(data)
+
+        def draw():
+            previews.write(name, raw)
+            data = pixels_of(raw)
+            return fade_edges(data) if still.get("floor") else data
+
+        box = None
+        if still.get("shadow_only"):
+            # Kutu, dumbbell'lı görüntüden alınır: iki görsel sayfada piksel piksel üst üste gelir.
+            scene.cycles.samples = 1
+            box = visible_box(draw())
+            scene.cycles.samples = options.samples
+            hide_dumbbell()
+        data = draw()
         if still.get("crop", True):
-            data = crop(data)
+            box = box or visible_box(data)
+            print("KUTU", name, box, flush=True)
+            data = data[box]
         save_webp(data, os.path.join(folder, options.prefix + name + ".webp"), still["limit"])

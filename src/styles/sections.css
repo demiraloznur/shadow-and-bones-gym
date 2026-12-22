@@ -454,6 +454,10 @@
 }
 
 /* --- Programlar --- */
+#programlar {
+  overflow-x: clip; /* plakalar ekranın sağından yuvarlanarak girer */
+}
+
 .programs__list {
   position: relative;
   z-index: var(--layer-content);
@@ -475,6 +479,12 @@
 
 .program h3 {
   font-size: min(var(--headline-lg), 9vw); /* 320px'te PERFORMANS sığsın */
+}
+
+/* Yuvarlanan plaka yazıların arkasından geçer. */
+.program > :not(.plate) {
+  position: relative;
+  z-index: 1;
 }
 
 .program p {
@@ -864,6 +874,11 @@ button.lesson[aria-pressed='true'] {
 .trial__stage {
   position: relative;
   z-index: var(--layer-stage);
+}
+
+/* Canlı model inerken rest.webp'nin altında beliren gölgeli zemin (src/three/trial.js ekler). */
+.trial__floor {
+  position: absolute;
 }
 
 .trial__form {

@@ -250,14 +250,14 @@ Canlı modelde parçalar birbirini karartmadığı için plakalar düz görünü
 | Deneme formu | Dumbbell birleşik iner, zemine oturur ve durur. Sekme yok, ağır hissettirir | Canlı 3D |
 
 - [x] Işık, parçalanma boyunca yumuşak geçsin. `stage.js` şu an `explode` 0.5 olunca ortam haritasını bir anda değiştiriyor; bu ekranda ani parlama yapar.
-- [ ] Durumları GSAP ScrollTrigger ile `scrub: 0.5` kullanarak bağla. Scroll'u ele geçirme; hız her zaman kullanıcıda kalır.
+- [x] Durumları GSAP ScrollTrigger ile `scrub: 0.5` kullanarak bağla. Scroll'u ele geçirme; hız her zaman kullanıcıda kalır.
 - [x] Etiket çizgilerinin ucunu parçanın ekrandaki konumundan hesapla: "Teknik" `handle`, "Yük" `plate_5_L`, "Güvenlik" `collar_R`.
 - [x] Mobilde parçalı görünüm dikeydir (rotZ -90: hero'nun eğimiyle aynı yöne döner, etiketler HTML sırasıyla okunur), etiketler sırayla sağa ve sola dizilir.
 - [x] Parçalı bölüm bitmeden metin gizli kalıyorsa klavye ve ekran okuyucu yine de okuyabilmeli: `visibility: hidden` ya da `display: none` kullanma.
-- [ ] Kontrol: sayfanın ortasında yenile, menüden "Üyelik"e atla, hızlıca başa dön. Dumbbell her seferinde doğru pozda olmalı.
-- [ ] Kontrol: hareket azaltma açıkken aynı içerik animasyonsuz okunmalı.
+- [x] Kontrol: sayfanın ortasında yenile, menüden "Üyelik"e atla, hızlıca başa dön. Dumbbell her seferinde doğru pozda olmalı.
+- [x] Kontrol: hareket azaltma açıkken aynı içerik animasyonsuz okunmalı.
 - [ ] Kullanıcıya ekran kaydı ya da kare kare görüntü göster, zamanlama için onay al.
-- [ ] Commit: `feat: scroll animasyonları`
+- [x] Commit: `feat: scroll animasyonları`
 
 ## Görev 7: Son kontrol ve yayın
 

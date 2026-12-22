@@ -1,3 +1,4 @@
+import { initSectionMotion } from './motion/sections.js';
 import { initLive } from './three/live.js';
 import { initMenu } from './ui/menu.js';
 import { initPlans } from './ui/plans.js';
@@ -9,3 +10,4 @@ initSchedule();
 initPlans();
 initTrialForm();
 initLive();
+initSectionMotion();

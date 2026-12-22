@@ -1,6 +1,8 @@
+import { fallAt, progressBetween } from '../motion/moves.js';
 import * as approach from './approach.js';
 import { POSES, interpolateState, stateForRect } from './states.js';
 import { sceneAt } from './timeline.js';
+import * as trial from './trial.js';
 
 const FADE_MS = 200;
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -22,7 +24,7 @@ async function firstPaint(image) {
 }
 
 /**
- * Hero ve "Her parçanın bir işi var" bölümlerindeki hazır görsellerin yerine tek bir canlı model koyar.
+ * Hero, "Her parçanın bir işi var" ve deneme formu bölümlerindeki hazır görsellerin yerine tek bir canlı model koyar.
  * Herhangi bir adım başarısız olursa görseller ve normal bölüm yüksekliği geri gelir.
  */
 export async function initLive() {
@@ -32,7 +34,7 @@ export async function initLive() {
   approach.expand();
 
   const heroBox = document.querySelector('[data-stage="hero"]');
-  const stills = [heroBox.querySelector('img'), approach.still];
+  const stills = [heroBox.querySelector('img'), approach.still, trial.still];
   const canvas = document.createElement('canvas');
   canvas.className = 'stage-canvas';
   canvas.setAttribute('aria-hidden', 'true');
@@ -56,32 +58,58 @@ export async function initLive() {
       partsRect,
       hero: stateForRect(POSES.hero, { left, top: top + window.scrollY, width, height }, viewport),
       exploded: stateForRect(explodedPose, stageRect, viewport),
+      viewport,
+      landing: trial.measure(viewport.height),
     };
     drawn = null;
+  }
+
+  /** Tuvali yerleştirir ve durumu çizer. pageTop: tuvalin sayfadaki yeri; null ise ekrana sabittir. */
+  function show(state, pageTop) {
+    const isPinned = pageTop === null;
+    canvas.style.position = isPinned ? '' : 'absolute';
+    canvas.style.top = isPinned ? '' : `${pageTop}px`;
+    const isVisible = state.opacity > 0 && (isPinned || Math.abs(window.scrollY - pageTop) < canvas.clientHeight);
+    canvas.style.visibility = isVisible ? '' : 'hidden';
+    if (!isVisible) return false;
+    const key = Object.values(state).join();
+    if (key !== drawn) stage.setState(state);
+    drawn = key;
+    return true;
+  }
+
+  /** Hero'dan parçalı görünümün sonuna kadar. */
+  function drawApproach() {
+    const { track, partsRect, hero, exploded } = layout;
+    const { travel, explode, labels, opacity } = sceneAt(scroll.y, track);
+
+    const state = { ...interpolateState(hero, exploded, travel), explode, opacity };
+    state.rotX += tilt.rotX * (1 - travel);
+    state.rotY += tilt.rotY * (1 - travel);
+    // Bölüm bitince tuval sayfaya tutunur ve onunla birlikte yukarı kayar.
+    const pinEnd = track.pinStart + track.pinLength;
+    if (show(state, window.scrollY > pinEnd ? pinEnd : null)) approach.updateLabels(labels, partsRect, stage.partEdge);
+  }
+
+  /** Deneme formu: dumbbell birleşik hâlde yukarıdan iner ve gölgeli zemine oturur. */
+  function drawTrial() {
+    const { landing, viewport } = layout;
+    const progress = progressBetween(scroll.y, landing.start, landing.end);
+    const { height, opacity } = fallAt(progress, landing.height);
+    const rect = { ...landing.rect, top: landing.rect.top - height };
+    trial.showFloor(progress ** 2);
+    show({ ...stateForRect(POSES.rest, rect, viewport), opacity }, landing.canvasTop);
   }
 
   function draw() {
     frame = 0;
     if (!stage || document.hidden) return;
-    const { track, partsRect, hero, exploded } = layout;
-    const { travel, explode, labels, opacity } = sceneAt(scroll.y, track);
-
-    // Bölüm bitince tuval sayfaya tutunur ve onunla birlikte yukarı kayar.
-    const pinEnd = track.pinStart + track.pinLength;
-    const hasLeft = window.scrollY > pinEnd;
-    canvas.style.position = hasLeft ? 'absolute' : '';
-    canvas.style.top = hasLeft ? `${pinEnd}px` : '';
-    const isVisible = opacity > 0 && window.scrollY < pinEnd + canvas.clientHeight;
-    canvas.style.visibility = isVisible ? '' : 'hidden';
-
-    const state = { ...interpolateState(hero, exploded, travel), explode, opacity };
-    state.rotX += tilt.rotX * (1 - travel);
-    state.rotY += tilt.rotY * (1 - travel);
-    if (!isVisible) return;
-    const key = Object.values(state).join();
-    if (key !== drawn) stage.setState(state);
-    drawn = key;
-    approach.updateLabels(labels, partsRect, stage.partEdge);
+    if (scroll.y < layout.landing.start) {
+      trial.showFloor(0);
+      drawApproach();
+    } else {
+      drawTrial();
+    }
   }
 
   function requestDraw() {
@@ -104,6 +132,7 @@ export async function initLive() {
     for (const image of stills) image.style.opacity = '';
     canvas.remove();
     approach.collapse();
+    trial.goStill();
     stage?.dispose();
     stage = null;
   }
@@ -120,8 +149,9 @@ export async function initLive() {
     if (signal.aborted || reducedMotion.matches) return showStills();
 
     approach.goLive();
+    trial.goLive();
     measure();
-    scroll = trackScroll(() => layout.track.pinStart + layout.track.pinLength + layout.track.fadeLength, requestDraw);
+    scroll = trackScroll(() => layout.landing.end, requestDraw);
     tilt = trackPointer(requestDraw, signal);
     scroll.refresh();
   } catch (error) {

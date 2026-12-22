@@ -6,6 +6,7 @@ export const CAMERA = { fovDeg: 30, distance: 5 };
 /**
  * Hazır görsellerin çekildiği pozlar (açılar derece).
  * lightZ: ışıkların dönüşü. Dikey pozda modelle birlikte döner, yoksa plaka yüzleri griye çalar.
+ * grounded: dumbbell zeminde durur, zemin alttan gelen ışığı keser.
  * still: kırpılmış görselin kapladığı genişlik (dikey pozda yükseklik) ve merkezinin modelin merkezine uzaklığı (metre).
  */
 export const POSES = {
@@ -26,6 +27,16 @@ export const POSES = {
     explode: 1,
     lightZ: -90,
     still: { height: 0.975, centerX: 0, centerY: 0 },
+  },
+  // rest.webp ile aynı duruş.
+  rest: {
+    rotX: 14,
+    rotY: -32,
+    rotZ: 0,
+    explode: 0,
+    lightZ: 0,
+    grounded: true,
+    still: { width: 0.51427, centerX: 0, centerY: -0.024733 },
   },
 };
 

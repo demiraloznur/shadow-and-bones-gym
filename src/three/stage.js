@@ -6,7 +6,6 @@ import { createShade } from './shading.js';
 import { CAMERA } from './states.js';
 
 const MODEL_URL = `${import.meta.env.BASE_URL}models/dumbbell.glb`;
-const LIGHT_INTENSITY = 1;
 // Hazır görsellerin çekildiği kamera uzaklığı, model ölçeği 1 iken (metre).
 const EYE_DISTANCE = { assembled: 1.8, exploded: 3 };
 const { degToRad, lerp } = MathUtils;
@@ -29,7 +28,6 @@ export async function createStage(canvas) {
   const lighting = createLighting(renderer);
   const shade = createShade();
   const scene = new Scene();
-  scene.environmentIntensity = LIGHT_INTENSITY;
   scene.environment = lighting.texture;
   scene.add(model);
   model.rotation.order = 'ZXY'; // Blender'daki poz sırası: önce Y, sonra X, en son Z
@@ -66,7 +64,7 @@ export async function createStage(canvas) {
   }
 
   function setState(state) {
-    const { x, y, scale, rotX, rotY, rotZ, lightZ, explode, opacity } = state;
+    const { x, y, scale, rotX, rotY, rotZ, lightZ, explode, opacity, grounded } = state;
     model.position.set(x, y, 0);
     model.scale.setScalar(scale);
     model.rotation.set(degToRad(rotX), degToRad(rotY), degToRad(rotZ));
@@ -75,6 +73,7 @@ export async function createStage(canvas) {
       object.rotation.y = degToRad(partFanDeg(object.name, explode));
     }
     lighting.setExplode(explode);
+    scene.environment = grounded ? lighting.grounded : lighting.texture;
     scene.environmentRotation.z = degToRad(lightZ);
     shade.setExplode(explode);
     canvas.style.opacity = opacity;
