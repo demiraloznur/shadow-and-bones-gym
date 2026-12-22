@@ -224,15 +224,21 @@
     min-height: min(calc(100svh - var(--header-height)), 900px);
   }
 
-  /* em = başlığın yazı boyutu. Başlık küçülünce dumbbell aynı harfin ucunda kalır. */
   .hero__visual {
-    font-size: var(--display-hero);
+    font-size: var(--display-hero); /* aşağıdaki em'ler başlığın yazı boyutudur */
   }
 
+  /*
+    Dumbbell başlığın altına, düğmelerin sağındaki boşluğa kadar iner.
+    120svh sınırı sağ plakayı hero'nun içinde, 180svh sınırı sol plakayı alt metnin üstünde tutar.
+    top ve left, boyut ne olursa olsun sol ucu "AĞIRLIĞI"nın son harfine sabitler.
+  */
   .hero__stage {
-    top: calc(50% + 0.405em);
-    left: 2.137em;
-    width: min(55vw, 1000px, max(4.7em, var(--hero-free-height) * 1.365));
+    --stage-width: min(55vw, 1000px, 120svh - 90px, max(300px, 180svh - 460px));
+    top: calc(0.851em - 0.0885 * var(--stage-width));
+    left: calc(2.794em - 0.1394 * var(--stage-width));
+    width: var(--stage-width);
+    transform: none;
   }
 }
 
