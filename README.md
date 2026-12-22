@@ -106,6 +106,6 @@ blender --background --factory-startup --python blender/render_stills.py -- --en
 
 - Form bir demodur: yazılanlar hiçbir yere gönderilmez ve kaydedilmez.
 - Spor salonu, fiyatlar, ders programı ve adres kurgusaldır.
-- Yalnızca Windows'ta, Chrome ile denendi; Edge'de sadece parçalı görünüme bakıldı. Telefon boyutları tarayıcıda taklit edildi. Gerçek telefonda, Safari'de, Firefox'ta ve ekran okuyucuyla denenmedi.
-- Ekran kartı kullanılmayan bir Chrome'da parçalı görünümün alt ucu kesiliyordu. Önlem eklendi ve aynı ortamda düzeldiği görüldü. Gerçek telefonda denenmedi.
+- Bilgisayarda yalnızca Windows'ta, Chrome ile denendi; Edge'de sadece parçalı görünüme bakıldı. Telefon boyutları tarayıcıda taklit edildi, canlı site bir gerçek telefonda da denendi. Safari, Firefox ve ekran okuyucu ayrıca denenmedi.
+- Ekran kartı kullanılmayan bir Chrome'da parçalı görünümün alt ucu kesiliyordu. Önlem eklendi ve aynı ortamda düzeldiği görüldü. Denenen gerçek telefonda da alt uç tam görünüyor.
 - JavaScript kapalıysa ders programı ve fiyatlar görünmez.

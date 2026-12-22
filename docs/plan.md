@@ -267,6 +267,6 @@ Canlı modelde parçalar birbirini karartmadığı için plakalar düz görünü
 - [x] `npm run preview` üzerinde Lighthouse mobil: dört puan da en az 90. Değilse nedenini yaz ve düzelt.
 - [x] Yalnızca klavyeyle: menü, ders seçimi, plan seçimi, form gönderimi.
 - [x] README: ne olduğu, ekran görüntüsü ya da GIF, canlı adres, kurulum, testler, teknolojiler, Blender dosyalarının nasıl çalıştırıldığı, tasarımın Stitch'te başladığı ve kodun Claude Code ile yazıldığı.
-- [ ] Kullanıcıdan onay al, GitHub reposunu aç. `main`'e push'ta test, build ve Pages yayını yapan workflow'u ekle.
-- [ ] Canlı adreste kontrol: model ve görseller 404 vermiyor, gerçek bir telefonda animasyon takılmıyor. Telefonu kullanıcı dener.
-- [ ] Commit: `chore: README ve yayın ayarları`
+- [x] Kullanıcıdan onay al, GitHub reposunu aç. `main`'e push'ta test, build ve Pages yayını yapan workflow'u ekle.
+- [x] Canlı adreste kontrol: model ve görseller 404 vermiyor, gerçek bir telefonda animasyon takılmıyor. Telefonu kullanıcı dener.
+- [x] Commit: `chore: README ve yayın ayarları`
