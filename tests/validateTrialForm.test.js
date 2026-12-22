@@ -9,7 +9,7 @@ describe('validateTrialForm', () => {
     expect(validateTrialForm(valid)).toEqual({});
   });
 
-  it.each(['+90 532 123 45 67', '5321234567', '0(532) 123-45-67'])(
+  it.each(['+90 532 123 45 67', '5321234567', '(0532) 123-45-67', '0532.123.45.67'])(
     'cep numarasını farklı yazımlarla kabul eder: %s',
     (phone) => {
       expect(validateTrialForm({ ...valid, phone })).toEqual({});
@@ -20,7 +20,7 @@ describe('validateTrialForm', () => {
     expect(validateTrialForm({ ...valid, phone }).phone).toBe('Telefon numarası eksik');
   });
 
-  it.each(['0212 123 45 67', '0532 123 45 6', '0532 123 45 678', 'telefonum yok'])(
+  it.each(['0212 123 45 67', '0532 123 45 6', '0532 123 45 678', 'telefonum yok', 'abc5321234567', '0532 123 45 67 ev', '0532/123/45/67'])(
     'cep numarası olmayanı reddeder: %s',
     (phone) => {
       expect(validateTrialForm({ ...valid, phone }).phone).toBe(PHONE_FORMAT);

@@ -148,7 +148,7 @@ expect(validateTrialForm({ ...valid, consent: false }).consent)
   .toBe('Aydınlatma metnini okuduğunu işaretlemelisin');
 ```
 
-- [x] Telefon kuralı: rakam dışını sil, sonra `/^(90|0)?5\d{9}$/`.
+- [x] Telefon kuralı: yalnızca rakam, boşluk, `+`, `-`, nokta ve parantez kabul edilir. Rakam dışını sil, sonra `/^(90|0)?5\d{9}$/`.
 - [x] Gönderince hatalar ilgili alanın altında çıkar (`aria-invalid`, `aria-describedby`), odak ilk hatalı alana gider.
 - [x] Ders seçilince form "Seçilen ders: Pzt 18:30, Kuvvet" satırını gösterir ve Program alanını doldurur. Program satırına tıklamak da Program alanını doldurur.
 - [x] Seçili derse tekrar tıklanınca seçim kalkar (`class:selected`, `detail: null`), formdaki "Seçilen ders" satırı silinir.
