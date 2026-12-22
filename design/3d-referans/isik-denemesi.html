@@ -1,0 +1,18 @@
+<body style="margin:0;background:#000"><canvas id=c></canvas><script type=module>
+import * as THREE from 'three'; import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+const q=new URLSearchParams(location.search), ex=+q.get('ex')||0, tone=q.get('tone')||'NeutralToneMapping';
+const [W,H]=ex?[1200,480]:[1000,688];
+const r=new THREE.WebGLRenderer({canvas:c,antialias:true,alpha:true,preserveDrawingBuffer:true}); r.setSize(W,H); r.toneMapping=THREE[tone];
+const env=new THREE.Scene(); const cold=[.93,.97,1],warm=[1,.97,.93];
+function panel(p,s,l,col){const m=new THREE.Mesh(new THREE.PlaneGeometry(...s),new THREE.MeshBasicMaterial({color:new THREE.Color(...col).multiplyScalar(l),side:THREE.DoubleSide}));m.position.set(...p);m.lookAt(0,0,0);env.add(m)}
+panel([-.55,.85,.7],[.45,.45],7,warm);panel([.75,.05,.95],[.2,.9],1.6,warm);
+panel([0,.75,-.55],[1.5,.18],28,cold);panel([0,-.7,-.55],[1.5,.18],28,cold);
+panel([-.85,0,-.5],[.18,1.1],8,cold);panel([.85,0,-.5],[.18,1.1],8,cold);
+if(ex){panel([-.9,.5,1.6],[.5,.9],15,warm);panel([.9,.5,1.6],[.5,.9],15,warm)}
+const pm=new THREE.PMREMGenerator(r); const s=new THREE.Scene(); s.environment=pm.fromScene(env,0,.01,10).texture; s.environmentIntensity=+q.get('i')||0.7;
+const d=ex?3:1.8,f=ex?1.04:.47; const cam=new THREE.PerspectiveCamera(2*Math.atan(f/2/d*H/W)*180/Math.PI,W/H,.05,10);cam.position.z=d;
+const g=(await new GLTFLoader().loadAsync('/shadow-and-bones-gym-3d/models/dumbbell.glb')).scene; const D=Math.PI/180;
+const off={plate_5:.154,plate_2_5:.2185,plate_1_25:.274,collar:.313};
+g.traverse(o=>{const m=o.name.match(/^(.*)_([LR])$/); if(m&&off[m[1]]){const k=m[2]=='R'?1:-1;o.position.x+=k*off[m[1]]*ex;o.rotation.y=-k*24*ex*D} if(o.isMesh)for(const t of ['normalMap','roughnessMap','map']) if(o.material[t]) o.material[t].anisotropy=8});
+g.rotation.order=q.get('order')||'ZXY'; g.rotation.set((ex?4:0)*D,(ex?0:20)*D,(ex?0:-25)*D); s.add(g); r.render(s,cam); console.log(JSON.stringify(r.info.render)); window.done=1;
+</script>

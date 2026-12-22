@@ -217,7 +217,8 @@ expect(partFanDeg('plate_5_R', 1)).toBe(-partFanDeg('plate_5_L', 1));
 ```
 
 - [ ] Tam açılmış hâlde kayma (metre): `plate_5` 0.154, `plate_2_5` 0.2185, `plate_1_25` 0.274, `collar` 0.313. Toplam genişlik kapalıyken 0.36, açıkken yaklaşık 0.98. Tam açıkken plaka ve kilitler 24 derece döner; iki yanın neon dış yüzü kameraya bakar (yönler `blender/render_previews.py` ile aynı).
-- [ ] `stage.js`: saydam zemin, ACES tone mapping, sRGB. Işık: üst soldan yumuşak ana ışık, arkada iki soğuk beyaz şerit ışık (kenarları ayırır), metal yansıması için küçük bir ortam haritası.
+- [ ] `stage.js`: saydam zemin, `NeutralToneMapping` (render'larla aynı; ACES neon rengi soldurur), sRGB. Işık, tek bir ortam haritasından gelir: panel yerleri ve parlaklıkları `design/3d-referans/isik-denemesi.html` içinde, beklenen görünüm aynı klasördeki `canli-3d-denemesi.png`. Modelin dönüş sırası `ZXY` (varsayılan sıra yanlış poz verir).
+- [ ] Bu görevde yalnızca hero canlıdır; parçalı ve form bölümlerinde render'lar kalır, geçişler Görev 6'dadır. Tuval, `data-stage="hero"` kutusunu sayfa kayarken de izler.
 - [ ] Three.js'i dinamik `import()` ile, ilk görüntü çizildikten sonra yükle. Hazır olunca hero görselini 200 ms'de gizle, tuvali göster.
 - [ ] Piksel oranı üst sınırı masaüstünde 2, mobilde 1.5. Sürekli çizim yok: yalnızca durum değişince çiz.
 - [ ] Hareket azaltma açıksa ya da WebGL yoksa `stage.js` hiç yüklenmez. Yükleme hata verirse render'lar yerinde kalır ve konsola anlamlı bir uyarı yazılır.
