@@ -1,0 +1,68 @@
+/* design/DESIGN.md değerleri. Çelişkide plan.md geçerlidir. */
+:root {
+  /* Renk */
+  --color-background: #000000;
+  --color-text: #f4f6ee;
+  --color-text-muted: #a3a89b;
+  --color-surface: #11120f;
+  --color-border: #2a2c26; /* yalnızca ayırıcı çizgi */
+  --color-control-border: #74796c; /* yalnızca form alanı kenarlığı */
+  --color-accent: #c9f23a;
+  --color-on-accent: #000000;
+
+  /* Yazı */
+  --font-display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --font-body: 'Instrument Sans', system-ui, sans-serif;
+  --display-hero: 4.75rem; /* 76px */
+  --display-section: 3rem; /* 48px */
+  --display-footer: min(4.5rem, 20vw);
+  --headline-lg: 2.25rem;
+  --headline-md: 2.25rem;
+  --title-md: 1.25rem;
+  --body-lg: 1.125rem;
+  --body-md: 1rem;
+  --label-sm: 0.875rem;
+  /* 1.105'in altında Ç'nin çengeli alt satırdaki İ'nin noktasına çarpar. */
+  --leading-display: 1.12;
+
+  /* Boşluk */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 48px;
+  --space-3xl: 64px;
+  --section-y: 72px;
+  --page-margin: 24px;
+  --header-height: 72px;
+
+  /* Biçim ve hareket */
+  --radius-control: 4px;
+  --transition-state: 150ms cubic-bezier(0.2, 0, 0, 1);
+
+  /* Katmanlar: bölüm zemini < başlık < 3D < metin, düğme, kart < üst menü */
+  --layer-title: 1;
+  --layer-stage: 2;
+  --layer-content: 3;
+  --layer-header: 10;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --display-hero: clamp(4.75rem, 11.67vw, 10.5rem); /* 1440px'te 168px */
+    --display-section: clamp(3rem, 6.67vw, 6rem); /* 1440px'te 96px */
+    --display-footer: clamp(4.5rem, 13.9vw, 12.5rem);
+    --headline-lg: clamp(2.25rem, 5vw, 4.5rem);
+    --headline-md: clamp(2.25rem, 3.34vw, 3rem);
+    --section-y: 96px;
+    --page-margin: 40px;
+  }
+}
+
+@media (min-width: 1200px) {
+  :root {
+    --section-y: 120px;
+    --page-margin: 80px;
+  }
+}

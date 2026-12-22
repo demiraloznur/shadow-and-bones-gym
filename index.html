@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SHADOW AND BONES GYM</title>
+    <meta name="description" content="Kendi seviyenden başla, antrenörünle ilerle. Kurgusal bir spor salonu için hazırlanmış portfolyo projesi." />
+    <meta name="theme-color" content="#000000" />
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./src/styles/tokens.css" />
+    <link rel="stylesheet" href="./src/styles/base.css" />
+    <link rel="stylesheet" href="./src/styles/sections.css" />
+    <script type="module" src="./src/main.js"></script>
+  </head>
+  <body>
+    <a class="button button--primary skip-link" href="#icerik">İçeriğe geç</a>
+
+    <header class="site-header">
+      <div class="wrap site-header__inner">
+        <a class="brand" href="#hero" lang="en">SHADOW AND <br />BONES GYM</a>
+        <button class="menu-button" type="button" aria-expanded="false" aria-controls="ana-menu" aria-label="Menü">
+          <svg class="menu-button__open" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" /></svg>
+          <svg class="menu-button__close" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" /></svg>
+        </button>
+        <nav class="site-nav" id="ana-menu" aria-label="Ana menü">
+          <ul>
+            <li><a href="#programlar">Programlar</a></li>
+            <li><a href="#ders-saatleri">Ders Saatleri</a></li>
+            <li><a href="#uyelik">Üyelik</a></li>
+            <li><a href="#iletisim">İletişim</a></li>
+          </ul>
+        </nav>
+        <a class="button button--primary" href="#ucretsiz-dene">Ücretsiz dene</a>
+      </div>
+    </header>
+
+    <main id="icerik" tabindex="-1">
+      <!-- data-stage kutuları 3D dumbbell'ın yerini belirler. İçlerindeki görseller geçicidir. -->
+      <section class="hero" id="hero">
+        <div class="wrap hero__inner">
+          <div class="hero__visual">
+            <h1>Ağırlığı <br />sen <br />seç</h1>
+            <div class="hero__stage" data-stage="hero">
+              <img src="./design/dumbbell-referans/yuk-3.jpg" width="1376" height="768" alt="Üç plakalı, ayarlanabilir dumbbell" fetchpriority="high" />
+            </div>
+          </div>
+          <div class="hero__content">
+            <p class="hero__lead">Kendi seviyenden başla, antrenörünle ilerle.</p>
+            <div class="hero__actions">
+              <a class="button button--primary" href="#ucretsiz-dene">Ücretsiz dene</a>
+              <a class="button button--text" href="#programlar">Programları gör <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" /></svg></a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="yaklasim">
+        <div class="wrap">
+          <h2 class="section-title approach__title">Her parçanın bir işi var</h2>
+          <div class="parts">
+            <div class="parts__stage" data-stage="exploded">
+              <img src="./design/dumbbell-referans/parcali.jpg" width="1376" height="768" alt="Parçalarına ayrılmış dumbbell: kilitler, plakalar ve tutma sapı" loading="lazy" />
+            </div>
+            <ul class="parts__list">
+              <li class="part part--load">
+                <div class="part__text">
+                  <h3>Yük</h3>
+                  <p>Kontrollü artış.</p>
+                </div>
+              </li>
+              <li class="part part--technique">
+                <div class="part__text">
+                  <h3>Teknik</h3>
+                  <p>Önce doğru form.</p>
+                </div>
+              </li>
+              <li class="part part--safety">
+                <div class="part__text">
+                  <h3>Güvenlik</h3>
+                  <p>Antrenör gözetimi.</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="programlar">
+        <div class="wrap">
+          <h2 class="section-title">Programlar</h2>
+          <ul class="programs__list">
+            <li>
+              <a class="program program--small" href="#ucretsiz-dene">
+                <img class="plate" src="./design/dumbbell-referans/plaka-onden.jpg" width="1024" height="1024" alt="" loading="lazy" />
+                <h3>Temel</h3>
+                <p>Ağırlıkla ilk kez çalışanlar için.</p>
+                <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" /></svg>
+              </a>
+            </li>
+            <li>
+              <a class="program program--medium" href="#ucretsiz-dene">
+                <img class="plate" src="./design/dumbbell-referans/plaka-onden.jpg" width="1024" height="1024" alt="" loading="lazy" />
+                <h3>Kuvvet</h3>
+                <p>Temel hareketleri bilenler için.</p>
+                <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" /></svg>
+              </a>
+            </li>
+            <li>
+              <a class="program program--large" href="#ucretsiz-dene">
+                <img class="plate" src="./design/dumbbell-referans/plaka-onden.jpg" width="1024" height="1024" alt="" loading="lazy" />
+                <h3>Performans</h3>
+                <p>Hedefi olan sporcular için.</p>
+                <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" /></svg>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section schedule" id="ders-saatleri">
+        <img class="plate schedule__plate" src="./design/dumbbell-referans/plaka-onden.jpg" width="1024" height="1024" alt="" loading="lazy" />
+        <div class="wrap">
+          <div class="schedule__head">
+            <h2 class="section-title">Bu hafta</h2>
+            <ul class="legend" aria-label="Ders durumları">
+              <li><span class="legend__swatch"></span>Müsait</li>
+              <li>
+                <span class="legend__swatch legend__swatch--selected"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l6 6L20 6" /></svg></span>Seçili
+              </li>
+              <li><span class="legend__swatch legend__swatch--full"></span>Dolu</li>
+            </ul>
+          </div>
+          <ol class="days">
+            <li class="day">
+              <h3><abbr title="Pazartesi">Pzt</abbr></h3>
+              <ul>
+                <li class="lesson">
+                  <time>08:00</time>
+                  <span class="lesson__program">Temel</span>
+                </li>
+                <li class="lesson">
+                  <time>18:30</time>
+                  <span class="lesson__program">Kuvvet</span>
+                </li>
+                <li class="lesson lesson--full">
+                  <time>20:00</time>
+                  <span>Dolu</span>
+                  <span class="lesson__program">Performans</span>
+                </li>
+              </ul>
+            </li>
+            <li class="day">
+              <h3><abbr title="Salı">Sal</abbr></h3>
+              <ul>
+                <li class="lesson">
+                  <time>09:00</time>
+                  <span class="lesson__program">Kuvvet</span>
+                </li>
+                <li class="lesson lesson--full">
+                  <time>18:30</time>
+                  <span>Dolu</span>
+                  <span class="lesson__program">Temel</span>
+                </li>
+                <li class="lesson">
+                  <time>20:00</time>
+                  <span class="lesson__program">Performans</span>
+                </li>
+              </ul>
+            </li>
+            <li class="day">
+              <h3><abbr title="Çarşamba">Çar</abbr></h3>
+              <ul>
+                <li class="lesson">
+                  <time>08:00</time>
+                  <span class="lesson__program">Temel</span>
+                </li>
+                <li class="lesson">
+                  <time>18:30</time>
+                  <span class="lesson__program">Kuvvet</span>
+                </li>
+                <li class="lesson">
+                  <time>20:00</time>
+                  <span class="lesson__program">Performans</span>
+                </li>
+              </ul>
+            </li>
+            <li class="day">
+              <h3><abbr title="Perşembe">Per</abbr></h3>
+              <ul>
+                <li class="lesson lesson--full">
+                  <time>09:00</time>
+                  <span>Dolu</span>
+                  <span class="lesson__program">Kuvvet</span>
+                </li>
+                <li class="lesson">
+                  <time>18:30</time>
+                  <span class="lesson__program">Temel</span>
+                </li>
+                <li class="lesson">
+                  <time>20:00</time>
+                  <span class="lesson__program">Performans</span>
+                </li>
+              </ul>
+            </li>
+            <li class="day">
+              <h3><abbr title="Cuma">Cum</abbr></h3>
+              <ul>
+                <li class="lesson">
+                  <time>08:00</time>
+                  <span class="lesson__program">Temel</span>
+                </li>
+                <li class="lesson">
+                  <time>18:30</time>
+                  <span class="lesson__program">Kuvvet</span>
+                </li>
+                <li class="lesson lesson--full">
+                  <time>19:30</time>
+                  <span>Dolu</span>
+                  <span class="lesson__program">Performans</span>
+                </li>
+              </ul>
+            </li>
+            <li class="day">
+              <h3><abbr title="Cumartesi">Cmt</abbr></h3>
+              <ul>
+                <li class="lesson">
+                  <time>10:00</time>
+                  <span class="lesson__program">Temel</span>
+                </li>
+                <li class="lesson">
+                  <time>12:00</time>
+                  <span class="lesson__program">Kuvvet</span>
+                </li>
+                <li class="lesson">
+                  <time>14:00</time>
+                  <span class="lesson__program">Performans</span>
+                </li>
+              </ul>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="section" id="uyelik">
+        <div class="wrap">
+          <h2 class="section-title">Yükünü belirle</h2>
+          <ul class="plans">
+            <li class="plan">
+              <img src="./design/dumbbell-referans/yuk-1.jpg" width="1376" height="768" alt="Her iki yanında birer plaka takılı dumbbell" loading="lazy" />
+              <div class="plan__card">
+                <h3>Aylık</h3>
+                <p class="plan__price">₺0.000</p>
+                <ul>
+                  <li>Tüm grup derslerine erişim</li>
+                  <li>Antrenör eşliğinde başlangıç</li>
+                  <li>Aylık yenileme esnekliği</li>
+                </ul>
+                <a class="button button--secondary" href="#ucretsiz-dene">Planı seç<span class="visually-hidden">: Aylık</span></a>
+              </div>
+            </li>
+            <li class="plan plan--featured">
+              <img src="./design/dumbbell-referans/yuk-2.jpg" width="1376" height="768" alt="Her iki yanında ikişer plaka takılı dumbbell" loading="lazy" />
+              <div class="plan__card">
+                <h3>6 Aylık</h3>
+                <p class="plan__price">₺0.000</p>
+                <ul>
+                  <li>Tüm programlara sınırsız katılım</li>
+                  <li>Kişisel ağırlık artış planı</li>
+                  <li>Üç ayda bir form değerlendirmesi</li>
+                </ul>
+                <a class="button button--primary" href="#ucretsiz-dene">Planı seç<span class="visually-hidden">: 6 Aylık</span></a>
+              </div>
+            </li>
+            <li class="plan">
+              <img src="./design/dumbbell-referans/yuk-3.jpg" width="1376" height="768" alt="Her iki yanında üçer plaka takılı dumbbell" loading="lazy" />
+              <div class="plan__card">
+                <h3>Yıllık</h3>
+                <p class="plan__price">₺0.000</p>
+                <ul>
+                  <li>Tüm programlara öncelikli kayıt</li>
+                  <li>Birebir teknik kontrol seansları</li>
+                  <li>Yıllık sabit üyelik avantajı</li>
+                </ul>
+                <a class="button button--secondary" href="#ucretsiz-dene">Planı seç<span class="visually-hidden">: Yıllık</span></a>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section" id="ucretsiz-dene">
+        <div class="wrap trial__inner">
+          <div class="trial__stage" data-stage="rest">
+            <img src="./design/dumbbell-referans/zeminde.jpg" width="1200" height="896" alt="Kauçuk spor salonu zemininde duran dumbbell" loading="lazy" />
+          </div>
+          <div>
+            <h2 class="section-title">İlk antrenman bizden</h2>
+            <!-- Alanlarda bilerek name yok: JavaScript çalışmasa bile bilgiler adrese yazılmaz. -->
+            <form class="trial__form" novalidate>
+              <div class="field">
+                <label for="ad-soyad">Ad soyad</label>
+                <input id="ad-soyad" type="text" autocomplete="name" placeholder="Adın ve soyadın" />
+              </div>
+              <div class="field">
+                <label for="telefon">Telefon</label>
+                <input id="telefon" type="tel" autocomplete="tel" placeholder="05XX XXX XX XX" />
+              </div>
+              <div class="field">
+                <label for="program">Program</label>
+                <select id="program">
+                  <option value="temel">Temel</option>
+                  <option value="kuvvet">Kuvvet</option>
+                  <option value="performans">Performans</option>
+                </select>
+              </div>
+              <label class="consent">
+                <input id="aydinlatma" type="checkbox" />
+                KVKK aydınlatma metnini okudum
+              </label>
+              <button class="button button--primary" type="submit">Randevu iste</button>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer" id="iletisim">
+      <div class="wrap">
+        <h2 class="visually-hidden">İletişim</h2>
+        <dl class="contact">
+          <div>
+            <dt>Adres</dt>
+            <dd>[Adres Yer Tutucu — Sokak, Semt, İstanbul]</dd>
+          </div>
+          <div>
+            <dt>Çalışma saatleri</dt>
+            <dd>[Çalışma Saatleri Yer Tutucu: Pzt–Cmt 07:00–22:00]</dd>
+          </div>
+          <div>
+            <dt>Sosyal medya</dt>
+            <dd>[Instagram Yer Tutucu]</dd>
+            <dd>[YouTube Yer Tutucu]</dd>
+          </div>
+        </dl>
+        <p class="site-footer__note">Kurgusal bir portfolyo projesidir.</p>
+        <p class="wordmark" lang="en">SHADOW <br />AND BONES <br />GYM</p>
+      </div>
+    </footer>
+  </body>
+</html>

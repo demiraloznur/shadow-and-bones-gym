@@ -1,0 +1,535 @@
+<!DOCTYPE html><html lang="tr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SHADOW AND BONES GYM — Mobil</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#000000',
+        'on-background': '#F4F6EE',
+        'surface': '#11120F',
+        'on-surface': '#F4F6EE',
+        'on-surface-muted': '#A3A89B',
+        'border': '#2A2C26',
+        'primary': '#C9F23A',
+        'on-primary': '#000000',
+        'accent': '#C9F23A',
+        'on-accent': '#000000',
+      },
+      borderRadius: {
+        'none': '0px',
+        'control': '4px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+        'section-y': '120px',
+        'page-margin': '80px',
+      },
+      fontFamily: {
+        'display': ['"Barlow Condensed"', 'sans-serif'],
+        'headline': ['"Barlow Condensed"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-footer': ['200px', { lineHeight: '0.85', letterSpacing: '-0.02em', fontWeight: '800' }],
+        'display-footer-mobile': ['32px', { lineHeight: '0.9', fontWeight: '800' }],
+        'display-hero': ['168px', { lineHeight: '0.9', letterSpacing: '-0.02em', fontWeight: '800' }],
+        'display-hero-mobile': ['32px', { lineHeight: '0.95', fontWeight: '800' }],
+        'display-section': ['96px', { lineHeight: '0.9', letterSpacing: '-0.015em', fontWeight: '800' }],
+        'display-section-mobile': ['32px', { lineHeight: '0.95', fontWeight: '800' }],
+        'headline-lg': ['72px', { lineHeight: '0.9', letterSpacing: '-0.01em', fontWeight: '800' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '1.0', fontWeight: '800' }],
+        'headline-md': ['48px', { lineHeight: '0.95', fontWeight: '800' }],
+        'headline-md-mobile': ['24px', { lineHeight: '1.0', fontWeight: '800' }],
+        'title-md': ['20px', { lineHeight: '1.3', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '1.5', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '1.5', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '1.2', fontWeight: '600' }],
+        'label-sm': ['14px', { lineHeight: '1.2', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .plate-cutout {
+      clip-path: circle(43% at 50% 50%);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased selection:bg-accent selection:text-on-accent min-h-[884px]" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <!-- 1. NAVIGATION (sticky, black, 72px high) -->
+  <header class="sticky top-0 z-50 h-[72px] bg-background border-b border-border">
+    <div class="w-full h-full px-lg flex items-center justify-between gap-md">
+      <a href="#top" class="flex flex-col leading-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+        <span data-design-text-token="title-md" class="font-headline text-title-md uppercase tracking-tight text-on-background leading-none">SHADOW AND</span>
+        <span data-design-text-token="title-md" class="font-headline text-title-md uppercase tracking-tight text-on-background leading-none">BONES GYM</span>
+      </a>
+
+      <div class="flex items-center gap-sm">
+        <!-- COMPONENT: button-primary -->
+        <a href="#ucretsiz-dene" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center min-h-[44px] px-md py-sm bg-accent text-on-accent rounded-control font-label text-label-sm transition-colors duration-state-change ease-state-change hover:bg-on-background hover:text-background focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+          <span data-design-text-token="label-sm">Ücretsiz dene</span>
+        </a>
+
+        <!-- COMPONENT: button-icon -->
+        <button id="mobile-menu-toggle" type="button" aria-label="Menüyü aç" aria-expanded="false" aria-controls="mobile-nav-drawer" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" class="inline-flex items-center justify-center min-w-[44px] min-h-[44px] bg-surface text-on-surface border border-border rounded-control transition-colors duration-state-change ease-state-change hover:border-accent hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+          <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Collapsible Mobile Menu -->
+    <nav id="mobile-nav-drawer" aria-label="Mobil menü" hidden class="bg-background border-b border-border px-lg py-md flex flex-col gap-xs">
+      <a href="#programlar" class="min-h-[44px] flex items-center font-label text-label-lg text-on-background border-b border-border">
+        <span data-design-text-token="label-lg">Programlar</span>
+      </a>
+      <a href="#ders-saatleri" class="min-h-[44px] flex items-center font-label text-label-lg text-on-background border-b border-border">
+        <span data-design-text-token="label-lg">Ders Saatleri</span>
+      </a>
+      <a href="#uyelik" class="min-h-[44px] flex items-center font-label text-label-lg text-on-background border-b border-border">
+        <span data-design-text-token="label-lg">Üyelik</span>
+      </a>
+      <a href="#iletisim" class="min-h-[44px] flex items-center font-label text-label-lg text-on-background">
+        <span data-design-text-token="label-lg">İletişim</span>
+      </a>
+    </nav>
+  </header>
+
+  <main id="top">
+
+    <!-- 2. HERO — Dumbbell state: WHOLE -->
+    <section class="relative bg-background overflow-hidden py-2xl px-lg flex flex-col gap-xl">
+      <div class="relative z-10">
+        <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-hero-mobile" class="font-headline text-display-hero-mobile uppercase text-on-background">
+          AĞIRLIĞI<br>SEN<br>SEÇ
+        </h1>
+      </div>
+
+      <!-- Dumbbell Layer -->
+      <div class="w-full py-md pointer-events-none" aria-hidden="true">
+        <img src="DATA" alt="Ayarlanabilir plakalı dambıl — bütün görünüm" class="w-full h-auto object-contain rounded-none">
+      </div>
+
+      <div class="flex flex-col items-start gap-md relative z-20">
+        <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted max-w-[60ch] text-pretty">
+          Kendi seviyenden başla, antrenörünle ilerle.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-md">
+          <a href="#ucretsiz-dene" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center min-h-[44px] px-lg py-sm bg-accent text-on-accent rounded-control font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-on-background hover:text-background focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+            <span data-design-text-token="label-lg">Ücretsiz dene</span>
+          </a>
+
+          <a href="#programlar" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center gap-sm min-h-[44px] px-sm py-sm bg-transparent text-on-background rounded-control font-label text-label-lg transition-colors duration-state-change ease-state-change hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+            <span data-design-text-token="label-lg">Programları gör</span>
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. HOW WE TRAIN — Dumbbell state: TAKEN APART -->
+    <section class="bg-background border-t border-border py-2xl px-lg flex flex-col gap-xl">
+      <h2 data-design-text-token="display-section-mobile" class="font-headline text-display-section-mobile uppercase text-on-background text-balance">
+        HER PARÇANIN BİR İŞİ VAR
+      </h2>
+
+      <div class="w-full py-sm">
+        <img src="images/image_1.png" alt="Parçalarına ayrılmış ayarlanabilir dambıl: kilitler, plakalar ve tutma sapı" class="w-full h-auto object-contain rounded-none">
+      </div>
+
+      <div class="flex flex-col border-t border-border">
+        <div class="py-md border-b border-border flex items-baseline justify-between gap-md">
+          <h3 data-design-text-token="headline-md-mobile" class="font-headline text-headline-md-mobile uppercase text-accent">Teknik</h3>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-background">Önce doğru form.</p>
+        </div>
+        <div class="py-md border-b border-border flex items-baseline justify-between gap-md">
+          <h3 data-design-text-token="headline-md-mobile" class="font-headline text-headline-md-mobile uppercase text-accent">Yük</h3>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-background">Kontrollü artış.</p>
+        </div>
+        <div class="py-md border-b border-border flex items-baseline justify-between gap-md">
+          <h3 data-design-text-token="headline-md-mobile" class="font-headline text-headline-md-mobile uppercase text-accent">Güvenlik</h3>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-background">Antrenör gözetimi.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. PROGRAMS — Dumbbell state: SINGLE PLATES -->
+    <section id="programlar" class="bg-background border-t border-border py-2xl px-lg">
+      <div class="border-t border-border">
+
+        <!-- Row 1: Temel -->
+        <a href="#ucretsiz-dene" class="flex items-center justify-between gap-md py-lg px-md border-b border-border transition-colors duration-state-change hover:bg-accent hover:text-on-accent">
+          <div class="flex items-center gap-md">
+            <img src="images/image_2.png" alt="Temel seviye plaka" class="w-12 h-12 object-cover plate-cutout shrink-0">
+            <div class="flex flex-col gap-xs">
+              <h3 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile uppercase text-on-background">Temel</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted text-balance">Ağırlıkla ilk kez çalışanlar için.</p>
+            </div>
+          </div>
+          <span class="material-symbols-outlined text-title-md text-on-background shrink-0" aria-hidden="true">arrow_forward</span>
+        </a>
+
+        <!-- Row 2: Kuvvet (Active hover state: #C9F23A bg, #000000 text) -->
+        <a href="#ucretsiz-dene" class="flex items-center justify-between gap-md py-lg px-md bg-accent text-on-accent border-b border-border">
+          <div class="flex items-center gap-md">
+            <img src="images/image_2.png" alt="Kuvvet seviyesi plaka" class="w-16 h-16 object-cover plate-cutout shrink-0">
+            <div class="flex flex-col gap-xs">
+              <h3 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile uppercase text-on-accent">Kuvvet</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-accent text-balance">Temel hareketleri bilenler için.</p>
+            </div>
+          </div>
+          <span class="material-symbols-outlined text-title-md text-on-accent shrink-0" aria-hidden="true">arrow_forward</span>
+        </a>
+
+        <!-- Row 3: Performans -->
+        <a href="#ucretsiz-dene" class="flex items-center justify-between gap-md py-lg px-md border-b border-border transition-colors duration-state-change hover:bg-accent hover:text-on-accent">
+          <div class="flex items-center gap-md">
+            <img src="images/image_2.png" alt="Performans seviyesi plaka" class="w-20 h-20 object-cover plate-cutout shrink-0">
+            <div class="flex flex-col gap-xs">
+              <h3 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile uppercase text-on-background">Performans</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted text-balance">Hedefi olan sporcular için.</p>
+            </div>
+          </div>
+          <span class="material-symbols-outlined text-title-md text-on-background shrink-0" aria-hidden="true">arrow_forward</span>
+        </a>
+
+      </div>
+    </section>
+
+    <!-- 5. CLASS SCHEDULE (full-bleed #C9F23A section, black text) -->
+    <section id="ders-saatleri" class="relative bg-accent text-on-accent py-2xl px-lg overflow-hidden">
+      <!-- Cropped Black Plate Entering from Right Edge -->
+      <div class="absolute -right-[110px] top-4 w-[180px] h-[180px] pointer-events-none z-10" aria-hidden="true">
+        <img src="images/image_2.png" alt="Sağ kenardan giren siyah plaka" class="w-full h-full object-cover plate-cutout">
+      </div>
+
+      <div class="relative z-20 flex flex-col gap-lg">
+        <h2 data-design-text-token="display-section-mobile" class="font-headline text-display-section-mobile uppercase text-on-accent">BU HAFTA</h2>
+
+        <!-- Legend -->
+        <div class="flex flex-wrap items-center gap-md">
+          <div class="flex items-center gap-xs">
+            <span class="w-3 h-3 bg-background inline-block" aria-hidden="true"></span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-accent">Müsait</span>
+          </div>
+          <div class="flex items-center gap-xs">
+            <span class="w-3 h-3 bg-background border border-on-background inline-flex items-center justify-center" aria-hidden="true">
+              <span class="w-1.5 h-1.5 bg-accent inline-block"></span>
+            </span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-accent">Seçili</span>
+          </div>
+          <div class="flex items-center gap-xs">
+            <span class="w-3 h-3 bg-surface inline-block" aria-hidden="true"></span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-accent">Dolu</span>
+          </div>
+        </div>
+
+        <!-- 2-column timetable grid for 390px -->
+        <div class="grid grid-cols-2 gap-md">
+          <!-- Pzt -->
+          <div class="flex flex-col gap-sm">
+            <div class="border-b-2 border-on-accent pb-xs">
+              <span data-design-text-token="headline-md-mobile" class="font-headline text-headline-md-mobile uppercase text-on-accent">Pzt</span>
+            </div>
+            <button type="button" class="text-left p-sm bg-background text-on-background rounded-none min-h-[64px] flex flex-col justify-between">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted tabular-nums">08:00</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-background">Temel</span>
+            </button>
+            <button type="button" aria-pressed="true" class="text-left p-sm bg-background text-accent rounded-none min-h-[64px] flex flex-col justify-between border-2 border-background">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-accent tabular-nums">18:30</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-accent">Kuvvet</span>
+            </button>
+          </div>
+
+          <!-- Sal -->
+          <div class="flex flex-col gap-sm">
+            <div class="border-b-2 border-on-accent pb-xs">
+              <span data-design-text-token="headline-md-mobile" class="font-headline text-headline-md-mobile uppercase text-on-accent">Sal</span>
+            </div>
+            <button type="button" class="text-left p-sm bg-background text-on-background rounded-none min-h-[64px] flex flex-col justify-between">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted tabular-nums">09:00</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-background">Kuvvet</span>
+            </button>
+            <div class="p-sm bg-surface text-on-surface-muted rounded-none min-h-[64px] flex flex-col justify-between">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted tabular-nums">18:30</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Dolu</span>
+              </div>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-muted">Temel</span>
+            </div>
+          </div>
+
+          <!-- Çar -->
+          <div class="flex flex-col gap-sm">
+            <div class="border-b-2 border-on-accent pb-xs">
+              <span data-design-text-token="headline-md-mobile" class="font-headline text-headline-md-mobile uppercase text-on-accent">Çar</span>
+            </div>
+            <button type="button" class="text-left p-sm bg-background text-on-background rounded-none min-h-[64px] flex flex-col justify-between">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted tabular-nums">08:00</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-background">Temel</span>
+            </button>
+            <button type="button" class="text-left p-sm bg-background text-on-background rounded-none min-h-[64px] flex flex-col justify-between">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted tabular-nums">20:00</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-background">Performans</span>
+            </button>
+          </div>
+
+          <!-- Per -->
+          <div class="flex flex-col gap-sm">
+            <div class="border-b-2 border-on-accent pb-xs">
+              <span data-design-text-token="headline-md-mobile" class="font-headline text-headline-md-mobile uppercase text-on-accent">Per</span>
+            </div>
+            <div class="p-sm bg-surface text-on-surface-muted rounded-none min-h-[64px] flex flex-col justify-between">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted tabular-nums">09:00</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Dolu</span>
+              </div>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-muted">Kuvvet</span>
+            </div>
+            <button type="button" class="text-left p-sm bg-background text-on-background rounded-none min-h-[64px] flex flex-col justify-between">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted tabular-nums">18:30</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-background">Temel</span>
+            </button>
+          </div>
+
+          <!-- Cum -->
+          <div class="flex flex-col gap-sm">
+            <div class="border-b-2 border-on-accent pb-xs">
+              <span data-design-text-token="headline-md-mobile" class="font-headline text-headline-md-mobile uppercase text-on-accent">Cum</span>
+            </div>
+            <button type="button" class="text-left p-sm bg-background text-on-background rounded-none min-h-[64px] flex flex-col justify-between">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted tabular-nums">08:00</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-background">Temel</span>
+            </button>
+            <div class="p-sm bg-surface text-on-surface-muted rounded-none min-h-[64px] flex flex-col justify-between">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted tabular-nums">19:30</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Dolu</span>
+              </div>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-muted">Performans</span>
+            </div>
+          </div>
+
+          <!-- Cmt -->
+          <div class="flex flex-col gap-sm">
+            <div class="border-b-2 border-on-accent pb-xs">
+              <span data-design-text-token="headline-md-mobile" class="font-headline text-headline-md-mobile uppercase text-on-accent">Cmt</span>
+            </div>
+            <button type="button" class="text-left p-sm bg-background text-on-background rounded-none min-h-[64px] flex flex-col justify-between">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted tabular-nums">10:00</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-background">Temel</span>
+            </button>
+            <button type="button" class="text-left p-sm bg-background text-on-background rounded-none min-h-[64px] flex flex-col justify-between">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted tabular-nums">14:00</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-background">Performans</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. MEMBERSHIP — Dumbbell state: BEING LOADED -->
+    <section id="uyelik" class="bg-background border-t border-border py-2xl px-lg flex flex-col gap-xl">
+      <h2 data-design-text-token="display-section-mobile" class="font-headline text-display-section-mobile uppercase text-on-background">YÜKÜNÜ BELİRLE</h2>
+
+      <div class="flex flex-col gap-xl">
+        <!-- Plan 1: Aylık -->
+        <div class="flex flex-col">
+          <img src="images/image_3.png" alt="Her iki yanında birer plaka takılı dambıl" class="w-full h-auto object-contain rounded-none mb-md">
+          <div class="bg-surface border border-border rounded-none p-lg flex flex-col gap-md">
+            <div class="flex items-baseline justify-between border-b border-border pb-md">
+              <h3 data-design-text-token="headline-md-mobile" class="font-headline text-headline-md-mobile uppercase text-on-surface">Aylık</h3>
+              <p data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-accent tabular-nums">₺0.000</p>
+            </div>
+            <ul class="flex flex-col gap-xs">
+              <li data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Tüm grup derslerine erişim</li>
+              <li data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Antrenör eşliğinde başlangıç</li>
+              <li data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Aylık yenileme esnekliği</li>
+            </ul>
+            <a href="#ucretsiz-dene" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center w-full min-h-[44px] px-lg py-sm bg-background text-on-surface border border-border rounded-control font-label text-label-lg hover:border-accent hover:text-accent">
+              <span data-design-text-token="label-lg">Planı seç</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Plan 2: 6 Aylık (2px #C9F23A border only) -->
+        <div class="flex flex-col">
+          <img src="images/image_4.png" alt="Her iki yanında ikişer plaka takılı dambıl" class="w-full h-auto object-contain rounded-none mb-md">
+          <div class="bg-surface border-2 border-accent rounded-none p-lg flex flex-col gap-md">
+            <div class="flex items-baseline justify-between border-b border-border pb-md">
+              <h3 data-design-text-token="headline-md-mobile" class="font-headline text-headline-md-mobile uppercase text-on-surface">6 Aylık</h3>
+              <p data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-accent tabular-nums">₺0.000</p>
+            </div>
+            <ul class="flex flex-col gap-xs">
+              <li data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Tüm programlara sınırsız katılım</li>
+              <li data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Kişisel ağırlık artış planı</li>
+              <li data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Üç ayda bir form değerlendirmesi</li>
+            </ul>
+            <a href="#ucretsiz-dene" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center w-full min-h-[44px] px-lg py-sm bg-accent text-on-accent rounded-control font-label text-label-lg hover:bg-on-background hover:text-background">
+              <span data-design-text-token="label-lg">Planı seç</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Plan 3: Yıllık -->
+        <div class="flex flex-col">
+          <img src="images/image_5.png" alt="Her iki yanında üçer plaka takılı dambıl" class="w-full h-auto object-contain rounded-none mb-md">
+          <div class="bg-surface border border-border rounded-none p-lg flex flex-col gap-md">
+            <div class="flex items-baseline justify-between border-b border-border pb-md">
+              <h3 data-design-text-token="headline-md-mobile" class="font-headline text-headline-md-mobile uppercase text-on-surface">Yıllık</h3>
+              <p data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-accent tabular-nums">₺0.000</p>
+            </div>
+            <ul class="flex flex-col gap-xs">
+              <li data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Tüm programlara öncelikli kayıt</li>
+              <li data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Birebir teknik kontrol seansları</li>
+              <li data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Yıllık sabit üyelik avantajı</li>
+            </ul>
+            <a href="#ucretsiz-dene" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center w-full min-h-[44px] px-lg py-sm bg-background text-on-surface border border-border rounded-control font-label text-label-lg hover:border-accent hover:text-accent">
+              <span data-design-text-token="label-lg">Planı seç</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. FREE TRIAL FORM — Dumbbell state: AT REST -->
+    <section id="ucretsiz-dene" class="bg-background border-t border-border py-2xl px-lg flex flex-col gap-xl">
+      <img src="images/image_6.png" alt="Koyu kauçuk spor salonu zemininde duran dambıl" class="w-full h-auto object-cover rounded-none">
+
+      <div class="flex flex-col gap-lg">
+        <h2 data-design-text-token="display-section-mobile" class="font-headline text-display-section-mobile uppercase text-on-background">İLK ANTRENMAN BİZDEN</h2>
+
+        <form action="#" method="post" class="flex flex-col gap-md" novalidate>
+          <!-- Field 1: Ad soyad (Focus state: 2px #C9F23A outline) -->
+          <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Ad soyad</span>
+            <input type="text" value="Emre Kaya" placeholder="Adınız ve soyadınız" class="w-full min-h-[44px] px-md py-sm bg-surface text-on-surface placeholder-on-surface-muted border-2 border-accent rounded-control font-body text-body-md focus:outline-none focus:ring-0 focus:border-accent">
+          </label>
+
+          <!-- Field 2: Telefon (Error state: "Telefon numarası eksik") -->
+          <label data-component-id="input-field-error" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Telefon</span>
+            <input type="tel" inputmode="numeric" placeholder="05XX XXX XX XX" aria-invalid="true" aria-describedby="mobile-phone-error" class="w-full min-h-[44px] px-md py-sm bg-surface text-on-surface placeholder-on-surface-muted border-2 border-on-surface rounded-control font-body text-body-md focus:outline-none focus:ring-0 focus:border-accent">
+            <span id="mobile-phone-error" role="alert" data-design-text-token="label-sm" class="font-label text-label-sm text-accent">Telefon numarası eksik</span>
+          </label>
+
+          <!-- Field 3: Program -->
+          <label data-component-id="select-native" data-component-type="select" data-component-variant="native" class="flex flex-col gap-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Program</span>
+            <select class="w-full min-h-[44px] px-md py-sm bg-surface text-on-surface border border-border rounded-control font-body text-body-md focus:outline-none focus:ring-0 focus:border-accent">
+              <option value="temel" data-design-text-token="body-md">Temel</option>
+              <option value="kuvvet" data-design-text-token="body-md">Kuvvet</option>
+              <option value="performans" data-design-text-token="body-md">Performans</option>
+            </select>
+          </label>
+
+          <!-- Consent Checkbox -->
+          <label class="inline-flex items-center gap-md min-h-[44px] cursor-pointer">
+            <input type="checkbox" class="w-5 h-5 bg-surface border border-border rounded-control text-accent focus:ring-2 focus:ring-accent focus:ring-offset-0">
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">KVKK aydınlatma metnini okudum</span>
+          </label>
+
+          <!-- Submit Button -->
+          <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center min-h-[48px] px-xl py-sm bg-accent text-on-accent rounded-control font-label text-label-lg transition-colors duration-state-change hover:bg-on-background hover:text-background">
+            <span data-design-text-token="label-lg">Randevu iste</span>
+          </button>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 8. FOOTER -->
+  <footer id="iletisim" class="bg-background border-t border-border pt-2xl px-lg overflow-hidden">
+    <div class="flex flex-col gap-lg pb-2xl">
+      <div class="flex flex-col gap-xs">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-muted">Adres</span>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-background">[Adres Yer Tutucu — Sokak, Semt, İstanbul]</p>
+      </div>
+      <div class="flex flex-col gap-xs">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-muted">Çalışma Saatleri</span>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-background">[Çalışma Saatleri Yer Tutucu: Pzt–Cmt 07:00–22:00]</p>
+      </div>
+      <div class="flex flex-col gap-xs">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-muted">Sosyal Medya</span>
+        <div class="flex items-center gap-md">
+          <a href="#iletisim" class="min-h-[44px] inline-flex items-center font-body text-body-md text-on-background hover:text-accent">
+            <span data-design-text-token="body-md">[Instagram Yer Tutucu]</span>
+          </a>
+          <a href="#iletisim" class="min-h-[44px] inline-flex items-center font-body text-body-md text-on-background hover:text-accent">
+            <span data-design-text-token="body-md">[YouTube Yer Tutucu]</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="-mb-2 select-none" aria-label="SHADOW AND BONES GYM">
+      <p data-design-text-token="display-footer-mobile" class="font-headline text-display-footer-mobile uppercase text-on-background tracking-tight">
+        SHADOW<br>AND BONES<br>GYM
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var btn = document.getElementById('mobile-menu-toggle');
+      var nav = document.getElementById('mobile-nav-drawer');
+      if (btn && nav) {
+        btn.addEventListener('click', function () {
+          var isOpen = !nav.hasAttribute('hidden');
+          if (isOpen) {
+            nav.setAttribute('hidden', '');
+            btn.setAttribute('aria-expanded', 'false');
+          } else {
+            nav.removeAttribute('hidden');
+            btn.setAttribute('aria-expanded', 'true');
+          }
+        });
+      }
+    })();
+  </script>
+
+
+
+</body></html>
