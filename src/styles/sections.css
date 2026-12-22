@@ -8,7 +8,11 @@
   position: sticky;
   top: 0;
   z-index: var(--layer-header);
-  background: var(--color-background);
+  /*
+    Bilerek tam opak değil. Opak olunca Chrome, menünün arkasında kalan tuval parçasını çizmeyip kazanmak ister;
+    bazı bilgisayarlarda WebGL tuvalinin ters ucunu, yani alttaki 72 pikseli atlar ve alttaki kilit kaybolur.
+  */
+  background: rgb(0 0 0 / 0.99);
   border-bottom: 1px solid var(--color-border);
 }
 
