@@ -100,12 +100,12 @@ blender --background --factory-startup --python blender/render_stills.py -- --en
 
 - İlk tasarım Google Stitch'te yapıldı. Ekranlar `design/` klasöründe duruyor.
 - Kod ve Blender script'leri Claude Code ile yazıldı.
-- Yönlendirme, kararlar ve onaylar bana ait. İş, [uygulama planındaki](docs/plan.md) görevlere bölündü; her görevin sonucuna bakıp onay verdim ya da düzeltme istedim.
+- Yönlendirme, kararlar ve onaylar bana ait. İş, [uygulama planındaki](docs/plan.md) görevlere bölündü. Ara kontrollerde ve düzeltme önerilerinde de yapay zekâdan yararlandım.
 
 ## Bilinen sınırlar
 
 - Form bir demodur: yazılanlar hiçbir yere gönderilmez ve kaydedilmez.
 - Spor salonu, fiyatlar, ders programı ve adres kurgusaldır.
 - Yalnızca Windows'ta, Chrome ile denendi; Edge'de sadece parçalı görünüme bakıldı. Telefon boyutları tarayıcıda taklit edildi. Gerçek telefonda, Safari'de, Firefox'ta ve ekran okuyucuyla denenmedi.
-- Bazı bilgisayarlarda Chrome'un parçalı görünümün alt ucunu kestiği görüldü. Buna karşı bir önlem eklendi, ama hata geliştirme bilgisayarında tekrarlanamadığı için çözüldüğü doğrulanmadı.
+- Ekran kartı kullanılmayan bir Chrome'da parçalı görünümün alt ucu kesiliyordu. Önlem eklendi ve aynı ortamda düzeldiği görüldü. Gerçek telefonda denenmedi.
 - JavaScript kapalıysa ders programı ve fiyatlar görünmez.
