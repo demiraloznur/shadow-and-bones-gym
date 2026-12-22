@@ -180,7 +180,7 @@ Neon halka: yalnızca `plate_5`'in dış yüzünde, yarıçapı 96 mm, genişli�
 
 - [x] `blender --version` çalıştır. Komut yoksa kurulu Blender'ın tam yolunu bul ya da kullanıcıya sor. Blender bağlantısı (MCP) varsa ara kontroller için kullanılabilir, ama kaynak her zaman bu Python dosyalarıdır.
 - [ ] `build_dumbbell.py`: parçaları tabloya göre kur. Tüm dış kenarlara 1,5-3 mm pah (bevel) ver, çünkü siyah kenarlar ışığı bununla yakalar. Plakalarda dış dudak, içe göçük yüz ve çelik göbek olsun. Vida dişi geometri, tutma yerinin tırtığı normal map olsun.
-- [x] Malzemeler: kauçuk (`#0B0B0B` civarı, metallic 0, roughness 0.55-0.75 arası hafif leke), çelik (metallic 1, roughness 0.25-0.35), neon (`#C9F23A`, ışıma yok).
+- [x] Malzemeler: kauçuk (`#080808` civarı, metallic 0, roughness 0.50-0.56, lekesiz), çelik (metallic 1, roughness 0.25-0.35), neon (`#C9F23A`, ışıma yok).
 - [ ] **Texture bake:** Blender'ın prosedürel malzemeleri GLB'ye aktarılmaz. Roughness ve normal haritalarını 1024px olarak bake et, malzemeye görsel olarak bağla.
 - [ ] Deneme render'ı al ve `design/dumbbell-referans/parcali.jpg` ile yan yana göster. **Kullanıcı onaylamadan devam etme.** Oyuncak ya da plastik görünüyorsa sırayla pah, roughness ve ışığı düzelt.
 - [ ] `export_glb.py`: transform'ları uygula, GLB üret. Dosya 1,5 MB'ı aşarsa `gltf-transform` ile sıkıştır; seçilen sıkıştırmanın yükleyicisini Görev 5'te ekle.
@@ -196,6 +196,7 @@ Neon halka: yalnızca `plate_5`'in dış yüzünde, yarıçapı 96 mm, genişli�
 - `rectToWorld(rect, viewport, { fovDeg, distance }) -> { x, y, width }`
 - `interpolateState(from, to, t) -> State`; `State = { x, y, scale, rotX, rotY, rotZ, explode, opacity }`, açılar derece
 - `partOffsetX(partName, explode) -> number` (metre)
+- `partFanDeg(partName, explode) -> number` (parçanın kendi merkezinde, dikey eksendeki dönüşü)
 - `createStage(canvas) -> Promise<{ setState(state), resize(), dispose() }>`
 
 - [ ] Önce testleri yaz:
@@ -208,12 +209,14 @@ expect(interpolateState(a, b, 0)).toEqual(a);
 expect(interpolateState(a, b, 1)).toEqual(b);
 expect(interpolateState(a, b, 1.5)).toEqual(b);          // t, 0-1 arasına sıkıştırılır
 expect(partOffsetX('handle', 1)).toBe(0);
-expect(partOffsetX('plate_5_R', 1)).toBeCloseTo(0.16);
-expect(partOffsetX('plate_5_L', 1)).toBeCloseTo(-0.16);
+expect(partOffsetX('plate_5_R', 1)).toBeCloseTo(0.154);
+expect(partOffsetX('plate_5_L', 1)).toBeCloseTo(-0.154);
 expect(partOffsetX('collar_R', 0)).toBe(0);
+expect(partFanDeg('handle', 1)).toBe(0);
+expect(partFanDeg('plate_5_R', 1)).toBe(-partFanDeg('plate_5_L', 1));
 ```
 
-- [ ] Tam açılmış hâlde kayma (metre): `plate_5` 0.16, `plate_2_5` 0.2325, `plate_1_25` 0.30, `collar` 0.37. Toplam genişlik kapalıyken 0.36, açıkken 1.08.
+- [ ] Tam açılmış hâlde kayma (metre): `plate_5` 0.154, `plate_2_5` 0.2185, `plate_1_25` 0.274, `collar` 0.313. Toplam genişlik kapalıyken 0.36, açıkken yaklaşık 0.98. Tam açıkken plaka ve kilitler 24 derece döner; iki yanın neon dış yüzü kameraya bakar (yönler `blender/render_previews.py` ile aynı).
 - [ ] `stage.js`: saydam zemin, ACES tone mapping, sRGB. Işık: üst soldan yumuşak ana ışık, arkada iki soğuk beyaz şerit ışık (kenarları ayırır), metal yansıması için küçük bir ortam haritası.
 - [ ] Three.js'i dinamik `import()` ile, ilk görüntü çizildikten sonra yükle. Hazır olunca hero görselini 200 ms'de gizle, tuvali göster.
 - [ ] Piksel oranı üst sınırı masaüstünde 2, mobilde 1.5. Sürekli çizim yok: yalnızca durum değişince çiz.
@@ -228,7 +231,7 @@ expect(partOffsetX('collar_R', 0)).toBe(0);
 
 | Bölüm | Ne olur | Nasıl |
 |---|---|---|
-| Hero | Dumbbell çapraz durur (rotZ -25, rotY 35), fareyle en fazla 4 derece eğilir | Canlı 3D |
+| Hero | Dumbbell çapraz durur (rotZ -25, rotY 20), fareyle en fazla 4 derece eğilir | Canlı 3D |
 | Yaklaşım | 250vh yükseklik, içi `sticky`. İlk %60'ta düzleşip parçalanır, sonra etiketler gelir, son %20'de sabit kalır | Canlı 3D |
 | Programlar | Canlı dumbbell söner. Plakalar sıraya sağdan yuvarlanarak girer | Render + CSS |
 | Ders saatleri | Plaka sağ kenardan scroll ile yuvarlanır, tabloya değmez | Render + CSS |

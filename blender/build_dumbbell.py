@@ -300,12 +300,12 @@ def rubber_material():
     smudge = n.noise(where, 75, 10, 0.72)  # avuç izi değil, ince toz ve sürtünme
     grain = n.noise(where, 1500, 2, 0.5)
     pebble = n.noise(where, 420, 2, 0.5)
-    dust = n.remap(n.noise(where, 240, 8, 0.75), 0.58, 0.80, 0.0, 0.30)
+    dust = n.remap(n.noise(where, 240, 8, 0.75), 0.62, 0.85, 0.0, 0.10)
     n.set(
-        Base_Color=mix_color(n, dust, srgb("#0B0B0B"), srgb("#2B2C2C")),
+        Base_Color=mix_color(n, dust, srgb("#080808"), srgb("#2B2C2C")),
         Metallic=0.0,
-        Roughness=n.remap(smudge, 0.30, 0.70, 0.58, 0.74),
-        Normal=n.bump(pebble, 0.00016, 0.8, n.bump(grain, 0.00006, 0.8)),
+        Roughness=n.remap(smudge, 0.30, 0.70, 0.50, 0.56),
+        Normal=n.bump(pebble, 0.00003, 0.5, n.bump(grain, 0.00002, 0.5)),
     )
     return n.material
 

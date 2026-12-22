@@ -17,15 +17,17 @@ from mathutils import Matrix, Vector
 
 FOLDER = os.path.join(os.path.dirname(os.path.abspath(__file__)), "onizleme")
 # Tam açılmış hâlde kayma, metre (plan.md, Görev 5)
-EXPLODE = {"plate_5": 0.16, "plate_2_5": 0.2325, "plate_1_25": 0.30, "collar": 0.37}
-COLD = (0.80, 0.90, 1.0)
+EXPLODE = {"plate_5": 0.154, "plate_2_5": 0.2185, "plate_1_25": 0.274, "collar": 0.313}
+# Açılırken iki yandaki parçalar kameraya doğru döner (derece); neon dış yüzler iki yanda da görünür.
+FAN = 24
+COLD = (0.93, 0.97, 1.0)
 WARM = (1.0, 0.97, 0.93)
 
 # Kamera -Y tarafından bakar: X sağ, Z yukarı.
 # turn: dikey eksende dönüş, tilt: öne eğim, roll: ekranda saat yönünde dönüş (derece)
 VIEWS = {
-    "hero": dict(size=(1600, 1100), turn=35, tilt=0, roll=25, distance=1.5, frame=0.46),
-    "exploded": dict(size=(1920, 700), turn=15, tilt=5, roll=0, distance=2.4, frame=1.16, power=0.8, explode=1),
+    "hero": dict(size=(1600, 1100), turn=20, tilt=0, roll=25, distance=1.8, frame=0.47),
+    "exploded": dict(size=(1920, 700), turn=0, tilt=4, roll=0, distance=3.0, frame=1.04, power=0.8, explode=1),
     "plate": dict(size=(1100, 1100), turn=-90, tilt=0, roll=0, distance=1.5, frame=0.24, only=("plate_5_R",), center=0.09),
     "closeup": dict(size=(1600, 1000), turn=-34, tilt=14, roll=0, distance=0.75, frame=0.19, power=0.36, only=("handle", "collar_R"), center=0.105, collar_at=0.135),
 }
@@ -49,6 +51,9 @@ def lights(view, span, power=1.0):
     s = span / 0.46
     p = s * s * power
     o = (0, 0, 0)
+    closeup = view == "closeup"
+    front = p if closeup else 0.45 * p  # geniş açılarda ön ışık kısık: lastik siyah kalır
+    side_power = (9 if closeup else 5) * p
     if view == "plate":
         # Sayfada döneceği için ışık simetrik: çevrede dört eşit şerit.
         for k in range(4):
@@ -57,16 +62,16 @@ def lights(view, span, power=1.0):
             b = math.radians(90 * k)
             area(f"kenar{k}", (0.45 * math.cos(b), 0.28, 0.45 * math.sin(b)), o, (0.5, 0.12), 14)
         return
-    area("ana", (-0.55 * s, -0.70 * s, 0.85 * s), o, (0.45 * s, 0.45 * s), 10 * p, WARM)
-    area("dolgu", (0.75 * s, -0.95 * s, 0.05 * s), o, (0.20 * s, 0.9 * s), 2 * p, WARM)
+    area("ana", (-0.55 * s, -0.70 * s, 0.85 * s), o, (0.45 * s, 0.45 * s), 10 * front, WARM)
+    area("dolgu", (0.75 * s, -0.95 * s, 0.05 * s), o, (0.20 * s, 0.9 * s), 2 * front, WARM)
     area("arka_ust", (0, 0.55 * s, 0.75 * s), o, (1.5 * s, 0.18 * s), 24 * p)
     area("arka_alt", (0, 0.55 * s, -0.70 * s), o, (1.5 * s, 0.18 * s), 24 * p)
-    area("arka_sol", (-0.85 * s, 0.50 * s, 0), o, (0.18 * s, 1.1 * s), (9 if view == "closeup" else 18) * p)
-    area("arka_sag", (0.85 * s, 0.50 * s, 0), o, (0.18 * s, 1.1 * s), (9 if view == "closeup" else 18) * p)
+    area("arka_sol", (-0.85 * s, 0.50 * s, 0), o, (0.18 * s, 1.1 * s), side_power)
+    area("arka_sag", (0.85 * s, 0.50 * s, 0), o, (0.18 * s, 1.1 * s), side_power)
     if view == "exploded":
-        # Soldaki plakaların sağ kenarına arkadan ışık ulaşmaz, büyük plaka yolu kapatır.
-        # Bu yüzden onlara ön sağdan, yandan sıyıran soğuk bir şerit bakar.
-        area("kenar_on", (0.30, -0.55, 0), (-0.35, -0.17, 0), (0.08, 0.5), 7)
+        # Kameranın iki yanında simetrik, yumuşak ön ışık: sap ve plaka yüzleri okunur.
+        for side in (-1, 1):
+            area(f"on{side}", (side * 0.9, -1.6, 0.5), (side * 0.25, 0, 0), (0.5, 0.9), 22, WARM)
 
 
 def pose(view):
@@ -82,7 +87,10 @@ def pose(view):
         if base == "collar" and "collar_at" in view:
             shift = view["collar_at"] - abs(part.location.x)
         part.hide_render = "only" in view and part.name not in view["only"]
-        part.matrix_world = placement @ Matrix.Translation((shift, 0, 0)) @ part.matrix_world
+        direction = 0 if base == "handle" else -1 if side == "R" else 1
+        fan = Matrix.Rotation(math.radians(FAN * explode * direction), 4, "Z")
+        center_x = Matrix.Translation((part.location.x, 0, 0))  # parça kendi merkezinde döner
+        part.matrix_world = placement @ Matrix.Translation((shift, 0, 0)) @ center_x @ fan @ center_x.inverted() @ part.matrix_world
 
 
 def render(name, options):
