@@ -270,3 +270,15 @@ Canlı modelde parçalar birbirini karartmadığı için plakalar düz görünü
 - [x] Kullanıcıdan onay al, GitHub reposunu aç. `main`'e push'ta test, build ve Pages yayını yapan workflow'u ekle.
 - [x] Canlı adreste kontrol: model ve görseller 404 vermiyor, gerçek bir telefonda animasyon takılmıyor. Telefonu kullanıcı dener.
 - [x] Commit: `chore: README ve yayın ayarları`
+
+## Yayından sonra: kullanıcı geri bildirimi
+
+Önceki kararlarla çelişirse bu bölüm geçerlidir.
+
+- Geniş ama basık ekranda hero'nun dumbbell'ı, sağda kalan boşluğun yarısı kadar sağa kayar.
+- Üst menü yazıları lime. Üst menüdeki "Ücretsiz dene" yalnızca lime çerçeveli; sayfadaki ana düğmeler dolu lime kalır.
+- Programlar'daki üç plaka tek harekete bağlıdır, birlikte gelir.
+- Ders saatlerinin zemini daha sakin bir lime: `#B2D633`. Durum etiketleri büyüdü.
+- Üyelik dumbbell'ları sayfa kaydıkça yatar, üstüne gelince kalkar.
+- Form alanlarının kenarlığı lime. Odakta ayrıca dış çerçeve, hatada açık renk kenarlık ve ikon vardır.
+- Footer: lime başlıklar, kaynak kodu düğmesi, sağ altta not, beyazdan lime'a geçen marka yazısı ve dumbbell'lı "Yukarı çık" bağlantısı.

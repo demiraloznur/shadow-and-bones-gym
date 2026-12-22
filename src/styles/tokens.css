@@ -6,8 +6,8 @@
   --color-text-muted: #a3a89b;
   --color-surface: #11120f;
   --color-border: #2a2c26; /* yalnızca ayırıcı çizgi */
-  --color-control-border: #74796c; /* yalnızca form alanı kenarlığı */
   --color-accent: #c9f23a;
+  --color-accent-calm: #b2d633; /* geniş zeminler için: aynı lime, daha az parlak */
   --color-on-accent: #000000;
 
   /* Yazı */

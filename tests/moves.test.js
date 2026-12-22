@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { fallAt, progressBetween, rollAngle, rollInAt } from '../src/motion/moves.js';
+import { fallAt, progressBetween, rollAngle, rollInAt, swayAt } from '../src/motion/moves.js';
 
 const steps = Array.from({ length: 101 }, (_, i) => i / 100);
 const toRadians = (degrees) => (degrees * Math.PI) / 180;
@@ -50,5 +50,13 @@ describe('fallAt', () => {
     const drops = heights.slice(1).map((height, i) => heights[i] - height);
     for (let i = 1; i < drops.length; i += 1) expect(drops[i]).toBeGreaterThan(drops[i - 1]);
     expect(Math.min(...heights)).toBe(0);
+  });
+});
+
+describe('swayAt', () => {
+  it('ekranın altında bir yana, ortasında düz, üstünde öbür yana yatar', () => {
+    expect(swayAt(0, 7)).toBe(7);
+    expect(swayAt(0.5, 7)).toBe(0);
+    expect(swayAt(1, 7)).toBe(-7);
   });
 });

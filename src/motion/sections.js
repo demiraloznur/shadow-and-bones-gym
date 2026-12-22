@@ -1,8 +1,9 @@
-import { fallAt, progressBetween, rollAngle, rollInAt } from './moves.js';
+import { fallAt, progressBetween, rollAngle, rollInAt, swayAt } from './moves.js';
 
 // Ekran yüksekliğine oranla: hareketin bittiği yer (üstten) ve sürdüğü kaydırma yolu.
-const ROLL = { endsAt: 0.55, length: 0.45 };
+const ROLL = { endsAt: 0.55, length: 0.45, alwaysInPlace: true };
 const FALL = { endsAt: 0.75, length: 0.3, stagger: 0.25 }; // stagger: ekranın sağ ucundaki bu kadar geç düşer
+const SWAY = 10; // Üyelik dumbbell'larının en fazla yatması (derece)
 const EMPTY_TOP = 0.08; // yük görsellerinin üstündeki boşluk, boyuna oranla
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -21,22 +22,23 @@ function placeOf(element) {
 /**
  * Hareketin başladığı ve bittiği kaydırma konumu.
  * Menüden bölüme atlayınca ekranda görünen her şey yerine oturmuş olur.
+ * alwaysInPlace: ekrana sığmayan içerik de bölüme varınca yerindedir.
  */
-function windowOf(place, section, { endsAt, length, stagger = 0 }) {
+function windowOf(place, section, { endsAt, length, stagger = 0, alwaysInPlace = false }) {
   const screen = window.innerHeight;
   const anchor = placeOf(section).top - parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop);
   let end = place.top + place.height / 2 - endsAt * screen;
-  if (place.top + place.height <= anchor + screen) end = Math.min(end, anchor - stagger * screen);
+  if (alwaysInPlace || place.top + place.height <= anchor + screen) end = Math.min(end, anchor - stagger * screen);
   end += (place.left / window.innerWidth) * stagger * screen;
   return { start: end - length * screen, end };
 }
 
-/** Programlar: plaka, satırın sağ ucunun dışından yuvarlanarak yerine gelir. */
+/** Programlar: üç plaka birlikte, ekranın sağından yuvarlanarak yerine gelir. */
 function programPlates() {
   const section = document.querySelector('#programlar');
+  const { start, end } = windowOf(placeOf(section.querySelector('.programs__list')), section, ROLL);
   return [...section.querySelectorAll('.plate')].map((plate) => {
     const place = placeOf(plate);
-    const { start, end } = windowOf(place, section, ROLL);
     const distance = document.documentElement.clientWidth - place.left;
     return {
       element: plate,
@@ -65,7 +67,7 @@ function schedulePlate() {
   }];
 }
 
-/** Üyelik: dumbbell'lar soldan sağa sırayla yukarıdan iner. Üstlerindeki yazıya değmeden, boşluğun içinde kalırlar. */
+/** Üyelik: dumbbell'lar soldan sağa sırayla yukarıdan iner, sayfa kaydıkça hafifçe yatar. Üstlerindeki yazıya değmeden, boşluğun içinde kalırlar. */
 function planDumbbells() {
   const section = document.querySelector('#uyelik');
   const gap = parseFloat(getComputedStyle(section.querySelector('.plans')).marginTop);
@@ -77,7 +79,9 @@ function planDumbbells() {
       element: image,
       styleAt(y) {
         const { height, opacity } = fallAt(progressBetween(y, start, end), from);
-        return { transform: `translateY(${-height.toFixed(2)}px)`, opacity: opacity.toFixed(3) };
+        const middle = place.top + place.height / 2;
+        const sway = swayAt(progressBetween(y, middle - window.innerHeight, middle), SWAY);
+        return { transform: `translateY(${-height.toFixed(2)}px) rotate(${sway.toFixed(2)}deg)`, opacity: opacity.toFixed(3) };
       },
     };
   });

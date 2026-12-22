@@ -62,17 +62,25 @@
   align-items: center;
   min-height: 44px;
   font-weight: 500;
-  color: var(--color-text-muted);
+  color: var(--color-accent);
   transition: color var(--transition-state);
 }
 
 .site-nav a:hover {
-  color: var(--color-accent);
+  color: var(--color-text);
 }
 
 .site-header .button {
   padding-inline: var(--space-md);
+  background: none;
+  border-color: var(--color-accent);
+  color: var(--color-text);
   white-space: nowrap;
+}
+
+.site-header .button:hover {
+  background: var(--color-accent);
+  color: var(--color-on-accent);
 }
 
 @media (max-width: 767.98px) {
@@ -98,7 +106,6 @@
   .site-nav a {
     min-height: 56px;
     font-size: var(--title-md);
-    color: var(--color-text);
   }
 
   .site-nav li + li {
@@ -211,12 +218,14 @@
 
   /*
     Görselin boyu, eninin 0,841 katıdır. İkinci sınır onu basık ekranlarda hero'nun içinde tutar.
-    left, sol plakayı "AĞIRLIĞI"nın son harfine sabitler.
+    left, sol plakayı "AĞIRLIĞI"nın son harfinden başlatır; sağda boşluk kalıyorsa yarısı kadar sağa kaydırır.
   */
   .hero__stage {
-    width: min(55vw, 1000px, (100svh - 98px) / 0.841);
+    --size: min(55vw, 1000px, (100svh - 98px) / 0.841);
+    --start: calc(var(--page-margin) + 2.6 * var(--display-hero));
+    width: var(--size);
     top: 50%;
-    left: calc(var(--page-margin) + 2.6 * var(--display-hero));
+    left: calc(var(--start) + max(0px, 100% - var(--page-margin) - var(--start) - var(--size)) / 2);
   }
 }
 
@@ -570,6 +579,7 @@
 
 /* --- Ders saatleri --- */
 .schedule {
+  --color-accent: var(--color-accent-calm);
   position: relative;
   overflow: clip;
   background: var(--color-accent);
@@ -598,9 +608,10 @@
 
 .legend {
   display: flex;
-  gap: var(--space-lg);
-  font-size: var(--label-sm);
-  font-weight: 500;
+  gap: var(--space-sm) var(--space-lg);
+  flex-wrap: wrap;
+  font-size: var(--body-lg);
+  font-weight: 600;
 }
 
 .legend li {
@@ -612,8 +623,8 @@
 .legend__swatch {
   display: grid;
   place-items: center;
-  width: 18px;
-  height: 18px;
+  width: 28px;
+  height: 28px;
   background: var(--color-on-accent);
 }
 
@@ -622,7 +633,7 @@
 }
 
 .legend__swatch--selected svg {
-  width: 12px;
+  width: 18px;
 }
 
 .legend__swatch--selected svg,
@@ -634,7 +645,7 @@
 
 .legend__swatch--full {
   background: none;
-  border: 1px dashed var(--color-on-accent);
+  border: 2px dashed var(--color-on-accent);
 }
 
 .schedule :focus-visible {
@@ -865,6 +876,21 @@ button.lesson[aria-pressed='true'] {
   }
 }
 
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  /* translate ve scale kullanılır, transform'u kaydırma animasyonu yazar (src/motion/sections.js). */
+  .plan > img {
+    transition:
+      translate 350ms cubic-bezier(0.2, 0, 0, 1),
+      scale 350ms cubic-bezier(0.2, 0, 0, 1);
+  }
+
+  .plan:hover > img,
+  .plan:has(:focus-visible) > img {
+    translate: 0 -10px;
+    scale: 1.06;
+  }
+}
+
 /* --- Deneme formu --- */
 .trial__inner {
   display: grid;
@@ -905,7 +931,7 @@ button.lesson[aria-pressed='true'] {
   min-height: 48px;
   padding: var(--space-sm) var(--space-md);
   background: var(--color-surface);
-  border: 1px solid var(--color-control-border);
+  border: 1px solid var(--color-accent);
   border-radius: var(--radius-control);
 }
 
@@ -930,7 +956,7 @@ button.lesson[aria-pressed='true'] {
   width: 24px;
   height: 24px;
   background: var(--color-surface);
-  border: 1px solid var(--color-control-border);
+  border: 1px solid var(--color-accent);
   border-radius: var(--radius-control);
   cursor: pointer;
 }
@@ -1020,43 +1046,107 @@ button.lesson[aria-pressed='true'] {
 .contact dt {
   font-size: var(--label-sm);
   font-weight: 500;
-  color: var(--color-text-muted);
+  color: var(--color-accent);
 }
 
 .contact dd {
   margin: var(--space-xs) 0 0;
 }
 
-.contact a {
-  display: inline-flex;
-  align-items: center;
-  min-width: 44px;
-  min-height: 44px;
-  margin-block: -10px; /* dokunma alanı büyür, satır hizası bozulmaz */
-  text-decoration: underline;
-  text-underline-offset: 4px;
-  transition: color var(--transition-state);
+.contact .button {
+  margin-top: var(--space-xs);
+  border-color: var(--color-accent);
 }
 
-.contact a:hover {
-  color: var(--color-accent);
+.contact .button:hover {
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+.contact .button svg:first-child {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+}
+
+.site-footer__end {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+  margin-top: var(--space-2xl);
+}
+
+.site-footer__side {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-lg);
 }
 
 .site-footer__note {
-  margin-top: var(--space-2xl);
+  max-width: 20ch;
   color: var(--color-text-muted);
+  text-align: right;
+}
+
+.to-top {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-xs);
+  padding: var(--space-sm);
+  font-weight: 600;
+}
+
+.to-top .arrow {
+  width: 28px;
+  height: 28px;
+  color: var(--color-accent);
+}
+
+.to-top img {
+  width: 128px;
+}
+
+.to-top img,
+.to-top .arrow {
+  transition: translate 250ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.to-top:hover :is(img, .arrow),
+.to-top:focus-visible :is(img, .arrow) {
+  translate: 0 -8px;
 }
 
 .wordmark {
-  margin-top: var(--space-2xl);
+  width: fit-content;
   margin-bottom: -0.12em; /* son satır alt kenarda hafifçe kesilir */
   font: 800 var(--display-footer) / 0.85 var(--font-display);
   letter-spacing: -0.02em;
+  background: linear-gradient(100deg, var(--color-text) 25%, var(--color-accent) 80%);
+  background-clip: text;
+  color: transparent;
 }
 
 @media (min-width: 768px) {
   .contact {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  /* Büyük yazı solda, yukarı çık düğmesi ve not sağ alt köşede. */
+  .site-footer__end {
+    flex-direction: row-reverse;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+
+  .site-footer__side {
+    flex-direction: column;
+    padding-bottom: var(--space-xl);
+  }
+
+  .site-footer__note {
+    max-width: none;
+    white-space: nowrap;
   }
 }
 
