@@ -33,7 +33,7 @@
 - `prefers-reduced-motion: reduce` açıksa ya da WebGL yoksa canlı 3D yüklenmez, hazır render gösterilir.
 - Sayfa 320px genişlikte yatay kaymaz.
 - `design/stitch-html/` yalnızca ölçü referansıdır, oradan kod kopyalanmaz.
-- Uydurma yorum, istatistik, ödül yok. Footer'da: "Kurgusal bir portfolyo projesidir."
+- Uydurma yorum, istatistik, ödül yok. Kurgusal olduğu KVKK metninde ve README'de yazar.
 - Bütçe: GLB en fazla 1,5 MB, hero görseli en fazla 150 KB, Three.js hariç ilk JavaScript en fazla 60 KB (gzip).
 
 ## 3. Stitch tasarımında düzeltilecekler
@@ -281,4 +281,4 @@ Canlı modelde parçalar birbirini karartmadığı için plakalar düz görünü
 - Ders saatlerinin zemini daha sakin bir lime: `#B2D633`. Durum etiketleri büyüdü.
 - Üyelik dumbbell'ları sayfa kaydıkça yatar, üstüne gelince kalkar.
 - Form alanlarının kenarlığı lime. Odakta ayrıca dış çerçeve, hatada açık renk kenarlık ve ikon vardır.
-- Footer: lime başlıklar, kaynak kodu düğmesi, sağ altta not, beyazdan lime'a geçen marka yazısı ve dumbbell'lı "Yukarı çık" bağlantısı.
+- Footer: lime başlıklar, sağ kenarda kaynak kodu düğmesi, yukarıdan aşağıya beyazdan lime'a geçen marka yazısı, sağ altta lime çizgiyle çevrili dumbbell'lı "Yukarı çık" bağlantısı. Kurgusal proje notu kaldırıldı.

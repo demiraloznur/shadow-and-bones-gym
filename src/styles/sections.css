@@ -1038,6 +1038,13 @@ button.lesson[aria-pressed='true'] {
   padding-top: var(--space-3xl);
 }
 
+.site-footer__top {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-lg);
+}
+
 .contact {
   display: grid;
   gap: var(--space-lg);
@@ -1053,17 +1060,17 @@ button.lesson[aria-pressed='true'] {
   margin: var(--space-xs) 0 0;
 }
 
-.contact .button {
-  margin-top: var(--space-xs);
+.site-footer .button {
+  flex: none;
   border-color: var(--color-accent);
 }
 
-.contact .button:hover {
+.site-footer .button:hover {
   background: var(--color-accent);
   color: var(--color-on-accent);
 }
 
-.contact .button svg:first-child {
+.site-footer .button svg:first-child {
   width: 20px;
   height: 20px;
   fill: currentColor;
@@ -1076,35 +1083,25 @@ button.lesson[aria-pressed='true'] {
   margin-top: var(--space-2xl);
 }
 
-.site-footer__side {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: var(--space-lg);
-}
-
-.site-footer__note {
-  max-width: 20ch;
-  color: var(--color-text-muted);
-  text-align: right;
-}
-
 .to-top {
   display: grid;
+  align-self: flex-end;
   justify-items: center;
-  gap: var(--space-xs);
-  padding: var(--space-sm);
+  gap: var(--space-sm);
+  color: var(--color-accent);
   font-weight: 600;
 }
 
 .to-top .arrow {
   width: 28px;
   height: 28px;
-  color: var(--color-accent);
 }
 
 .to-top img {
-  width: 128px;
+  width: 144px;
+  /* Görselin saydam kenarını izleyen ince lime çizgi. */
+  filter: drop-shadow(1px 0 var(--color-accent)) drop-shadow(-1px 0 var(--color-accent))
+    drop-shadow(0 1px var(--color-accent)) drop-shadow(0 -1px var(--color-accent));
 }
 
 .to-top img,
@@ -1122,31 +1119,38 @@ button.lesson[aria-pressed='true'] {
   margin-bottom: -0.12em; /* son satır alt kenarda hafifçe kesilir */
   font: 800 var(--display-footer) / 0.85 var(--font-display);
   letter-spacing: -0.02em;
-  background: linear-gradient(100deg, var(--color-text) 25%, var(--color-accent) 80%);
+  background: linear-gradient(to bottom, var(--color-text) 15%, var(--color-accent) 85%);
   background-clip: text;
   color: transparent;
 }
 
 @media (min-width: 768px) {
-  .contact {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+  .site-footer__top {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
   }
 
-  /* Büyük yazı solda, yukarı çık düğmesi ve not sağ alt köşede. */
+  .contact {
+    display: flex;
+    gap: var(--space-2xl);
+  }
+
+  /* Büyük yazı solda, yukarı çık düğmesi sağ alt köşede. */
   .site-footer__end {
     flex-direction: row-reverse;
     align-items: flex-end;
     justify-content: space-between;
   }
 
-  .site-footer__side {
-    flex-direction: column;
-    padding-bottom: var(--space-xl);
+  .to-top {
+    margin-bottom: var(--space-lg);
   }
+}
 
-  .site-footer__note {
-    max-width: none;
-    white-space: nowrap;
+@media (min-width: 1200px) {
+  .contact {
+    gap: 96px;
   }
 }
 
