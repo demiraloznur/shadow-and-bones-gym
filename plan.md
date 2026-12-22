@@ -199,7 +199,7 @@ Neon halka: yalnızca `plate_5`'in dış yüzünde, yarıçapı 96 mm, genişli�
 - `partFanDeg(partName, explode) -> number` (parçanın kendi merkezinde, dikey eksendeki dönüşü)
 - `createStage(canvas) -> Promise<{ setState(state), resize(), dispose() }>`
 
-- [ ] Önce testleri yaz:
+- [x] Önce testleri yaz:
 
 ```js
 expect(rectToWorld({ left: 0, top: 0, width: 500, height: 500 },
@@ -216,14 +216,14 @@ expect(partFanDeg('handle', 1)).toBe(0);
 expect(partFanDeg('plate_5_R', 1)).toBe(-partFanDeg('plate_5_L', 1));
 ```
 
-- [ ] Tam açılmış hâlde kayma (metre): `plate_5` 0.154, `plate_2_5` 0.2185, `plate_1_25` 0.274, `collar` 0.313. Toplam genişlik kapalıyken 0.36, açıkken yaklaşık 0.98. Tam açıkken plaka ve kilitler 24 derece döner; iki yanın neon dış yüzü kameraya bakar (yönler `blender/render_previews.py` ile aynı).
-- [ ] `stage.js`: saydam zemin, `NeutralToneMapping` (render'larla aynı; ACES neon rengi soldurur), sRGB. Işık, tek bir ortam haritasından gelir: panel yerleri ve parlaklıkları `design/3d-referans/isik-denemesi.html` içinde, beklenen görünüm aynı klasördeki `canli-3d-denemesi.png`. Modelin dönüş sırası `ZXY` (varsayılan sıra yanlış poz verir).
-- [ ] Bu görevde yalnızca hero canlıdır; parçalı ve form bölümlerinde render'lar kalır, geçişler Görev 6'dadır. Tuval, `data-stage="hero"` kutusunu sayfa kayarken de izler.
-- [ ] Three.js'i dinamik `import()` ile, ilk görüntü çizildikten sonra yükle. Hazır olunca hero görselini 200 ms'de gizle, tuvali göster.
-- [ ] Piksel oranı üst sınırı masaüstünde 2, mobilde 1.5. Sürekli çizim yok: yalnızca durum değişince çiz.
-- [ ] Hareket azaltma açıksa ya da WebGL yoksa `stage.js` hiç yüklenmez. Yükleme hata verirse render'lar yerinde kalır ve konsola anlamlı bir uyarı yazılır.
-- [ ] Kontrol: GLB adını geçici olarak boz, sayfa hâlâ eksiksiz görünmeli. Pencereyi 1440'tan 390'a daralt, dumbbell yerinde kalmalı.
-- [ ] Commit: `feat: canlı 3D dumbbell sahnesi`
+- [x] Tam açılmış hâlde kayma (metre): `plate_5` 0.154, `plate_2_5` 0.2185, `plate_1_25` 0.274, `collar` 0.313. Toplam genişlik kapalıyken 0.36, açıkken yaklaşık 0.98. Tam açıkken plaka ve kilitler 24 derece döner; iki yanın neon dış yüzü kameraya bakar (yönler `blender/render_previews.py` ile aynı).
+- [x] `stage.js`: saydam zemin, `NeutralToneMapping` (render'larla aynı; ACES neon rengi soldurur), sRGB. Işık, tek bir ortam haritasından gelir: panel yerleri ve parlaklıkları `design/3d-referans/isik-denemesi.html` içinde, beklenen görünüm aynı klasördeki `canli-3d-denemesi.png`. Modelin dönüş sırası `ZXY` (varsayılan sıra yanlış poz verir).
+- [x] Bu görevde yalnızca hero canlıdır; parçalı ve form bölümlerinde render'lar kalır, geçişler Görev 6'dadır. Tuval, `data-stage="hero"` kutusunu sayfa kayarken de izler.
+- [x] Three.js'i dinamik `import()` ile, ilk görüntü çizildikten sonra yükle. Hazır olunca hero görselini 200 ms'de gizle, tuvali göster.
+- [x] Piksel oranı üst sınırı masaüstünde 2, mobilde 1.5. Sürekli çizim yok: yalnızca durum değişince çiz.
+- [x] Hareket azaltma açıksa ya da WebGL yoksa `stage.js` hiç yüklenmez. Yükleme hata verirse render'lar yerinde kalır ve konsola anlamlı bir uyarı yazılır.
+- [x] Kontrol: GLB adını geçici olarak boz, sayfa hâlâ eksiksiz görünmeli. Pencereyi 1440'tan 390'a daralt, dumbbell yerinde kalmalı.
+- [x] Commit: `feat: canlı 3D dumbbell sahnesi`
 
 ## Görev 6: Scroll animasyonu
 

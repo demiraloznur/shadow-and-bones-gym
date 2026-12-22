@@ -1,0 +1,32 @@
+import { rectToWorld } from './layout.js';
+
+/** Yerleşimin ölçü aldığı kamera. Ekran koordinatları bununla 3D dünyaya çevrilir. */
+export const CAMERA = { fovDeg: 30, distance: 5 };
+
+/**
+ * Hazır görsellerin çekildiği pozlar (açılar derece).
+ * still: kırpılmış görselin kapladığı genişlik ve merkezinin modelin merkezine uzaklığı (metre).
+ */
+export const POSES = {
+  hero: {
+    rotX: 0,
+    rotY: 20,
+    rotZ: -25,
+    explode: 0,
+    still: { width: 0.32759, centerX: -0.001175, centerY: 0.0015275 },
+  },
+  exploded: { rotX: 4, rotY: 0, rotZ: 0, explode: 1, still: { width: 0.975, centerX: 0, centerY: 0 } },
+};
+
+/** Modeli, ekrandaki kutuda duran hazır görselle aynı yere ve boyuta getiren durum. */
+export function stateForRect({ still, ...pose }, rect, viewport, camera = CAMERA) {
+  const box = rectToWorld(rect, viewport, camera);
+  const scale = box.width / still.width;
+  return { x: box.x - still.centerX * scale, y: box.y - still.centerY * scale, scale, ...pose, opacity: 1 };
+}
+
+/** İki durumun arasını bulur. t: 0 başlangıç, 1 bitiş. */
+export function interpolateState(from, to, t) {
+  const amount = Math.min(Math.max(t, 0), 1);
+  return Object.fromEntries(Object.keys(from).map((key) => [key, from[key] + (to[key] - from[key]) * amount]));
+}
