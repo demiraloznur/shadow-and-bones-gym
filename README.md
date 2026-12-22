@@ -1,0 +1,111 @@
+# SHADOW AND BONES GYM 3D
+
+> A one-page website for a fictional gym, built around a 3D adjustable dumbbell that comes apart as you scroll. It uses plain JavaScript, Three.js and GSAP ScrollTrigger, and the dumbbell is modelled with Blender Python scripts. The page itself is in Turkish and stays complete without WebGL, and with reduced motion turned on.
+
+**Canlı site:** https://demiraloznur.github.io/shadow-and-bones-gym-3d/
+
+![Sayfa kaydırıldıkça dumbbell'ın parçalarına ayrılması ve formun yanında yere inmesi](docs/gorseller/animasyon.gif)
+
+Kurgusal bir spor salonu için hazırlanmış, Türkçe, tek sayfalık bir portfolyo projesi. Ziyaretçi programlara, haftalık derslere ve üyelik planlarına bakar, sonra ücretsiz deneme formunu doldurur. Dumbbell sayfa boyunca ona eşlik eder.
+
+| Hero | Parçalı görünüm |
+|---|---|
+| ![Hero: başlığın yanında duran dumbbell](docs/gorseller/hero.jpg) | ![Parçalı görünüm: kilitler, plakalar ve sap, etiketleriyle](docs/gorseller/parcali.jpg) |
+
+## Özellikler
+
+- **Canlı 3D dumbbell:** Kaydırdıkça düzleşir, parçalarına ayrılır, formun yanında yeniden iner. Kaydırma hızı ele geçirilmez, geri kaydırınca aynı yoldan döner.
+- **Her ekrana göre yerleşim:** Modelin yeri HTML'deki kutulardan hesaplanır. Dar ekranda parçalı görünüm dikey durur.
+- **Yuvarlanan plakalar:** Dönüş miktarı, alınan yolun yarıçapa bölümüdür, bu yüzden plakalar kaymaz.
+- **Ders programı, üyelik ve form:** Seçilen ders ve plan forma taşınır. Form alanları Türkçe hata mesajlarıyla doğrulanır.
+- **3D olmadan da eksiksiz:** WebGL yoksa, model yüklenemezse ya da hareket azaltma açıksa aynı modelden çizilmiş hazır görseller kalır.
+- **Klavyeyle kullanım:** Menü, ders ve plan seçimi ile form klavyeyle tamamlanabilir.
+
+## Teknolojiler
+
+- [Vite](https://vite.dev), sade JavaScript (ES modülleri) ve CSS
+- [Three.js](https://threejs.org) ve [GSAP ScrollTrigger](https://gsap.com/scrolltrigger/)
+- [Vitest](https://vitest.dev)
+- [Blender](https://www.blender.org) ve Python (model, dokular, sabit görseller)
+- GitHub Actions ve GitHub Pages
+
+## Kurulum
+
+Node.js 22.12 ya da üstü gerekir.
+
+```bash
+git clone https://github.com/demiraloznur/shadow-and-bones-gym-3d.git
+cd shadow-and-bones-gym-3d
+npm install
+npm run dev
+```
+
+Terminalde yazan adresi aç (genelde http://localhost:5173/shadow-and-bones-gym-3d/).
+
+Yayın sürümünü denemek için:
+
+```bash
+npm run build
+npm run preview
+```
+
+## Testler
+
+```bash
+npm test
+```
+
+Testler sayfayı bilmeyen hesap ve veri fonksiyonlarını dener: 3D yerleşim, parçalanma, kaydırma zamanlaması, yuvarlanma ve düşüş, ders programı, fiyatlar, form doğrulama. `main` dalına her push'ta [GitHub Actions](.github/workflows/deploy.yml) testleri çalıştırır; testler geçerse siteyi yayınlar.
+
+## Klasör yapısı
+
+```text
+├─ index.html            sayfanın içeriği
+├─ src/
+│  ├─ main.js            modülleri başlatır
+│  ├─ data/              ders programı ve fiyatlar
+│  ├─ ui/                menü, ders programı, planlar, form
+│  ├─ three/             canlı 3D sahne, ışık, pozlar, kaydırma
+│  ├─ motion/            plaka ve dumbbell görsellerinin kaydırma hareketleri
+│  └─ styles/
+├─ public/               3D model, hazır görseller, favicon
+├─ blender/              modeli ve görselleri üreten Python dosyaları
+├─ tests/
+├─ design/               Stitch tasarımı ve referanslar (siteye dahil değil)
+└─ docs/                 uygulama planı ve README görselleri
+```
+
+## Blender dosyalarını çalıştırma
+
+Siteyi çalıştırmak için Blender gerekmez; üretilen dosyalar `public/` içinde hazırdır. Modeli değiştirmek istersen Blender 5.3 ile, proje klasöründe sırayla:
+
+```bash
+# 1. Modeli kurar, blender/dumbbell.blend olarak kaydeder
+blender --background --factory-startup --python blender/build_dumbbell.py
+
+# 2. Ölçüleri denetler
+blender --background blender/dumbbell.blend --python-exit-code 1 --python blender/check_model.py
+
+# 3. Site için public/models/dumbbell.glb dosyasını üretir ve denetler
+blender --background --factory-startup --python blender/export_glb.py
+blender --background --factory-startup --python-exit-code 1 --python blender/check_glb.py
+
+# 4. public/renders/ içindeki hazır görselleri çizer (yavaştır)
+blender --background --factory-startup --python blender/render_stills.py -- --engine cycles --samples 128 --scale 100
+```
+
+`blender` komutu bulunamazsa yerine Blender programının tam yolunu yaz.
+
+## Nasıl yapıldı
+
+- İlk tasarım Google Stitch'te yapıldı. Ekranlar `design/` klasöründe duruyor.
+- Kod ve Blender script'leri Claude Code ile yazıldı.
+- Yönlendirme, kararlar ve onaylar bana ait. İş, [uygulama planındaki](docs/plan.md) görevlere bölündü; her görevin sonucuna bakıp onay verdim ya da düzeltme istedim.
+
+## Bilinen sınırlar
+
+- Form bir demodur: yazılanlar hiçbir yere gönderilmez ve kaydedilmez.
+- Spor salonu, fiyatlar, ders programı ve adres kurgusaldır.
+- Yalnızca Windows'ta, Chrome ile denendi; Edge'de sadece parçalı görünüme bakıldı. Telefon boyutları tarayıcıda taklit edildi. Gerçek telefonda, Safari'de, Firefox'ta ve ekran okuyucuyla denenmedi.
+- Bazı bilgisayarlarda Chrome'un parçalı görünümün alt ucunu kestiği görüldü. Buna karşı bir önlem eklendi, ama hata geliştirme bilgisayarında tekrarlanamadığı için çözüldüğü doğrulanmadı.
+- JavaScript kapalıysa ders programı ve fiyatlar görünmez.
