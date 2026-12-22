@@ -223,11 +223,16 @@
   .hero__inner {
     min-height: min(calc(100svh - var(--header-height)), 900px);
   }
-}
 
-@media (min-width: 1440px) {
+  /* em = başlığın yazı boyutu. Başlık küçülünce dumbbell aynı harfin ucunda kalır. */
+  .hero__visual {
+    font-size: var(--display-hero);
+  }
+
   .hero__stage {
-    left: 359px;
+    top: calc(50% + 0.405em);
+    left: 2.137em;
+    width: min(55vw, 1000px, max(4.7em, var(--hero-free-height) * 1.365));
   }
 }
 
@@ -741,6 +746,21 @@
 
 .contact dd {
   margin: var(--space-xs) 0 0;
+}
+
+.contact a {
+  display: inline-flex;
+  align-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  margin-block: -10px; /* dokunma alanı büyür, satır hizası bozulmaz */
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  transition: color var(--transition-state);
+}
+
+.contact a:hover {
+  color: var(--color-accent);
 }
 
 .site-footer__note {
