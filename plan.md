@@ -225,6 +225,16 @@ expect(partFanDeg('plate_5_R', 1)).toBe(-partFanDeg('plate_5_L', 1));
 - [x] Kontrol: GLB adını geçici olarak boz, sayfa hâlâ eksiksiz görünmeli. Pencereyi 1440'tan 390'a daralt, dumbbell yerinde kalmalı.
 - [x] Commit: `feat: canlı 3D dumbbell sahnesi`
 
+## Görev 5b: Canlı modelde gölge
+
+Canlı modelde parçalar birbirini karartmadığı için plakalar düz görünüyor. Beklenen sonuç: `design/3d-referans/golge-denemesi.png` (sol: render, orta: önce, sağ: sonra). Yöntem referansı: `design/3d-referans/golge_hesabi.py`.
+
+- [ ] `export_glb.py`: her köşe için açıklık değerini (0 kapalı, 1 açık) iki kez hesapla, ikinci UV kanalına yaz: `u` = birleşik dumbbell içinde, `v` = parça tek başınayken. 48 ışın, en fazla 0,35 m.
+- [ ] `stage.js`: `aoMap` olarak soldan sağa 0-1 giden küçük bir geçiş dokusu kullan (`channel = 1`). Dokunun matrisi parçalanmaya göre iki değer arasında geçer: `u' = (1 - explode) * u + explode * v`. Böylece parçalar ayrılınca aradaki gölge de kalkar.
+- [ ] `environmentIntensity` 0.7 yerine 1.0.
+- [ ] GLB yine en fazla 1,5 MB. Aşarsa yalnızca normal ve UV verisini küçült, konum verisine dokunma; parça merkezleri kaymasın.
+- [ ] Commit: `feat: canlı modelde gölge`
+
 ## Görev 6: Scroll animasyonu
 
 **Dosyalar:** `src/three/scroll.js`, `src/styles/sections.css`
@@ -239,6 +249,7 @@ expect(partFanDeg('plate_5_R', 1)).toBe(-partFanDeg('plate_5_L', 1));
 | Üyelik | Üç dumbbell, soldan sağa kısa aralıkla yerine oturur | Render + CSS |
 | Deneme formu | Dumbbell birleşik iner, zemine oturur ve durur. Sekme yok, ağır hissettirir | Canlı 3D |
 
+- [ ] Işık, parçalanma boyunca yumuşak geçsin. `stage.js` şu an `explode` 0.5 olunca ortam haritasını bir anda değiştiriyor; bu ekranda ani parlama yapar.
 - [ ] Durumları GSAP ScrollTrigger ile `scrub: 0.5` kullanarak bağla. Scroll'u ele geçirme; hız her zaman kullanıcıda kalır.
 - [ ] Etiket çizgilerinin ucunu parçanın ekrandaki konumundan hesapla: "Teknik" `handle`, "Yük" `plate_5_L`, "Güvenlik" `collar_R`.
 - [ ] Mobilde parçalı görünüm dikeydir (rotZ 90), etiketler sırayla sağa ve sola dizilir.
