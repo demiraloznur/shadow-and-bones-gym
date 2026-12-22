@@ -4,3 +4,4 @@ dist
 *.blend1
 blender/*.blend
 blender/onizleme/
+__pycache__/

@@ -85,7 +85,7 @@ def pose(view):
         base, side = part.name.rsplit("_", 1) if part.name != "handle" else ("handle", "R")
         shift = EXPLODE.get(base, 0) * explode * (1 if side == "R" else -1)
         if base == "collar" and "collar_at" in view:
-            shift = view["collar_at"] - abs(part.location.x)
+            shift = (view["collar_at"] - abs(part.location.x)) * (1 if side == "R" else -1)
         part.hide_render = "only" in view and part.name not in view["only"]
         direction = 0 if base == "handle" else -1 if side == "R" else 1
         fan = Matrix.Rotation(math.radians(FAN * explode * direction), 4, "Z")
@@ -93,9 +93,8 @@ def pose(view):
         part.matrix_world = placement @ Matrix.Translation((shift, 0, 0)) @ center_x @ fan @ center_x.inverted() @ part.matrix_world
 
 
-def render(name, options):
-    bpy.ops.wm.open_mainfile(filepath=bpy.data.filepath)
-    view = VIEWS[name]
+def stage(name, view, options):
+    """Açık sahneye pozu, kamerayı, ışığı ve render ayarlarını kurar. render_stills.py de bunu kullanır."""
     scene = bpy.context.scene
     bpy.context.view_layer.update()
     pose(view)
@@ -132,22 +131,41 @@ def render(name, options):
         scene.render.engine = "BLENDER_EEVEE"
         scene.eevee.taa_render_samples = options.samples
         scene.eevee.use_raytracing = True
-
     scene.render.image_settings.file_format = "PNG"
-    scene.render.filepath = os.path.join(FOLDER, options.prefix + name + ".png")
+
+
+def write(name, path):
+    bpy.context.scene.render.filepath = path
     started = time.time()
     bpy.ops.render.render(write_still=True)
-    print(f"RENDER {name}: {time.time() - started:.0f} sn -> {scene.render.filepath}", flush=True)
+    print(f"RENDER {name}: {time.time() - started:.0f} sn -> {path}", flush=True)
 
 
-parser = argparse.ArgumentParser()
-parser.add_argument("--engine", choices=("eevee", "cycles"), default="eevee")
-parser.add_argument("--samples", type=int, default=32)
-parser.add_argument("--scale", type=int, default=50)
-parser.add_argument("--views", default=",".join(VIEWS))
-parser.add_argument("--prefix", default="")
-parser.add_argument("--transform", default="Khronos PBR Neutral")
-parser.add_argument("--exposure", type=float, default=0.0)
-options = parser.parse_args(sys.argv[sys.argv.index("--") + 1 :] if "--" in sys.argv else [])
-for view_name in options.views.split(","):
-    render(view_name, options)
+def options_parser(views):
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--engine", choices=("eevee", "cycles"), default="eevee")
+    parser.add_argument("--samples", type=int, default=32)
+    parser.add_argument("--scale", type=int, default=50)
+    parser.add_argument("--views", default=",".join(views))
+    parser.add_argument("--prefix", default="")
+    parser.add_argument("--transform", default="Khronos PBR Neutral")
+    parser.add_argument("--exposure", type=float, default=0.0)
+    return parser
+
+
+def script_arguments():
+    return sys.argv[sys.argv.index("--") + 1 :] if "--" in sys.argv else []
+
+
+if __name__ == "__main__":
+    parser = options_parser(VIEWS)
+    parser.add_argument("--glb", help="dumbbell.blend yerine bu GLB dosyasını çiz")
+    options = parser.parse_args(script_arguments())
+    for view_name in options.views.split(","):
+        if options.glb:
+            bpy.ops.wm.read_factory_settings(use_empty=True)
+            bpy.ops.import_scene.gltf(filepath=os.path.abspath(options.glb))
+        else:
+            bpy.ops.wm.open_mainfile(filepath=os.path.join(os.path.dirname(FOLDER), "dumbbell.blend"))
+        stage(view_name, VIEWS[view_name], options)
+        write(view_name, os.path.join(FOLDER, options.prefix + view_name + ".png"))

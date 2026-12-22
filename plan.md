@@ -179,15 +179,15 @@ expect(validateTrialForm({ ...valid, consent: false }).consent)
 Neon halka: yalnızca `plate_5`'in dış yüzünde, yarıçapı 96 mm, genişliği 3 mm. Küçük plakalar takılıyken de görünür, bu yüzden bir, iki ve üç plakalı hâllerin hepsinde vardır.
 
 - [x] `blender --version` çalıştır. Komut yoksa kurulu Blender'ın tam yolunu bul ya da kullanıcıya sor. Blender bağlantısı (MCP) varsa ara kontroller için kullanılabilir, ama kaynak her zaman bu Python dosyalarıdır.
-- [ ] `build_dumbbell.py`: parçaları tabloya göre kur. Tüm dış kenarlara 1,5-3 mm pah (bevel) ver, çünkü siyah kenarlar ışığı bununla yakalar. Plakalarda dış dudak, içe göçük yüz ve çelik göbek olsun. Vida dişi geometri, tutma yerinin tırtığı normal map olsun.
+- [x] `build_dumbbell.py`: parçaları tabloya göre kur. Tüm dış kenarlara 1,5-3 mm pah (bevel) ver, çünkü siyah kenarlar ışığı bununla yakalar. Plakalarda dış dudak, içe göçük yüz ve çelik göbek olsun. Vida dişi geometri, tutma yerinin tırtığı normal map olsun.
 - [x] Malzemeler: kauçuk (`#080808` civarı, metallic 0, roughness 0.50-0.56, lekesiz), çelik (metallic 1, roughness 0.25-0.35), neon (`#C9F23A`, ışıma yok).
-- [ ] **Texture bake:** Blender'ın prosedürel malzemeleri GLB'ye aktarılmaz. Roughness ve normal haritalarını 1024px olarak bake et, malzemeye görsel olarak bağla.
-- [ ] Deneme render'ı al ve `design/dumbbell-referans/parcali.jpg` ile yan yana göster. **Kullanıcı onaylamadan devam etme.** Oyuncak ya da plastik görünüyorsa sırayla pah, roughness ve ışığı düzelt.
-- [ ] `export_glb.py`: transform'ları uygula, GLB üret. Dosya 1,5 MB'ı aşarsa `gltf-transform` ile sıkıştır; seçilen sıkıştırmanın yükleyicisini Görev 5'te ekle.
-- [ ] `render_stills.py` (Cycles, saydam zemin): `hero`, `exploded`, `rest` (kauçuk zeminli), `plate-front` (simetrik ışık, çünkü sayfada dönecek), `load-1`, `load-2`, `load-3`. WebP'ye çevir.
-- [ ] Üç yük görselinde kamera, ışık ve ölçek birebir aynı olsun. `load-1` yalnızca `plate_5`; `load-2` ona `plate_2_5`; `load-3` ona `plate_1_25` ekler. Kilitler son plakaya dayanır.
-- [ ] Sayfadaki tüm geçici Stitch görsellerini bu render'larla değiştir.
-- [ ] Commit: `feat: dumbbell modeli ve render'lar`
+- [x] **Texture bake:** Blender'ın prosedürel malzemeleri GLB'ye aktarılmaz. Roughness ve normal haritalarını 1024px olarak bake et, malzemeye görsel olarak bağla.
+- [x] Deneme render'ı al ve `design/dumbbell-referans/parcali.jpg` ile yan yana göster. **Kullanıcı onaylamadan devam etme.** Oyuncak ya da plastik görünüyorsa sırayla pah, roughness ve ışığı düzelt.
+- [x] `export_glb.py`: transform'ları uygula, GLB üret. Dosya 1,5 MB'ı aşarsa `gltf-transform` ile sıkıştır; seçilen sıkıştırmanın yükleyicisini Görev 5'te ekle.
+- [x] `render_stills.py` (Cycles, saydam zemin): `hero`, `exploded`, `rest` (kauçuk zeminli), `plate-front` (simetrik ışık, çünkü sayfada dönecek), `load-1`, `load-2`, `load-3`. WebP'ye çevir.
+- [x] Üç yük görselinde kamera, ışık ve ölçek birebir aynı olsun. `load-1` yalnızca `plate_5`; `load-2` ona `plate_2_5`; `load-3` ona `plate_1_25` ekler. Kilitler son plakaya dayanır.
+- [x] Sayfadaki tüm geçici Stitch görsellerini bu render'larla değiştir.
+- [x] Commit: `feat: dumbbell modeli ve render'lar`
 
 ## Görev 5: Canlı 3D sahne
 

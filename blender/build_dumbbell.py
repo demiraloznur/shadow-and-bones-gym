@@ -28,6 +28,9 @@ GRIP_DIAMETER, GRIP_LENGTH = 30, 130
 STOP_DIAMETER, STOP_THICKNESS, STOP_X = 45, 10, 70
 THREAD_DIAMETER, TOTAL_LENGTH = 25, 360
 THREAD_PITCH = 4
+# Bir dişin kesiti: (adımın oranı, dişin yüksekliği)
+THREAD_PROFILE = [(0, 0), (0.10, 0), (0.18, 0.12), (0.34, 0.88), (0.42, 1), (0.66, 1), (0.74, 0.88), (0.90, 0.12)]
+KNURL_AROUND, KNURL_STEP = 44, 0.0026  # tırtık: çevredeki sayısı, eksendeki adımı (metre)
 RING_RADIUS, RING_WIDTH = 96, 3
 
 
@@ -72,6 +75,7 @@ def loft(name, rings, materials):
     bmesh.ops.recalc_face_normals(mesh, faces=mesh.faces)
 
     data = bpy.data.meshes.new(name)
+    data["profile_mm"] = length[-1]  # UV'nin dikey yönü bu uzunluğa yayılır
     mesh.to_mesh(data)
     mesh.free()
     for material in materials:
@@ -81,11 +85,10 @@ def loft(name, rings, materials):
 
 def thread_rings(x0, x1, radius, mat=0):
     """Vida dişi. Satırlar sarmalı izler: her satır bir turda bir diş adımı ilerler."""
-    profile = [(0, 0), (0.10, 0), (0.18, 0.12), (0.34, 0.88), (0.42, 1), (0.66, 1), (0.74, 0.88), (0.90, 0.12)]
     turns = math.ceil((x1 - x0) / THREAD_PITCH) + 1
     rings = []
     for turn in range(turns):
-        for offset, height in profile:
+        for offset, height in THREAD_PROFILE:
 
             def x_at(angle, base=turn + offset - 1):
                 return min(max(x0 + THREAD_PITCH * (base + angle / (2 * math.pi)), x0), x1)
@@ -276,6 +279,11 @@ class Nodes:
         radius = self.math("SQRT", self.math("ADD", self.math("MULTIPLY", axes[1], axes[1]), self.math("MULTIPLY", axes[2], axes[2])))
         return axes[0], radius, self.math("ARCTAN2", axes[2], axes[1])
 
+    def brush_vector(self, x, radius, angle):
+        """Fırça izi: çevre boyunca uzun, eksen boyunca çok ince çizgiler."""
+        inputs = {0: self.math("MULTIPLY", x, 5000), 1: self.math("MULTIPLY", radius, 5000), 2: self.math("MULTIPLY", angle, 1.5)}
+        return self.add("ShaderNodeCombineXYZ", inputs).outputs[0]
+
     def set(self, **inputs):
         for key, value in inputs.items():
             self.put(self.shader.inputs[key.replace("_", " ")], value)
@@ -313,9 +321,7 @@ def rubber_material():
 def steel_material(knurled=False):
     n = Nodes("steel_knurled" if knurled else "steel")
     x, radius, angle = n.cylinder()
-    # Fırça izi: çevre boyunca uzun, eksen boyunca çok ince çizgiler.
-    lines = n.add("ShaderNodeCombineXYZ", {0: n.math("MULTIPLY", x, 5000), 1: n.math("MULTIPLY", radius, 5000), 2: n.math("MULTIPLY", angle, 1.5)}).outputs[0]
-    brush = n.noise(lines, 1.0, 3, 0.6)
+    brush = n.noise(n.brush_vector(x, radius, angle), 1.0, 3, 0.6)
     wear = n.noise(n.position(), 45, 4, 0.6)
     roughness = n.math("ADD", n.remap(brush, 0.3, 0.7, 0.26, 0.32), n.remap(wear, 0.4, 0.7, 0.0, 0.03))
     normal = n.bump(brush, 0.00002, 0.35)
@@ -323,8 +329,8 @@ def steel_material(knurled=False):
 
     if knurled:
         # Çapraz iki sarmal oluğun kesişimi: sivri küçük baklavalar.
-        around = n.math("MULTIPLY", angle, 44 / (2 * math.pi))
-        along = n.math("DIVIDE", x, 0.0026)
+        around = n.math("MULTIPLY", angle, KNURL_AROUND / (2 * math.pi))
+        along = n.math("DIVIDE", x, KNURL_STEP)
         first = n.math("PINGPONG", n.math("ADD", around, along), 0.5)
         second = n.math("PINGPONG", n.math("SUBTRACT", around, along), 0.5)
         height = n.math("MULTIPLY", n.math("MINIMUM", first, second), 2.0)
@@ -363,13 +369,16 @@ def finish_normals(part):
         bpy.ops.object.modifier_apply(modifier=modifier.name)
 
 
-def build():
-    bpy.ops.wm.read_factory_settings(use_empty=True)
-    rubber, steel, knurl, neon = rubber_material(), steel_material(), steel_material(True), neon_material()
+def turned(data):
+    """Parçanın sol tarafa takılan kopyası: dikey eksende 180 derece dönmüş."""
+    copy = data.copy()
+    copy.transform(Matrix.Rotation(math.pi, 4, "Z"))
+    return copy
 
-    right = loft("handle", handle_rings(), [steel, knurl])
-    left = right.copy()
-    left.transform(Matrix.Rotation(math.pi, 4, "Z"))
+
+def both_halves(right):
+    """Sapın sağ yarısına dönmüş kopyasını ekler."""
+    left = turned(right)
     mesh = bmesh.new()
     mesh.from_mesh(right)
     mesh.from_mesh(left)
@@ -377,6 +386,14 @@ def build():
     mesh.to_mesh(right)
     mesh.free()
     bpy.data.meshes.remove(left)
+    return right
+
+
+def build():
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    rubber, steel, knurl, neon = rubber_material(), steel_material(), steel_material(True), neon_material()
+
+    right = both_halves(loft("handle", handle_rings(), [steel, knurl]))
     finish_normals(add_part("handle", right, 0))
 
     parts = {name: (loft(name, plate_rings(d, t, name == "plate_5"), [rubber, steel, neon]), x) for name, (d, t, x) in PLATES.items()}

@@ -1,0 +1,258 @@
+"""
+Web için hafif modeli kurar, dokularını bake eder ve public/models/dumbbell.glb olarak yazar.
+
+Ölçüler ve malzemeler build_dumbbell.py'den gelir; burada yalnızca halka sayısı azaltılır.
+Dokular karo gibi döşenir: küçük bir parça bake edilir, yüzeyde tekrar eder. Böylece küçük dosyada net kalırlar.
+
+Çalıştırma:  blender --background --factory-startup --python blender/export_glb.py
+"""
+
+import math
+import os
+import sys
+
+import bpy
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import build_dumbbell as source  # noqa: E402
+
+TARGET = os.path.join(HERE, "..", "public", "models", "dumbbell.glb")
+MM = source.MM
+# mm; bir halka silinince çizgi en fazla bu kadar kayabilir. Plakada düşük: dudak ve kalıp izi kalsın.
+TOLERANCE, PLATE_TOLERANCE = 0.35, 0.25
+LIGHT_THREAD = [(0, 0), (0.36, 1), (0.64, 1)]
+HANDLE_SEGMENTS, COLLAR_SEGMENTS, PLATE_SEGMENTS = 40, 84, 60
+
+KNURL_CELLS = 4  # bir karodaki baklava sayısı; KNURL_AROUND'u tam bölmeli
+RUBBER_TILE = 0.12  # metre
+STEEL_TILE = 0.04
+
+
+# --- Hafif geometri -----------------------------------------------------------
+
+
+def simplify(rings, tolerance):
+    """Düz giden halkaları atar. Dişler, yıldız kollar ve malzeme sınırları olduğu gibi kalır."""
+
+    def distance(p, a, b):
+        dx, dy = b[0] - a[0], b[1] - a[1]
+        size = math.hypot(dx, dy)
+        if size == 0:
+            return math.dist(p[:2], a[:2])
+        t = max(0, min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / size**2))
+        return math.hypot(p[0] - a[0] - t * dx, p[1] - a[1] - t * dy)
+
+    def reduce(run):
+        if len(run) < 3:
+            return run
+        far = max(range(1, len(run) - 1), key=lambda k: distance(run[k], run[0], run[-1]))
+        if distance(run[far], run[0], run[-1]) <= tolerance:
+            return [run[0], run[-1]]
+        return reduce(run[: far + 1])[:-1] + reduce(run[far:])
+
+    result, run = [], []
+    for k, ring in enumerate(rings):
+        if callable(ring[0]) or callable(ring[1]):
+            result += reduce(run) + [ring]
+            run = []
+            continue
+        run.append(ring)
+        if k + 1 < len(rings) and rings[k + 1][2] != ring[2]:
+            result += reduce(run)
+            run = []
+    return result + reduce(run)
+
+
+def light_mesh(name, rings, materials, segments, tolerance=TOLERANCE):
+    source.SEGMENTS = segments
+    return source.loft(name, simplify(rings, tolerance), materials)
+
+
+def set_uv(data):
+    """Dokuların gerçek ölçüde döşenmesi için UV yazar (1 birim = 1 karo)."""
+    uv = data.uv_layers[0].data
+    length = data["profile_mm"] * MM
+    for face in data.polygons:
+        kind = data.materials[face.material_index].name
+        corners = [(i, data.vertices[data.loops[i].vertex_index].co) for i in face.loop_indices]
+        if kind == "rubber":
+            flat = abs(face.normal.x) > 0.7
+            around = round(2 * math.pi * 0.0875 / RUBBER_TILE)
+            for i, p in corners:
+                uv[i].uv = (p.y / RUBBER_TILE, p.z / RUBBER_TILE) if flat else (uv[i].uv[0] * around, p.x / RUBBER_TILE)
+        else:
+            repeat, tile = (source.KNURL_AROUND / KNURL_CELLS, KNURL_CELLS * source.KNURL_STEP) if kind == "steel_knurled" else (1, STEEL_TILE)
+            for i, _ in corners:
+                uv[i].uv = (uv[i].uv[0] * repeat, uv[i].uv[1] * length / tile)
+
+
+# --- Dokular ------------------------------------------------------------------
+
+
+def tile_nodes(width, height):
+    """build_dumbbell malzemelerini düz bir karoya taşıyan Nodes. Gürültü halka üzerinde dolaşır, karo dikişsiz olur."""
+
+    class TileNodes(source.Nodes):
+        def turns(self):
+            axes = self.add("ShaderNodeSeparateXYZ", {0: self.add("ShaderNodeTexCoord").outputs["UV"]}).outputs
+            return [self.math("MULTIPLY", axes[k], 2 * math.pi) for k in (0, 1)]
+
+        def position(self):
+            u, v = self.turns()
+            ru, rv = width / (2 * math.pi), height / (2 * math.pi)
+            circle = [
+                self.math("MULTIPLY", self.math(kind, angle), radius)
+                for angle, radius in ((u, ru), (v, rv))
+                for kind in ("COSINE", "SINE")
+            ]
+            vector = self.add("ShaderNodeCombineXYZ", {k: circle[k] for k in range(3)}).outputs[0]
+            self.fourth = {vector.node.name: circle[3]}
+            return vector
+
+        def noise(self, vector, scale, detail=4.0, roughness=0.55):
+            output = super().noise(vector, scale, detail, roughness)
+            if vector.node.name in getattr(self, "fourth", {}):
+                output.node.noise_dimensions = "4D"
+                self.put(output.node.inputs["W"], self.fourth[vector.node.name])
+            return output
+
+        def cylinder(self):
+            u, v = self.turns()
+            return self.math("MULTIPLY", v, height / (2 * math.pi)), 0.0, u
+
+        def brush_vector(self, x, radius, angle):
+            around = [self.math("MULTIPLY", self.math(kind, angle), 1.5) for kind in ("COSINE", "SINE")]
+            return self.add("ShaderNodeCombineXYZ", {0: self.math("MULTIPLY", x, 5000), 1: around[0], 2: around[1]}).outputs[0]
+
+    return TileNodes
+
+
+def bake_tile(name, make, width, height, pixels, shrink=2, color=False):
+    """Malzemeyi gerçek ölçüsündeki düz bir karoya kurar; normal, roughness ve istenirse renk görüntülerini döndürür."""
+    original = source.Nodes
+    source.Nodes = tile_nodes(width, height)
+    material = make()
+    source.Nodes = original
+    tree = material.node_tree
+
+    plane = bpy.data.meshes.new("karo")
+    plane.from_pydata([(0, 0, 0), (width, 0, 0), (width, height, 0), (0, height, 0)], [], [(0, 1, 2, 3)])
+    layer = plane.uv_layers.new(name="UVMap")
+    for i, corner in enumerate([(0, 0), (1, 0), (1, 1), (0, 1)]):
+        layer.data[i].uv = corner
+    plane.materials.append(material)
+    tile = bpy.data.objects.new("karo", plane)
+    bpy.context.collection.objects.link(tile)
+    bpy.context.view_layer.objects.active = tile
+    tile.select_set(True)
+
+    shader = next(n for n in tree.nodes if n.type == "BSDF_PRINCIPLED")
+    output = next(n for n in tree.nodes if n.type == "OUTPUT_MATERIAL")
+    target = tree.nodes.new("ShaderNodeTexImage")
+    tree.nodes.active = target
+    images = {}
+    for kind, bake in [("normal", "NORMAL"), ("roughness", "ROUGHNESS"), *([("color", "EMIT")] if color else [])]:
+        # Roughness yumuşak geçişlidir ve GLB'ye PNG olarak girer; küçüğü yeter.
+        size = [n // shrink for n in pixels] if kind == "roughness" else pixels
+        image = bpy.data.images.new(f"{name}_{kind}", *size)
+        image.colorspace_settings.name = "sRGB" if kind == "color" else "Non-Color"
+        target.image = image
+        if bake == "EMIT":
+            glow = tree.nodes.new("ShaderNodeEmission")
+            tree.links.new(shader.inputs["Base Color"].links[0].from_socket, glow.inputs[0])
+            tree.links.new(glow.outputs[0], output.inputs[0])
+        bpy.ops.object.bake(type=bake, margin=0)
+        image.file_format = "JPEG"
+        image.filepath_raw = os.path.join(bpy.app.tempdir, image.name + ".jpg")
+        bpy.context.scene.render.image_settings.quality = 88
+        image.save(quality=88)
+        image.pack()
+        images[kind] = image
+    bpy.data.objects.remove(tile)
+    return images
+
+
+def web_material(name, images, color, metallic):
+    """Yalnızca görüntü dokuları olan, GLB'ye aktarılabilen malzeme."""
+    n = source.Nodes(name)
+
+    def texture(kind):
+        return n.add("ShaderNodeTexImage", image=images[kind]).outputs[0]
+
+    channels = n.add("ShaderNodeSeparateColor", {0: texture("roughness")})
+    normal = n.add("ShaderNodeNormalMap", {"Color": texture("normal")})
+    n.set(
+        Base_Color=texture("color") if "color" in images else source.srgb(color),
+        Metallic=metallic,
+        Roughness=channels.outputs[1],
+        Normal=normal.outputs[0],
+    )
+    return n.material
+
+
+# --- Kurulum ------------------------------------------------------------------
+
+
+def build_light():
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    scene = bpy.context.scene
+    scene.render.engine = "CYCLES"
+    scene.cycles.device = "CPU"
+    scene.cycles.samples = 4
+
+    around = 2 * math.pi * source.GRIP_DIAMETER / 2 * MM * KNURL_CELLS / source.KNURL_AROUND
+    maps = {
+        "rubber": bake_tile("rubber", source.rubber_material, RUBBER_TILE, RUBBER_TILE, (1024, 1024), shrink=4),
+        "steel": bake_tile("steel", source.steel_material, 0.08, STEEL_TILE, (256, 1024)),
+        "steel_knurled": bake_tile("knurl", knurl_tile, around, KNURL_CELLS * source.KNURL_STEP, (512, 512), color=True),
+    }
+    for material in list(bpy.data.materials):
+        bpy.data.materials.remove(material)
+    rubber = web_material("rubber", maps["rubber"], "#080808", 0.0)
+    steel = web_material("steel", maps["steel"], "#C9CBCD", 1.0)
+    knurl = web_material("steel_knurled", maps["steel_knurled"], "", 1.0)
+    neon = source.neon_material()
+
+    source.THREAD_PROFILE = LIGHT_THREAD
+    handle = light_mesh("handle", source.handle_rings(), [steel, knurl], HANDLE_SEGMENTS)
+    set_uv(handle)
+    source.finish_normals(source.add_part("handle", source.both_halves(handle), 0))
+
+    parts = {
+        name: (light_mesh(name, source.plate_rings(d, t, name == "plate_5"), [rubber, steel, neon], PLATE_SEGMENTS, PLATE_TOLERANCE), x)
+        for name, (d, t, x) in source.PLATES.items()
+    }
+    parts["collar"] = (light_mesh("collar", source.collar_rings(), [steel], COLLAR_SEGMENTS), source.COLLAR[2])
+    for name, (data, x) in parts.items():
+        set_uv(data)
+        # Sol parça dönmüş geometriyle gelir: düğümlerin dönüşü sıfır, merkezi kendi ortasında kalır.
+        for side, mesh in ((1, data), (-1, source.turned(data))):
+            part = source.add_part(f"{name}_{'R' if side == 1 else 'L'}", mesh, x)
+            part.location.x = side * x * MM
+            source.finish_normals(part)
+
+
+def knurl_tile():
+    """Tırtığın karosu: açı, bütün çevre yerine KNURL_CELLS baklavayı dolaşır."""
+    whole = source.KNURL_AROUND
+    source.KNURL_AROUND = KNURL_CELLS
+    material = source.steel_material(True)
+    source.KNURL_AROUND = whole
+    return material
+
+
+if __name__ == "__main__":
+    build_light()
+    os.makedirs(os.path.dirname(TARGET), exist_ok=True)
+    bpy.ops.export_scene.gltf(
+        filepath=os.path.abspath(TARGET),
+        export_format="GLB",
+        export_yup=True,
+        export_apply=True,
+        export_animations=False,
+        export_image_format="AUTO",
+    )
+    counts = {o.name: sum(len(f.vertices) - 2 for f in o.data.polygons) for o in bpy.data.objects if o.type == "MESH"}
+    print("UCGEN", counts, "toplam", sum(counts.values()))
+    print("BOYUT", round(os.path.getsize(TARGET) / 1024), "KB")
