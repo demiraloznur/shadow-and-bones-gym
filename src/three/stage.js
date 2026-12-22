@@ -12,7 +12,10 @@ const { degToRad, lerp } = MathUtils;
 
 const pixelRatio = () => Math.min(window.devicePixelRatio, window.innerWidth < 768 ? 1.5 : 2);
 
-/** Three.js sahnesini kurar. Yalnızca setState çağrıldığında çizer; resize'dan sonra setState gerekir. */
+/** Araya girip tarayıcıya dokunma ve kaydırmaya yanıt verme fırsatı tanır. */
+const pause = () => new Promise((resolve) => setTimeout(resolve));
+
+/** Three.js sahnesini kurar. Ağır adımların arasında durur ki sayfa donmasın. Yalnızca setState çağrıldığında çizer; resize'dan sonra setState gerekir. */
 export async function createStage(canvas) {
   const renderer = new WebGLRenderer({ canvas, antialias: true, alpha: true });
   renderer.toneMapping = NeutralToneMapping; // Blender render'larıyla aynı renkler
@@ -25,22 +28,28 @@ export async function createStage(canvas) {
     throw error;
   }
 
-  const lighting = createLighting(renderer);
+  await pause();
+  const lighting = await createLighting(renderer);
+  await pause();
   const shade = createShade();
   const scene = new Scene();
-  scene.environment = lighting.texture;
+  scene.environment = lighting.textureFor({ explode: 0 });
   scene.add(model);
   model.rotation.order = 'ZXY'; // Blender'daki poz sırası: önce Y, sonra X, en son Z
 
   const parts = [];
+  const textures = new Set([shade.texture]);
   model.traverse((object) => {
     if (/^(handle|.+_[LR])$/.test(object.name)) {
       const { min, max } = new Box3().setFromObject(object);
       parts.push({ object, restX: object.position.x, radius: (max.y - min.y) / 2 });
     }
     if (object.material) object.material.aoMap = shade.texture;
-    for (const map of ['map', 'normalMap', 'roughnessMap']) {
-      if (object.material?.[map]) object.material[map].anisotropy = 8;
+    for (const map of ['map', 'normalMap', 'roughnessMap', 'metalnessMap']) {
+      const texture = object.material?.[map];
+      if (!texture) continue;
+      texture.anisotropy = 8;
+      textures.add(texture);
     }
   });
 
@@ -72,8 +81,7 @@ export async function createStage(canvas) {
       object.position.x = restX + partOffsetX(object.name, explode);
       object.rotation.y = degToRad(partFanDeg(object.name, explode));
     }
-    lighting.setExplode(explode);
-    scene.environment = grounded ? lighting.grounded : lighting.texture;
+    scene.environment = lighting.textureFor({ explode, grounded });
     scene.environmentRotation.z = degToRad(lightZ);
     shade.setExplode(explode);
     canvas.style.opacity = opacity;
@@ -94,19 +102,23 @@ export async function createStage(canvas) {
   }
 
   resize();
+  for (const texture of textures) {
+    renderer.initTexture(texture);
+    await pause();
+  }
   await renderer.compileAsync(scene, camera);
 
   return {
     setState,
     resize,
     partEdge,
+    prepare: lighting.prepare,
     dispose() {
       model.traverse(({ geometry, material }) => {
         geometry?.dispose();
-        for (const map of ['map', 'normalMap', 'roughnessMap', 'metalnessMap']) material?.[map]?.dispose();
         material?.dispose();
       });
-      shade.texture.dispose();
+      for (const texture of textures) texture.dispose();
       lighting.dispose();
       renderer.dispose();
     },

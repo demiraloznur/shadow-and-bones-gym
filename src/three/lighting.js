@@ -97,31 +97,69 @@ function createMixer(renderer, from, to, target) {
 }
 
 /**
- * Sahnenin ışığı. setExplode, birleşik ve parçalı görünümün ışıkları arasında yumuşakça geçer.
- * grounded, dumbbell zemindeyken kullanılan ışıktır.
- * @returns {{ texture: Texture, grounded: Texture, setExplode(explode: number): void, dispose(): void }}
+ * draw'un kullanacağı shader'ları arka planda derletir. draw bir kez prova edilir: çizim yerine yalnızca derleme başlar.
+ * Prova olmazsa ilk gerçek çizim derlemenin bitmesini bekler ve sayfa o sırada donar.
  */
-export function createLighting(renderer) {
-  const generator = new PMREMGenerator(renderer);
-  const assembled = createEnvironment(generator, PANELS);
-  const exploded = createEnvironment(generator, [...PANELS, ...FRONT_PANELS]);
-  const mixed = createEnvironment(generator, PANELS);
-  const grounded = createEnvironment(generator, FLOOR_PANELS);
-  generator.dispose();
+async function compileFor(renderer, draw) {
+  const { render } = renderer;
+  const compiling = new Map();
+  renderer.render = (scene, camera) => {
+    const key = scene.material ?? scene;
+    if (!compiling.has(key)) compiling.set(key, renderer.compileAsync(scene, camera));
+  };
+  try {
+    draw();
+  } finally {
+    renderer.render = render;
+  }
+  await Promise.all(compiling.values());
+}
 
-  const mixer = createMixer(renderer, assembled, exploded, mixed);
-  let current = 0;
+/** İlk istendiğinde üretir, sonra aynısını verir. */
+function lazy(make) {
+  let made;
+  return () => (made ??= make());
+}
+
+/**
+ * Sahnenin ışığı. Bir harita üretmek telefonda uzun sürer; açılışta yalnızca hero'nunki üretilir.
+ * Kalanlar prepare ile boş zamanda ya da ilk istendiğinde hazırlanır.
+ * @returns {Promise<{ textureFor(state): Texture, prepare: Array<() => void | Promise<void>>, dispose(): void }>}
+ *   textureFor: birleşik ve parçalı görünümün ışıkları arasında yumuşakça geçer; grounded, zemindeki ışıktır.
+ */
+export async function createLighting(renderer) {
+  const generator = new PMREMGenerator(renderer);
+  const made = [generator];
+  const keep = (item) => {
+    made.push(item);
+    return item;
+  };
+
+  await compileFor(renderer, () => createEnvironment(generator, PANELS).dispose());
+  const assembled = keep(createEnvironment(generator, PANELS));
+  const exploded = lazy(() => keep(createEnvironment(generator, [...PANELS, ...FRONT_PANELS])));
+  const grounded = lazy(() => keep(createEnvironment(generator, FLOOR_PANELS)));
+  const mixed = lazy(() => {
+    const target = keep(assembled.clone());
+    target.texture.isPMREMTexture = true; // clone bu işareti kopyalamaz
+    return { texture: target.texture, amount: 0, mixer: keep(createMixer(renderer, assembled, exploded(), target)) };
+  });
+
+  function mix(amount) {
+    const result = mixed();
+    if (result.amount !== amount) result.mixer.mix(amount);
+    result.amount = amount;
+    return result.texture;
+  }
 
   return {
-    texture: mixed.texture,
-    grounded: grounded.texture,
-    setExplode(explode) {
-      if (explode === current) return;
-      current = explode;
-      mixer.mix(explode);
+    textureFor({ explode, grounded: isGrounded }) {
+      if (isGrounded) return grounded().texture;
+      return explode === 0 ? assembled.texture : mix(explode);
     },
+    prepare: [exploded, () => compileFor(renderer, () => mixed().mixer.mix(0)), grounded],
     dispose() {
-      for (const item of [assembled, exploded, mixed, grounded, mixer]) item.dispose();
+      for (const item of made) item.dispose();
     },
   };
 }

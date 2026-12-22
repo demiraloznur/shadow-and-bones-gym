@@ -23,6 +23,9 @@ async function firstPaint(image) {
   await new Promise((resolve) => requestAnimationFrame(() => setTimeout(resolve)));
 }
 
+/** Tarayıcının boş kaldığı ilk ana kadar bekler (Safari'de kısa bir süre). */
+const idle = () => new Promise((resolve) => (window.requestIdleCallback ?? ((run) => setTimeout(run, 200)))(resolve));
+
 /**
  * Hero, "Her parçanın bir işi var" ve deneme formu bölümlerindeki hazır görsellerin yerine tek bir canlı model koyar.
  * Herhangi bir adım başarısız olursa görseller ve normal bölüm yüksekliği geri gelir.
@@ -169,4 +172,11 @@ export async function initLive() {
   await canvas.animate({ opacity: [0, canvas.style.opacity] }, FADE_MS).finished;
   if (!stage) return;
   for (const image of stills) image.style.opacity = 0; // opacity alternatif metni ekran okuyucudan saklamaz
+
+  // Aşağıdaki bölümlerin ışıkları, kişi oraya varmadan boş zamanda birer birer hazırlanır.
+  for (const prepare of stage.prepare) {
+    await idle();
+    if (!stage) return;
+    await prepare();
+  }
 }
