@@ -7,11 +7,17 @@ Dokular karo gibi döşenir: küçük bir parça bake edilir, yüzeyde tekrar ed
 Çalıştırma:  blender --background --factory-startup --python blender/export_glb.py
 """
 
+import json
 import math
 import os
+import struct
 import sys
+from collections import defaultdict
 
 import bpy
+import numpy as np
+from mathutils import Vector
+from mathutils.bvhtree import BVHTree
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -27,6 +33,8 @@ HANDLE_SEGMENTS, COLLAR_SEGMENTS, PLATE_SEGMENTS = 40, 84, 60
 KNURL_CELLS = 4  # bir karodaki baklava sayısı; KNURL_AROUND'u tam bölmeli
 RUBBER_TILE = 0.12  # metre
 STEEL_TILE = 0.04
+
+SHADE_RAYS, SHADE_REACH = 48, 0.35  # köşe başına ışın sayısı ve ışının boyu (metre)
 
 
 # --- Hafif geometri -----------------------------------------------------------
@@ -191,6 +199,118 @@ def web_material(name, images, color, metallic):
     return n.material
 
 
+# --- Gölge --------------------------------------------------------------------
+
+
+def ray_directions():
+    """Yukarı bakan yarım küreye eşit dağılmış, dik açılara ağırlık veren yönler."""
+    golden = (1 + math.sqrt(5)) / 2
+    directions = []
+    for i in range(SHADE_RAYS):
+        z = math.sqrt(1 - (i + 0.5) / SHADE_RAYS)
+        r, angle = math.sqrt(1 - z * z), 2 * math.pi * i / golden
+        directions.append(Vector((r * math.cos(angle), r * math.sin(angle), z)))
+    return directions
+
+
+def surface_of(parts):
+    """Işınların çarpabileceği yüzey: parçaların sahnedeki bütün üçgenleri."""
+    points, faces = [], []
+    for part in parts:
+        start = len(points)
+        points += [part.matrix_world @ v.co for v in part.data.vertices]
+        faces += [[start + k for k in face.vertices] for face in part.data.polygons]
+    return BVHTree.FromPolygons(points, faces)
+
+
+def openness(surface, point, normal, directions):
+    """Noktanın ne kadar açıkta olduğu: 0 tamamen kapalı, 1 tamamen açık."""
+    turn = Vector((0, 0, 1)).rotation_difference(normal)
+    origin = point + normal * 0.0004
+    free = sum(surface.ray_cast(origin, turn @ d, SHADE_REACH)[0] is None for d in directions)
+    return free / len(directions)
+
+
+def ring_key(point, normal):
+    """Aynı halkada duran ve aynı yöne bakan köşelerin ortak adı."""
+    radius = math.hypot(point.y, point.z)
+    outward = (normal.y * point.y + normal.z * point.z) / radius
+    return round(point.x, 5), round(radius, 5), round(normal.x, 1), round(outward, 1)
+
+
+def add_shade(parts):
+    """İkinci UV kanalına açıklık yazar: u birleşik dumbbell içinde, v parça tek başınayken."""
+    bpy.context.view_layer.update()
+    directions = ray_directions()
+    together = surface_of(parts)
+    for part in parts:
+        alone = surface_of([part])
+        mesh = part.data
+        corners = [(mesh.vertices[c.vertex_index].co, n.vector) for c, n in zip(mesh.loops, mesh.corner_normals)]
+        keys = [(*(round(k, 5) for k in p), *(round(k, 2) for k in n)) for p, n in corners]
+        shade = {}
+        for key, (point, normal) in zip(keys, corners):
+            if key not in shade:
+                world = part.matrix_world @ point
+                shade[key] = [openness(surface, world, normal, directions) for surface in (together, alone)]
+        if part.name.startswith("plate"):
+            # Plaka yuvarlaktır: halka boyunca ortalama, az sayıda ışının bıraktığı ışınsal çizgileri siler.
+            rings = defaultdict(dict)
+            for key, corner in zip(keys, corners):
+                rings[ring_key(*corner)][key] = shade[key]
+            for ring in rings.values():
+                shade.update(dict.fromkeys(ring, np.mean(list(ring.values()), axis=0)))
+        layer = mesh.uv_layers.new(name="Shade", do_init=False)
+        for i, key in enumerate(keys):
+            u, v = shade[key]
+            layer.data[i].uv = (u, 1 - v)  # glTF dikey ekseni çevirir
+
+
+def compact(path):
+    """Normalleri ve gölge kanalını 16 bite indirir. Konumlara dokunmaz, parça merkezleri kaymaz."""
+    with open(path, "rb") as file:
+        raw = file.read()
+    json_size = struct.unpack_from("<I", raw, 12)[0]
+    doc, data = json.loads(raw[20 : 20 + json_size]), raw[28 + json_size :]
+    views = [data[v.get("byteOffset", 0) :][: v["byteLength"]] for v in doc["bufferViews"]]
+
+    used = {(kind, i) for m in doc["meshes"] for p in m["primitives"] for kind, i in p["attributes"].items()}
+    for kind, index in used:
+        if kind not in ("NORMAL", "TEXCOORD_1"):
+            continue
+        accessor = doc["accessors"][index]
+        view = doc["bufferViews"][accessor["bufferView"]]
+        size = 3 if kind == "NORMAL" else 2
+        values = np.frombuffer(views[accessor["bufferView"]], "<f4").reshape(-1, size)
+        assert len(values) == accessor["count"], "her veri kendi bölümünde olmalı"
+        if kind == "NORMAL":
+            packed = np.zeros((len(values), 4), "<i2")  # dördüncü sayı yalnızca hizalama içindir
+            packed[:, :3] = np.round(np.clip(values, -1, 1) * 32767)
+            view["byteStride"] = 8
+            accessor["componentType"] = 5122
+        else:
+            packed = np.round(np.clip(values, 0, 1) * 65535).astype("<u2")
+            accessor["componentType"] = 5123
+        accessor["normalized"] = True
+        accessor.pop("min", None)
+        accessor.pop("max", None)
+        views[accessor["bufferView"]] = packed.tobytes()
+
+    body = b""
+    for view, content in zip(doc["bufferViews"], views):
+        view["byteOffset"], view["byteLength"] = len(body), len(content)
+        body += content + bytes(-len(content) % 4)
+    doc["buffers"][0]["byteLength"] = len(body)
+    for field in ("extensionsUsed", "extensionsRequired"):
+        doc[field] = sorted({*doc.get(field, []), "KHR_mesh_quantization"})
+    head = json.dumps(doc, separators=(",", ":")).encode()
+    head += b" " * (-len(head) % 4)
+    with open(path, "wb") as file:
+        file.write(struct.pack("<4sII", b"glTF", 2, 28 + len(head) + len(body)))
+        file.write(struct.pack("<I4s", len(head), b"JSON") + head)
+        file.write(struct.pack("<I4s", len(body), b"BIN\0") + body)
+
+
 # --- Kurulum ------------------------------------------------------------------
 
 
@@ -231,6 +351,7 @@ def build_light():
             part = source.add_part(f"{name}_{'R' if side == 1 else 'L'}", mesh, x)
             part.location.x = side * x * MM
             source.finish_normals(part)
+    add_shade([o for o in bpy.context.scene.objects if o.type == "MESH"])
 
 
 def knurl_tile():
@@ -253,6 +374,7 @@ if __name__ == "__main__":
         export_animations=False,
         export_image_format="AUTO",
     )
+    compact(TARGET)
     counts = {o.name: sum(len(f.vertices) - 2 for f in o.data.polygons) for o in bpy.data.objects if o.type == "MESH"}
     print("UCGEN", counts, "toplam", sum(counts.values()))
     print("BOYUT", round(os.path.getsize(TARGET) / 1024), "KB")

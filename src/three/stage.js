@@ -2,10 +2,11 @@ import { MathUtils, NeutralToneMapping, PerspectiveCamera, Scene, WebGLRenderer 
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { partFanDeg, partOffsetX } from './explode.js';
 import { createLighting } from './lighting.js';
+import { createShade } from './shading.js';
 import { CAMERA } from './states.js';
 
 const MODEL_URL = `${import.meta.env.BASE_URL}models/dumbbell.glb`;
-const LIGHT_INTENSITY = 0.7;
+const LIGHT_INTENSITY = 1;
 // Hazır görsellerin çekildiği kamera uzaklığı, model ölçeği 1 iken (metre).
 const EYE_DISTANCE = { assembled: 1.8, exploded: 3 };
 const { degToRad, lerp } = MathUtils;
@@ -26,6 +27,7 @@ export async function createStage(canvas) {
   }
 
   const lighting = createLighting(renderer);
+  const shade = createShade();
   const scene = new Scene();
   scene.environmentIntensity = LIGHT_INTENSITY;
   scene.environment = lighting.assembled.texture;
@@ -35,6 +37,7 @@ export async function createStage(canvas) {
   const parts = [];
   model.traverse((object) => {
     if (/^(handle|.+_[LR])$/.test(object.name)) parts.push({ object, restX: object.position.x });
+    if (object.material) object.material.aoMap = shade.texture;
     for (const map of ['map', 'normalMap', 'roughnessMap']) {
       if (object.material?.[map]) object.material[map].anisotropy = 8;
     }
@@ -69,6 +72,7 @@ export async function createStage(canvas) {
       object.rotation.y = degToRad(partFanDeg(object.name, explode));
     }
     scene.environment = (explode < 0.5 ? lighting.assembled : lighting.exploded).texture;
+    shade.setExplode(explode);
     canvas.style.opacity = opacity;
     aimCamera(state);
     renderer.render(scene, camera);
@@ -91,6 +95,7 @@ export async function createStage(canvas) {
         for (const map of ['map', 'normalMap', 'roughnessMap', 'metalnessMap']) material?.[map]?.dispose();
         material?.dispose();
       });
+      shade.texture.dispose();
       lighting.assembled.dispose();
       lighting.exploded.dispose();
       renderer.dispose();

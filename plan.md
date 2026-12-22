@@ -229,11 +229,11 @@ expect(partFanDeg('plate_5_R', 1)).toBe(-partFanDeg('plate_5_L', 1));
 
 Canlı modelde parçalar birbirini karartmadığı için plakalar düz görünüyor. Beklenen sonuç: `design/3d-referans/golge-denemesi.png` (sol: render, orta: önce, sağ: sonra). Yöntem referansı: `design/3d-referans/golge_hesabi.py`.
 
-- [ ] `export_glb.py`: her köşe için açıklık değerini (0 kapalı, 1 açık) iki kez hesapla, ikinci UV kanalına yaz: `u` = birleşik dumbbell içinde, `v` = parça tek başınayken. 48 ışın, en fazla 0,35 m.
-- [ ] `stage.js`: `aoMap` olarak soldan sağa 0-1 giden küçük bir geçiş dokusu kullan (`channel = 1`). Dokunun matrisi parçalanmaya göre iki değer arasında geçer: `u' = (1 - explode) * u + explode * v`. Böylece parçalar ayrılınca aradaki gölge de kalkar.
-- [ ] `environmentIntensity` 0.7 yerine 1.0.
-- [ ] GLB yine en fazla 1,5 MB. Aşarsa yalnızca normal ve UV verisini küçült, konum verisine dokunma; parça merkezleri kaymasın.
-- [ ] Commit: `feat: canlı modelde gölge`
+- [x] `export_glb.py`: her köşe için açıklık değerini (0 kapalı, 1 açık) iki kez hesapla, ikinci UV kanalına yaz: `u` = birleşik dumbbell içinde, `v` = parça tek başınayken. 48 ışın, en fazla 0,35 m.
+- [x] `stage.js`: `aoMap` olarak soldan sağa 0-1 giden küçük bir geçiş dokusu kullan (`channel = 1`). Dokunun matrisi parçalanmaya göre iki değer arasında geçer: `u' = (1 - explode) * u + explode * v`. Böylece parçalar ayrılınca aradaki gölge de kalkar.
+- [x] `environmentIntensity` 0.7 yerine 1.0.
+- [x] GLB yine en fazla 1,5 MB. Aşarsa yalnızca normal ve UV verisini küçült, konum verisine dokunma; parça merkezleri kaymasın.
+- [x] Commit: `feat: canlı modelde gölge`
 
 ## Görev 6: Scroll animasyonu
 
