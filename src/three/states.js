@@ -5,7 +5,8 @@ export const CAMERA = { fovDeg: 30, distance: 5 };
 
 /**
  * Hazır görsellerin çekildiği pozlar (açılar derece).
- * still: kırpılmış görselin kapladığı genişlik ve merkezinin modelin merkezine uzaklığı (metre).
+ * lightZ: ışıkların dönüşü. Dikey pozda modelle birlikte döner, yoksa plaka yüzleri griye çalar.
+ * still: kırpılmış görselin kapladığı genişlik (dikey pozda yükseklik) ve merkezinin modelin merkezine uzaklığı (metre).
  */
 export const POSES = {
   hero: {
@@ -13,15 +14,25 @@ export const POSES = {
     rotY: 20,
     rotZ: -25,
     explode: 0,
+    lightZ: 0,
     still: { width: 0.32759, centerX: -0.001175, centerY: 0.0015275 },
   },
-  exploded: { rotX: 4, rotY: 0, rotZ: 0, explode: 1, still: { width: 0.975, centerX: 0, centerY: 0 } },
+  exploded: { rotX: 4, rotY: 0, rotZ: 0, explode: 1, lightZ: 0, still: { width: 0.975, centerX: 0, centerY: 0 } },
+  // Dar ekran: sol uç yukarıda, böylece etiketler HTML'deki sırayla yukarıdan aşağı okunur.
+  explodedVertical: {
+    rotX: 4,
+    rotY: 0,
+    rotZ: -90,
+    explode: 1,
+    lightZ: -90,
+    still: { height: 0.975, centerX: 0, centerY: 0 },
+  },
 };
 
 /** Modeli, ekrandaki kutuda duran hazır görselle aynı yere ve boyuta getiren durum. */
 export function stateForRect({ still, ...pose }, rect, viewport, camera = CAMERA) {
   const box = rectToWorld(rect, viewport, camera);
-  const scale = box.width / still.width;
+  const scale = still.height ? (box.width * rect.height) / rect.width / still.height : box.width / still.width;
   return { x: box.x - still.centerX * scale, y: box.y - still.centerY * scale, scale, ...pose, opacity: 1 };
 }
 

@@ -54,7 +54,7 @@ describe('parçalı görünüm', () => {
     expect(partOffsetX('plate_5_R', 1)).toBeCloseTo(0.154);
     expect(partOffsetX('plate_5_L', 1)).toBeCloseTo(-0.154);
     expect(partOffsetX('plate_2_5_R', 1)).toBeCloseTo(0.2185);
-    expect(partOffsetX('plate_1_25_L', 0.5)).toBeCloseTo(-0.137);
+    expect(partOffsetX('plate_1_25_L', 1)).toBeCloseTo(-0.274);
     expect(partOffsetX('collar_R', 1)).toBeCloseTo(0.313);
     expect(partOffsetX('collar_R', 0)).toBe(0);
   });
@@ -62,11 +62,17 @@ describe('parçalı görünüm', () => {
   test('iki yan birbirinin tersine döner, neon dış yüzler kameraya bakar', () => {
     expect(partFanDeg('plate_5_R', 1)).toBe(-partFanDeg('plate_5_L', 1));
     expect(partFanDeg('plate_5_R', 1)).toBe(-24);
-    expect(partFanDeg('collar_L', 0.5)).toBe(12);
+    expect(partFanDeg('collar_L', 1)).toBe(24);
   });
 });
 
 describe('stateForRect', () => {
+  it('dikey pozda boyu, kutunun yüksekliği belirler', () => {
+    const state = stateForRect(POSES.explodedVertical, { left: 0, top: 0, width: 100, height: 500 }, viewport, camera);
+    expect(state.scale).toBeCloseTo(2 / 0.975);
+    expect(state).toMatchObject({ rotZ: -90, explode: 1 });
+  });
+
   it('model, kutunun içindeki hazır görselle aynı yere ve boyuta gelir', () => {
     const pose = { ...POSES.hero, still: { width: 0.5, centerX: 0.1, centerY: -0.05 } };
     const state = stateForRect(pose, { left: 0, top: 0, width: 500, height: 500 }, viewport, camera);

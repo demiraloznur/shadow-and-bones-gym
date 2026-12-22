@@ -1,4 +1,4 @@
-import { MathUtils, NeutralToneMapping, PerspectiveCamera, Scene, WebGLRenderer } from 'three';
+import { Box3, MathUtils, NeutralToneMapping, PerspectiveCamera, Scene, Vector3, WebGLRenderer } from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { partFanDeg, partOffsetX } from './explode.js';
 import { createLighting } from './lighting.js';
@@ -30,13 +30,16 @@ export async function createStage(canvas) {
   const shade = createShade();
   const scene = new Scene();
   scene.environmentIntensity = LIGHT_INTENSITY;
-  scene.environment = lighting.assembled.texture;
+  scene.environment = lighting.texture;
   scene.add(model);
   model.rotation.order = 'ZXY'; // Blender'daki poz sırası: önce Y, sonra X, en son Z
 
   const parts = [];
   model.traverse((object) => {
-    if (/^(handle|.+_[LR])$/.test(object.name)) parts.push({ object, restX: object.position.x });
+    if (/^(handle|.+_[LR])$/.test(object.name)) {
+      const { min, max } = new Box3().setFromObject(object);
+      parts.push({ object, restX: object.position.x, radius: (max.y - min.y) / 2 });
+    }
     if (object.material) object.material.aoMap = shade.texture;
     for (const map of ['map', 'normalMap', 'roughnessMap']) {
       if (object.material?.[map]) object.material[map].anisotropy = 8;
@@ -63,7 +66,7 @@ export async function createStage(canvas) {
   }
 
   function setState(state) {
-    const { x, y, scale, rotX, rotY, rotZ, explode, opacity } = state;
+    const { x, y, scale, rotX, rotY, rotZ, lightZ, explode, opacity } = state;
     model.position.set(x, y, 0);
     model.scale.setScalar(scale);
     model.rotation.set(degToRad(rotX), degToRad(rotY), degToRad(rotZ));
@@ -71,7 +74,8 @@ export async function createStage(canvas) {
       object.position.x = restX + partOffsetX(object.name, explode);
       object.rotation.y = degToRad(partFanDeg(object.name, explode));
     }
-    scene.environment = (explode < 0.5 ? lighting.assembled : lighting.exploded).texture;
+    lighting.setExplode(explode);
+    scene.environmentRotation.z = degToRad(lightZ);
     shade.setExplode(explode);
     canvas.style.opacity = opacity;
     aimCamera(state);
@@ -83,12 +87,20 @@ export async function createStage(canvas) {
     renderer.setSize(canvas.clientWidth, canvas.clientHeight, false);
   }
 
+  /** Son çizimde parçanın üst (side 1) ya da alt (side -1) kenarının tuvaldeki yeri (piksel). */
+  function partEdge(name, side) {
+    const { object, radius } = parts.find((part) => part.object.name === name);
+    const point = object.localToWorld(new Vector3(0, side * radius, 0)).project(camera);
+    return { x: ((point.x + 1) / 2) * canvas.clientWidth, y: ((1 - point.y) / 2) * canvas.clientHeight };
+  }
+
   resize();
   await renderer.compileAsync(scene, camera);
 
   return {
     setState,
     resize,
+    partEdge,
     dispose() {
       model.traverse(({ geometry, material }) => {
         geometry?.dispose();
@@ -96,8 +108,7 @@ export async function createStage(canvas) {
         material?.dispose();
       });
       shade.texture.dispose();
-      lighting.assembled.dispose();
-      lighting.exploded.dispose();
+      lighting.dispose();
       renderer.dispose();
     },
   };

@@ -1,4 +1,17 @@
-import { Color, DoubleSide, Mesh, MeshBasicMaterial, PlaneGeometry, PMREMGenerator, Scene } from 'three';
+import {
+  BackSide,
+  BoxGeometry,
+  Color,
+  CubeCamera,
+  DoubleSide,
+  Mesh,
+  MeshBasicMaterial,
+  NoBlending,
+  PlaneGeometry,
+  PMREMGenerator,
+  Scene,
+  ShaderMaterial,
+} from 'three';
 
 const COLD = [0.93, 0.97, 1];
 const WARM = [1, 0.97, 0.93];
@@ -34,13 +47,69 @@ function createEnvironment(generator, panels) {
   return target;
 }
 
-/** @returns {{ assembled: WebGLRenderTarget, exploded: WebGLRenderTarget }} */
+/**
+ * İki ışık haritasını istenen oranda karıştırıp üçüncüsüne yazar.
+ * Harita altı yüzlü bir küptür; her seviyesi daha pürüzlü bir yüzeyin gördüğü ışıktır, bu yüzden hepsi karıştırılır.
+ */
+function createMixer(renderer, from, to, target) {
+  const material = new ShaderMaterial({
+    uniforms: { from: { value: from.texture }, to: { value: to.texture }, amount: { value: 0 }, level: { value: 0 } },
+    vertexShader: `
+      varying vec3 direction;
+      void main() { direction = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+    fragmentShader: `
+      uniform samplerCube from, to;
+      uniform float amount, level;
+      varying vec3 direction;
+      void main() { gl_FragColor = mix(textureLod(from, direction, level), textureLod(to, direction, level), amount); }`,
+    side: BackSide,
+    blending: NoBlending,
+    depthTest: false,
+    depthWrite: false,
+  });
+  const box = new Mesh(new BoxGeometry(5, 5, 5), material);
+  const camera = new CubeCamera(1, 10, target);
+  return {
+    mix(amount) {
+      material.uniforms.amount.value = amount;
+      target.texture.mipmaps.forEach(({ width }, level) => {
+        material.uniforms.level.value = level;
+        camera.activeMipmapLevel = level;
+        target.viewport.set(0, 0, width, width);
+        camera.update(renderer, box);
+      });
+      target.viewport.set(0, 0, target.width, target.height);
+    },
+    dispose() {
+      box.geometry.dispose();
+      material.dispose();
+    },
+  };
+}
+
+/**
+ * Sahnenin ışığı. setExplode, birleşik ve parçalı görünümün ışıkları arasında yumuşakça geçer.
+ * @returns {{ texture: Texture, setExplode(explode: number): void, dispose(): void }}
+ */
 export function createLighting(renderer) {
   const generator = new PMREMGenerator(renderer);
-  const lighting = {
-    assembled: createEnvironment(generator, PANELS),
-    exploded: createEnvironment(generator, [...PANELS, ...FRONT_PANELS]),
-  };
+  const assembled = createEnvironment(generator, PANELS);
+  const exploded = createEnvironment(generator, [...PANELS, ...FRONT_PANELS]);
+  const mixed = createEnvironment(generator, PANELS);
   generator.dispose();
-  return lighting;
+
+  const mixer = createMixer(renderer, assembled, exploded, mixed);
+  let current = 0;
+
+  return {
+    texture: mixed.texture,
+    setExplode(explode) {
+      if (explode === current) return;
+      current = explode;
+      mixer.mix(explode);
+    },
+    dispose() {
+      for (const item of [assembled, exploded, mixed, mixer]) item.dispose();
+    },
+  };
 }
