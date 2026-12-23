@@ -25,9 +25,22 @@ body {
   font: 400 var(--body-md) / 1.5 var(--font-body);
 }
 
-/* index.html: sayfa adresteki bölüme inene kadar */
+/* templates/arrival.html: sayfa görünmeye hazır olana kadar */
 .is-arriving body {
   visibility: hidden;
+}
+
+/* Sayfalar arası geçiş (templates/arrival-head.html açar): yeni sayfa hazır olana kadar eskisi ekranda kalır. */
+::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 160ms;
+}
+
+.is-arriving::view-transition-group(*),
+.is-arriving::view-transition-old(*),
+.is-arriving::view-transition-new(*) {
+  animation-play-state: paused;
 }
 
 h1,

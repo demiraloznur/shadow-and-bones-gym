@@ -10,6 +10,8 @@ const file = (name) => readFileSync(new URL(name, import.meta.url), 'utf8');
 const PARTS = {
   header: (_, path) => headerHtml(path),
   footer: () => file('footer.html'),
+  'arrival-head': () => file('arrival-head.html'),
+  arrival: () => file('arrival.html'),
   'program-rows': programRows,
   'program-options': programOptions,
   'program-head': programHead,

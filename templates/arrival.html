@@ -1,0 +1,20 @@
+<script>
+  {
+    const root = document.documentElement;
+    // Yenilemede ve geri dönüşte yeri tarayıcı bilir; yalnızca yeni gelişte adresteki bölüme inilir.
+    const isNew = performance.getEntriesByType('navigation')[0]?.type === 'navigate';
+    const section = isNew ? document.getElementById(location.hash.slice(1)) : null;
+    section?.scrollIntoView();
+    const images = section ? section.querySelectorAll('img') : document.querySelectorAll('img:not([loading])');
+    const ready = [...images].map((image) => {
+      image.loading = 'eager';
+      return image.decode().catch(() => {});
+    });
+    // En çok 0,6 saniye beklenir.
+    const limit = new Promise((resolve) => setTimeout(resolve, 600));
+    Promise.race([Promise.all([document.fonts.ready, ...ready]), limit]).then(() => {
+      section?.scrollIntoView();
+      root.classList.remove('is-arriving');
+    });
+  }
+</script>
