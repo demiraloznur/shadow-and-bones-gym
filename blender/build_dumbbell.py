@@ -257,6 +257,12 @@ class Nodes:
         )
         return node.outputs[0]
 
+    def cells(self, vector, scale):
+        """Hücre deseni: merkezde 0, hücrelerin birleştiği yerde 1'e yakın."""
+        node = self.add("ShaderNodeTexVoronoi", {"Vector": vector, "Scale": scale}, feature="SMOOTH_F1")
+        self.put(node.inputs["Smoothness"], 0.35)
+        return node.outputs["Distance"]
+
     def remap(self, value, a, b, c, d):
         node = self.add(
             "ShaderNodeMapRange",
@@ -305,15 +311,19 @@ def mix_color(nodes, factor, a, b):
 def rubber_material():
     n = Nodes("rubber")
     where = n.position()
-    smudge = n.noise(where, 75, 10, 0.72)  # avuç izi değil, ince toz ve sürtünme
-    grain = n.noise(where, 1500, 2, 0.5)
-    pebble = n.noise(where, 420, 2, 0.5)
-    dust = n.remap(n.noise(where, 240, 8, 0.75), 0.62, 0.85, 0.0, 0.10)
+    smudge = n.noise(where, 60, 10, 0.72)  # avuç izi değil, ince toz ve sürtünme
+    grain = n.noise(where, 1100, 3, 0.6)
+    # Kalıptan çıkan pütür: 2-3 mm'lik düzensiz tümsekler, aralarında toz tutan çukurlar.
+    valley = n.remap(n.cells(where, 400), 0.25, 0.75, 0.0, 1.0)
+    dust = n.math("MULTIPLY", valley, n.remap(smudge, 0.35, 0.70, 0.05, 0.55))
+    dust.node.name = "toz"
+    normal = n.bump(n.math("SUBTRACT", 1.0, valley), 0.0003, 0.8, n.bump(grain, 0.00006, 0.6))
+    normal.node.name = "pütür"
     n.set(
-        Base_Color=mix_color(n, dust, srgb("#080808"), srgb("#2B2C2C")),
+        Base_Color=mix_color(n, dust, srgb("#0A0A0A"), srgb("#3A3B3A")),
         Metallic=0.0,
-        Roughness=n.remap(smudge, 0.30, 0.70, 0.50, 0.56),
-        Normal=n.bump(pebble, 0.00003, 0.5, n.bump(grain, 0.00002, 0.5)),
+        Roughness=n.math("ADD", n.remap(valley, 0.0, 1.0, 0.42, 0.62), n.remap(smudge, 0.30, 0.70, -0.04, 0.08)),
+        Normal=normal,
     )
     return n.material
 
@@ -322,10 +332,14 @@ def steel_material(knurled=False):
     n = Nodes("steel_knurled" if knurled else "steel")
     x, radius, angle = n.cylinder()
     brush = n.noise(n.brush_vector(x, radius, angle), 1.0, 3, 0.6)
-    wear = n.noise(n.position(), 45, 4, 0.6)
-    roughness = n.math("ADD", n.remap(brush, 0.3, 0.7, 0.26, 0.32), n.remap(wear, 0.4, 0.7, 0.0, 0.03))
-    normal = n.bump(brush, 0.00002, 0.35)
-    color = srgb("#C9CBCD")
+    where = n.position()
+    wear = n.noise(where, 55, 8, 0.7)  # el değen ve matlaşan bölgeler
+    pits = n.remap(n.noise(where, 900, 3, 0.6), 0.62, 0.76, 0.0, 1.0)  # çeliğin ince gözenekleri
+    scuff = n.remap(wear, 0.42, 0.68, 0.0, 1.0)
+    roughness = n.math("ADD", n.remap(brush, 0.3, 0.7, 0.20, 0.38), n.math("ADD", n.math("MULTIPLY", scuff, 0.14), n.math("MULTIPLY", pits, 0.12)))
+    normal = n.bump(n.math("SUBTRACT", 1.0, pits), 0.00005, 0.6, n.bump(brush, 0.00005, 0.5))
+    tone = n.math("ADD", n.math("MULTIPLY", scuff, 0.45), n.math("MULTIPLY", pits, 0.35))
+    color = mix_color(n, tone, srgb("#C6C7C8"), srgb("#77756F"))
 
     if knurled:
         # Çapraz iki sarmal oluğun kesişimi: sivri küçük baklavalar.
@@ -336,8 +350,8 @@ def steel_material(knurled=False):
         height = n.math("MULTIPLY", n.math("MINIMUM", first, second), 2.0)
         height = n.math("MINIMUM", height, 0.8)  # tepeler hafif aşınmış
         normal = n.bump(height, 0.0008, 1.0)
-        color = mix_color(n, n.remap(height, 0.0, 0.45, 0.0, 1.0), srgb("#3A3B3C"), srgb("#C4C6C8"))
-        roughness = 0.34
+        color = mix_color(n, n.remap(height, 0.0, 0.45, 0.0, 1.0), srgb("#262625"), color)
+        roughness = n.math("ADD", n.remap(height, 0.0, 0.8, 0.52, 0.28), n.math("MULTIPLY", scuff, 0.10))
 
     n.set(Base_Color=color, Metallic=1.0, Roughness=roughness, Normal=normal)
     return n.material

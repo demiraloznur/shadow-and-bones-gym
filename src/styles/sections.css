@@ -897,9 +897,24 @@ button.lesson[aria-pressed='true'] {
   gap: var(--space-2xl);
 }
 
+#ucretsiz-dene {
+  overflow-x: clip; /* matın çevresindeki ışık sayfayı yana taşırmaz */
+}
+
+#ucretsiz-dene .section-title {
+  z-index: var(--layer-content); /* matın ışığı harfleri karartmaz */
+}
+
+/*
+  Görselde matın çevresinde sönen bir ışık payı var. Mat sütunu doldursun diye kutu büyür,
+  pay kadar eksi boşlukla yerleşimde yine matın yerini tutar. Oranlar REST_VIEW ve MAT ölçülerinden gelir.
+*/
 .trial__stage {
   position: relative;
   z-index: var(--layer-stage);
+  width: 156.6%;
+  margin: -32.3% -28.3% -17.3%;
+  pointer-events: none;
 }
 
 /* Canlı model inerken rest.webp'nin altında beliren gölgeli zemin (src/three/trial.js ekler). */
@@ -1083,35 +1098,46 @@ button.lesson[aria-pressed='true'] {
   margin-top: var(--space-2xl);
 }
 
+/* Plaka biçiminde düğme. Üstüne gelince plaka döner, ortasındaki ok yükselir. */
 .to-top {
   display: grid;
+  place-items: center;
   align-self: flex-end;
-  justify-items: center;
-  gap: var(--space-sm);
-  color: var(--color-accent);
-  font-weight: 600;
+  width: 112px;
+  border-radius: 50%;
 }
 
-.to-top .arrow {
-  width: 28px;
-  height: 28px;
+.to-top > * {
+  grid-area: 1 / 1;
+}
+
+.to-top svg {
+  position: relative;
+  width: 46px;
+  padding: 10px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  fill: none;
+  stroke: var(--color-on-accent);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .to-top img {
-  width: 144px;
-  /* Görselin saydam kenarını izleyen ince lime çizgi. */
-  filter: drop-shadow(1px 0 var(--color-accent)) drop-shadow(-1px 0 var(--color-accent))
-    drop-shadow(0 1px var(--color-accent)) drop-shadow(0 -1px var(--color-accent));
+  transition: rotate 500ms cubic-bezier(0.2, 0, 0, 1);
 }
 
-.to-top img,
-.to-top .arrow {
+.to-top path {
   transition: translate 250ms cubic-bezier(0.2, 0, 0, 1);
 }
 
-.to-top:hover :is(img, .arrow),
-.to-top:focus-visible :is(img, .arrow) {
-  translate: 0 -8px;
+.to-top:is(:hover, :focus-visible) img {
+  rotate: -90deg;
+}
+
+.to-top:is(:hover, :focus-visible) path {
+  translate: 0 -2px;
 }
 
 .wordmark {

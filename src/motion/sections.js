@@ -1,7 +1,7 @@
 import { fallAt, progressBetween, rollAngle, rollInAt, swayAt } from './moves.js';
 
 // Ekran yüksekliğine oranla: hareketin bittiği yer (üstten) ve sürdüğü kaydırma yolu.
-const ROLL = { endsAt: 0.55, length: 0.45, alwaysInPlace: true };
+const ROLL = { endsAt: 0.55, length: 0.8, alwaysInPlace: true };
 const FALL = { endsAt: 0.75, length: 0.3, stagger: 0.25 }; // stagger: ekranın sağ ucundaki bu kadar geç düşer
 const SWAY = 10; // Üyelik dumbbell'larının en fazla yatması (derece)
 const EMPTY_TOP = 0.08; // yük görsellerinin üstündeki boşluk, boyuna oranla

@@ -118,12 +118,18 @@ def tile_nodes(width, height):
             self.fourth = {vector.node.name: circle[3]}
             return vector
 
-        def noise(self, vector, scale, detail=4.0, roughness=0.55):
-            output = super().noise(vector, scale, detail, roughness)
+        def close_loop(self, output, vector, setting):
+            """Deseni dördüncü boyutta da döndürür; yoksa karonun bir yönünde uzar."""
             if vector.node.name in getattr(self, "fourth", {}):
-                output.node.noise_dimensions = "4D"
+                setattr(output.node, setting, "4D")
                 self.put(output.node.inputs["W"], self.fourth[vector.node.name])
             return output
+
+        def noise(self, vector, scale, detail=4.0, roughness=0.55):
+            return self.close_loop(super().noise(vector, scale, detail, roughness), vector, "noise_dimensions")
+
+        def cells(self, vector, scale):
+            return self.close_loop(super().cells(vector, scale), vector, "voronoi_dimensions")
 
         def cylinder(self):
             u, v = self.turns()
@@ -136,8 +142,8 @@ def tile_nodes(width, height):
     return TileNodes
 
 
-def bake_tile(name, make, width, height, pixels, shrink=2, color=False):
-    """Malzemeyi gerçek ölçüsündeki düz bir karoya kurar; normal, roughness ve istenirse renk görüntülerini döndürür."""
+def bake_tile(name, make, width, height, pixels, shrink=2):
+    """Malzemeyi gerçek ölçüsündeki düz bir karoya kurar; normal, roughness ve renk görüntülerini döndürür."""
     original = source.Nodes
     source.Nodes = tile_nodes(width, height)
     material = make()
@@ -160,9 +166,10 @@ def bake_tile(name, make, width, height, pixels, shrink=2, color=False):
     target = tree.nodes.new("ShaderNodeTexImage")
     tree.nodes.active = target
     images = {}
-    for kind, bake in [("normal", "NORMAL"), ("roughness", "ROUGHNESS"), *([("color", "EMIT")] if color else [])]:
-        # Roughness yumuşak geçişlidir ve GLB'ye PNG olarak girer; küçüğü yeter.
-        size = [n // shrink for n in pixels] if kind == "roughness" else pixels
+    for kind, bake in [("normal", "NORMAL"), ("roughness", "ROUGHNESS"), ("color", "EMIT")]:
+        # Roughness ve renk yumuşak geçişlidir; küçüğü yeter. Tırtığın rengi her baklavayı çizer, küçülmez.
+        soft = kind == "roughness" or (kind == "color" and name != "knurl")
+        size = [n // shrink for n in pixels] if soft else pixels
         image = bpy.data.images.new(f"{name}_{kind}", *size)
         image.colorspace_settings.name = "sRGB" if kind == "color" else "Non-Color"
         target.image = image
@@ -173,15 +180,15 @@ def bake_tile(name, make, width, height, pixels, shrink=2, color=False):
         bpy.ops.object.bake(type=bake, margin=0)
         image.file_format = "JPEG"
         image.filepath_raw = os.path.join(bpy.app.tempdir, image.name + ".jpg")
-        bpy.context.scene.render.image_settings.quality = 88
-        image.save(quality=88)
+        bpy.context.scene.render.image_settings.quality = 72
+        image.save(quality=72)
         image.pack()
         images[kind] = image
     bpy.data.objects.remove(tile)
     return images
 
 
-def web_material(name, images, color, metallic):
+def web_material(name, images, metallic):
     """Yalnızca görüntü dokuları olan, GLB'ye aktarılabilen malzeme."""
     n = source.Nodes(name)
 
@@ -191,7 +198,7 @@ def web_material(name, images, color, metallic):
     channels = n.add("ShaderNodeSeparateColor", {0: texture("roughness")})
     normal = n.add("ShaderNodeNormalMap", {"Color": texture("normal")})
     n.set(
-        Base_Color=texture("color") if "color" in images else source.srgb(color),
+        Base_Color=texture("color"),
         Metallic=metallic,
         Roughness=channels.outputs[1],
         Normal=normal.outputs[0],
@@ -324,14 +331,14 @@ def build_light():
     around = 2 * math.pi * source.GRIP_DIAMETER / 2 * MM * KNURL_CELLS / source.KNURL_AROUND
     maps = {
         "rubber": bake_tile("rubber", source.rubber_material, RUBBER_TILE, RUBBER_TILE, (1024, 1024), shrink=4),
-        "steel": bake_tile("steel", source.steel_material, 0.08, STEEL_TILE, (256, 1024)),
-        "steel_knurled": bake_tile("knurl", knurl_tile, around, KNURL_CELLS * source.KNURL_STEP, (512, 512), color=True),
+        "steel": bake_tile("steel", source.steel_material, 0.08, STEEL_TILE, (128, 1024)),
+        "steel_knurled": bake_tile("knurl", knurl_tile, around, KNURL_CELLS * source.KNURL_STEP, (512, 512)),
     }
     for material in list(bpy.data.materials):
         bpy.data.materials.remove(material)
-    rubber = web_material("rubber", maps["rubber"], "#080808", 0.0)
-    steel = web_material("steel", maps["steel"], "#C9CBCD", 1.0)
-    knurl = web_material("steel_knurled", maps["steel_knurled"], "", 1.0)
+    rubber = web_material("rubber", maps["rubber"], 0.0)
+    steel = web_material("steel", maps["steel"], 1.0)
+    knurl = web_material("steel_knurled", maps["steel_knurled"], 1.0)
     neon = source.neon_material()
 
     source.THREAD_PROFILE = LIGHT_THREAD

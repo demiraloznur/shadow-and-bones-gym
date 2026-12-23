@@ -36,7 +36,7 @@ export const POSES = {
     explode: 0,
     lightZ: 0,
     grounded: true,
-    still: { width: 0.51427, centerX: 0, centerY: -0.024733 },
+    still: { width: 0.8, centerX: 0, centerY: 0 },
   },
 };
 

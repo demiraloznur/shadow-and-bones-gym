@@ -121,14 +121,6 @@ select {
   color: var(--color-background);
 }
 
-.button--text {
-  padding-inline: 0;
-}
-
-.button--text:hover {
-  color: var(--color-accent);
-}
-
 .arrow {
   flex: none;
   width: 1.25em;

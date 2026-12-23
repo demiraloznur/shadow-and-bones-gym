@@ -55,10 +55,11 @@ def lights(view, span, power=1.0):
     front = p if closeup else 0.45 * p  # geniş açılarda ön ışık kısık: lastik siyah kalır
     side_power = (9 if closeup else 5) * p
     if view == "plate":
-        # Sayfada döneceği için ışık simetrik: çevrede dört eşit şerit.
+        # Ana ışık öbür görsellerdeki gibi sol üstten ve yatık gelir: pütürler gölge düşürür.
+        # Karşısındaki zayıf ışık, plaka sayfada dönerken alt yarının kararmasını önler.
+        area("ana", (-0.42, -0.30, 0.50), o, (0.35, 0.35), 26, WARM)
+        area("dolgu", (0.46, -0.30, -0.42), o, (0.35, 0.35), 8, WARM)
         for k in range(4):
-            a = math.radians(45 + 90 * k)
-            area(f"halka{k}", (0.50 * math.cos(a), -0.13, 0.50 * math.sin(a)), o, (0.30, 0.12), 6, WARM)
             b = math.radians(90 * k)
             area(f"kenar{k}", (0.45 * math.cos(b), 0.28, 0.45 * math.sin(b)), o, (0.5, 0.12), 14)
         return
@@ -111,7 +112,7 @@ def stage(name, view, options):
     world = bpy.data.worlds.new("siyah")
     next(n for n in world.node_tree.nodes if n.type == "BACKGROUND").inputs[0].default_value = (0, 0, 0, 1)
     scene.world = world
-    lights(name, view["frame"], view.get("power", 1.0))
+    lights(name, view.get("light_span", view["frame"]), view.get("power", 1.0))
 
     scene.render.resolution_x, scene.render.resolution_y = view["size"]
     scene.render.resolution_percentage = options.scale

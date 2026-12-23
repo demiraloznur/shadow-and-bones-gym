@@ -51,7 +51,7 @@ for part in sorted(parts, key=lambda o: o.name):
 
 for material in bpy.data.materials:
     images = {n.image.name: tuple(n.image.size) for n in material.node_tree.nodes if n.type == "TEX_IMAGE" and n.image}
-    expected = 0 if material.name == "neon" else 3 if material.name == "steel_knurled" else 2
+    expected = 0 if material.name == "neon" else 3
     check(f"{material.name} dokuları", len(images) == expected, images)
 
 if problems:

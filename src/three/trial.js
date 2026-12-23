@@ -6,6 +6,7 @@ const above = section.previousElementSibling.querySelector('.wrap');
 const LANDS_AT = 0.6; // görselin ortası ekranın bu yüksekliğine gelince dumbbell yere değer
 const FALL_LENGTH = 0.5; // düşüşün sürdüğü kaydırma yolu; ikisi de ekran yüksekliğine oranla
 const MARGIN = 24;
+const EMPTY_TOP = 0.24; // görselde dumbbell'ın üstünde kalan ışık payı, boyuna oranla
 
 let floor;
 
@@ -33,6 +34,7 @@ export function goStill() {
 export function measure(canvasHeight) {
   const { left, top: y, width, height: boxHeight } = stageBox.getBoundingClientRect();
   const top = y + window.scrollY;
+  const dumbbellTop = top + boxHeight * EMPTY_TOP;
   const canvasTop = top + boxHeight + MARGIN - canvasHeight;
   const header = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop);
   const anchor = section.getBoundingClientRect().top + window.scrollY - header;
@@ -42,7 +44,7 @@ export function measure(canvasHeight) {
     canvasTop,
     rect: { left, top: top - canvasTop, width, height: boxHeight },
     // Önceki bölümün yazılarına değmeden ve tuvalin üst kenarında kesilmeden inebileceği yükseklik.
-    height: Math.min(top - (above.getBoundingClientRect().bottom + window.scrollY), top - canvasTop),
+    height: Math.min(dumbbellTop - (above.getBoundingClientRect().bottom + window.scrollY), dumbbellTop - canvasTop),
     start: end - FALL_LENGTH * window.innerHeight,
     end,
   };
