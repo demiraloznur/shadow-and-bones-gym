@@ -1270,7 +1270,7 @@ html:has(.lesson-panel[open]) body {
 
 @media (min-width: 768px) {
   .site-footer__top {
-    flex-direction: row;
+    flex-flow: row wrap; /* tablette düğme alt satıra geçer, adres bölünmez */
     align-items: flex-start;
     justify-content: space-between;
   }
