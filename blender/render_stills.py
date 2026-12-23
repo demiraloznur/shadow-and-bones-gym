@@ -44,34 +44,39 @@ FLOOR_POWER = 75
 FLOOR_CENTER = -0.16  # matın ortası, karenin ortasından bu kadar aşağıda (yarım boya oranla)
 MAT_DENT = 0.005  # plakaların matı ezdiği derinlik; daha derini plakanın altını örter, canlı modelde örtülemez
 
+# Yük görselleri ana girişteki canlı modelle aynı kauçuk gibi görünür: yüzler düz koyu, pütür ince.
+LOAD_RUBBER = dict(dust=0.04, bump=0.7, roughness=0.62)
 # scale: sitedeki en büyük boyutuna göre çözünürlük çarpanı; limit: KB; small: telefon sürümünün genişliği
 STILLS = {
     "hero": dict(view=previews.VIEWS["hero"], scale=1.25, limit=150, small=900),
     "exploded": dict(view=previews.VIEWS["exploded"], scale=1.0, limit=120),
-    "plate-front": dict(view=previews.VIEWS["plate"], scale=0.9, limit=120, light="plate"),
+    "plate-front": dict(view=previews.VIEWS["plate"], scale=0.9, limit=120, light="plate", rubber=dict(dust=0.04, bump=0.45, roughness=0.52)),
     "rest": dict(view=REST_VIEW, scale=1.3, limit=150, mat=True, crop=False),
     # rest'in dumbbell'sız hâli: yalnızca zemin, mat ve üstlerine düşen gölge. Canlı model bunun üstüne iner.
     "rest-floor": dict(view=REST_VIEW, scale=1.3, limit=110, mat=True, crop=False, shadow_only=True),
-    "load-1": dict(view=load_view(1), scale=1.0, limit=120, crop=False),
-    "load-2": dict(view=load_view(2), scale=1.0, limit=120, crop=False),
-    "load-3": dict(view=load_view(3), scale=1.0, limit=120, crop=False),
+    "load-1": dict(view=load_view(1), scale=1.0, limit=120, crop=False, rubber=LOAD_RUBBER),
+    "load-2": dict(view=load_view(2), scale=1.0, limit=120, crop=False, rubber=LOAD_RUBBER),
+    "load-3": dict(view=load_view(3), scale=1.0, limit=120, crop=False, rubber=LOAD_RUBBER),
 }
 
 
-def soften_rubber():
-    """Plaka tek başına, büyük ve tam karşıdan görünür: toz kadife gibi, pütür kaba durur. Yalnızca o görselde azaltılır."""
+def soften_rubber(dust, bump, roughness):
+    """
+    Plakanın yüzü kameraya dönükse toz kadife gibi, pütür kaba durur. Yalnızca `rubber` yazan görsellerde azaltılır.
+    dust, bump: tozun ve pütürün kalan oranı; roughness: tepe ve çukurun ortak matlığı (benek kalmaz)
+    """
     tree = bpy.data.materials["rubber"].node_tree
-    dust = tree.nodes["toz"]
+    dust_node = tree.nodes["toz"]
     less = tree.nodes.new("ShaderNodeMath")
-    less.operation, less.inputs[1].default_value = "MULTIPLY", 0.04
-    targets = [link.to_socket for link in dust.outputs[0].links]
-    tree.links.new(dust.outputs[0], less.inputs[0])
+    less.operation, less.inputs[1].default_value = "MULTIPLY", dust
+    targets = [link.to_socket for link in dust_node.outputs[0].links]
+    tree.links.new(dust_node.outputs[0], less.inputs[0])
     for target in targets:
         tree.links.new(less.outputs[0], target)
-    tree.nodes["pütür"].inputs["Strength"].default_value *= 0.45
-    roughness = next(n for n in tree.nodes if n.type == "BSDF_PRINCIPLED").inputs["Roughness"]
-    tree.links.remove(roughness.links[0])  # tepe ve çukur aynı matlıkta: benek kalmaz
-    roughness.default_value = 0.52
+    tree.nodes["pütür"].inputs["Strength"].default_value *= bump
+    socket = next(n for n in tree.nodes if n.type == "BSDF_PRINCIPLED").inputs["Roughness"]
+    tree.links.remove(socket.links[0])
+    socket.default_value = roughness
 
 
 def mat_material():
@@ -277,8 +282,8 @@ if __name__ == "__main__":
         options.scale = round(base_scale * still["scale"])
         bpy.ops.wm.open_mainfile(filepath=os.path.join(HERE, "dumbbell.blend"))
         previews.stage(still.get("light", name), still["view"], options)
-        if still.get("light") == "plate":
-            soften_rubber()
+        if "rubber" in still:
+            soften_rubber(**still["rubber"])
         floor = add_mat(still["view"]) if still.get("mat") else None
         if still.get("shadow_only"):
             hide_dumbbell()

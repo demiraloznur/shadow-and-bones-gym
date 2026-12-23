@@ -59,7 +59,7 @@ npm run preview
 npm test
 ```
 
-Testler sayfayı bilmeyen hesap ve veri fonksiyonlarını dener: 3D yerleşim, parçalanma, kaydırma zamanlaması, yuvarlanma ve düşüş, ders programı, fiyat ve kazanç, üyelik günleri, adresteki seçimler, form doğrulama ve derlemede yazılan sayfa parçaları. `main` dalına her push'ta [GitHub Actions](.github/workflows/deploy.yml) testleri çalıştırır; testler geçerse siteyi yayınlar.
+Testler sayfayı bilmeyen hesap ve veri fonksiyonlarını dener: 3D yerleşim, parçalanma, kaydırma zamanlaması, yuvarlanma ve düşüş, ders programı, fiyat ve kazanç, üyelik günleri, adresteki seçimler, menüde bulunulan bölüm, form doğrulama ve derlemede yazılan sayfa parçaları. `main` dalına her push'ta [GitHub Actions](.github/workflows/deploy.yml) testleri çalıştırır; testler geçerse siteyi yayınlar.
 
 ## Klasör yapısı
 
