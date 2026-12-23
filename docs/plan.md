@@ -286,3 +286,16 @@ Canlı modelde parçalar birbirini karartmadığı için plakalar düz görünü
 - Siyah kauçukta pütür ve hafif toz, metalde fırça izi ve aşınma dokusu vardır. Önden görünen plakalarda (Programlar, Ders Saatleri) doku daha sakindir.
 - Programlar'daki plakalar daha uzun kaydırmada yuvarlanır (0,8 ekran boyu).
 - Ücretsiz dene'de dumbbell ince, süngerimsi, lime benekli bir mata iner. Zemin matın önünde de aydınlıktır, mat havada durur gibi görünmemelidir.
+
+## Gezilebilir site
+
+Önceki kararlarla çelişirse bu bölüm geçerlidir.
+
+- Site artık beş sayfadır: ana sayfa, `programlar/temel/`, `programlar/kuvvet/`, `programlar/performans/` ve `uyelik/`. Canlı 3D yalnızca ana sayfadadır.
+- Üst menü, footer ve sayfa içerikleri `templates/` klasöründedir. Küçük bir Vite eklentisi bunları derlemede HTML'e yazar: ortak parçalar tek yerde durur, sayfalar JavaScript olmadan da okunur.
+- Program satırları kendi sayfasına gider. Program sayfalarında üç program aynı sırada durur, bulunulan program bağlantı değildir.
+- Ana sayfada derse tıklamak dersi hemen seçmez, ders panelini açar. "Bu dersi dene" seçer ve forma götürür; seçili derste onun yerine "Seçimi kaldır" vardır.
+- Adreste yalnızca kimlik taşınır: `?program=`, `?ders=` ve `?plan=`. İlk ikisi okununca silinir. Ad ve telefon hiçbir zaman adrese yazılmaz.
+- "Planı seç" forma değil üyelik sayfasına gider. Deneme formu yalnızca deneme dersi içindir.
+- Üyelik başlangıcı bugünle birlikte 30 gün içinden seçilir, pazarlar hariç. Bitiş, son ayın aynı günüdür; o gün yoksa ayın son günüdür. Hesaplar yerel güne göredir, `toISOString` kullanılmaz.
+- Kart ya da ödeme alanı ve kayıt numarası yoktur.

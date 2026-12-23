@@ -1,12 +1,12 @@
 # SHADOW AND BONES GYM 3D
 
-> A one-page website for a fictional gym, built around a 3D adjustable dumbbell that comes apart as you scroll. It uses plain JavaScript, Three.js and GSAP ScrollTrigger, and the dumbbell is modelled with Blender Python scripts. The page itself is in Turkish and stays complete without WebGL, and with reduced motion turned on.
+> A website for a fictional gym, built around a 3D adjustable dumbbell that comes apart as you scroll. Program pages, a lesson panel and a three-step membership flow run entirely in the browser: nothing is sent or stored. It uses plain JavaScript, Three.js and GSAP ScrollTrigger, and the dumbbell is modelled with Blender Python scripts. The site is in Turkish and stays complete without WebGL, and with reduced motion turned on.
 
 **Canlı site:** https://demiraloznur.github.io/shadow-and-bones-gym-3d/
 
 ![Sayfa kaydırıldıkça dumbbell'ın parçalarına ayrılması ve formun yanında yere inmesi](docs/gorseller/animasyon.gif)
 
-Kurgusal bir spor salonu için hazırlanmış, Türkçe, tek sayfalık bir portfolyo projesi. Ziyaretçi programlara, haftalık derslere ve üyelik planlarına bakar, sonra ücretsiz deneme formunu doldurur. Dumbbell sayfa boyunca ona eşlik eder.
+Kurgusal bir spor salonu için hazırlanmış, Türkçe bir portfolyo projesi. Ziyaretçi programları inceler, haftalık derslerden birini seçip ücretsiz deneme formunu doldurur ya da bir üyelik planının adımlarını tamamlar. Ana sayfada 3D dumbbell ona eşlik eder.
 
 | Hero | Parçalı görünüm |
 |---|---|
@@ -17,9 +17,13 @@ Kurgusal bir spor salonu için hazırlanmış, Türkçe, tek sayfalık bir portf
 - **Canlı 3D dumbbell:** Kaydırdıkça düzleşir, parçalarına ayrılır, formun yanında yeniden iner. Kaydırma hızı ele geçirilmez, geri kaydırınca aynı yoldan döner.
 - **Her ekrana göre yerleşim:** Modelin yeri HTML'deki kutulardan hesaplanır. Dar ekranda parçalı görünüm dikey durur.
 - **Yuvarlanan plakalar:** Dönüş miktarı, alınan yolun yarıçapa bölümüdür, bu yüzden plakalar kaymaz.
-- **Ders programı, üyelik ve form:** Seçilen ders ve plan forma taşınır. Form alanları Türkçe hata mesajlarıyla doğrulanır.
+- **Program sayfaları:** Temel, Kuvvet ve Performans'ın örnek antrenmanı ve haftalık dersleri. Müsait derse tıklayınca ders, deneme formunda seçili gelir.
+- **Ders paneli:** Ana sayfada derse tıklayınca tarayıcının kendi `<dialog>` penceresi açılır. Escape ya da dışarı tıklamak kapatır, odak derse döner.
+- **Üyelik adımları:** Plan, bilgiler ve onay. Fiyat karşılığı, kazanç ve bitiş günü hesaplanır. Tarayıcının geri düğmesi adımlar arasında çalışır.
+- **Kaldığın yere dönüş:** Başka sayfadan geri gelince ana sayfa aynı yerde, dumbbell aynı pozda açılır.
+- **Bilgi toplamaz:** Formlar Türkçe hata mesajlarıyla doğrulanır, ama hiçbir şey gönderilmez ve saklanmaz. Ad ve telefon adrese yazılmaz.
 - **3D olmadan da eksiksiz:** WebGL yoksa, model yüklenemezse ya da hareket azaltma açıksa aynı modelden çizilmiş hazır görseller kalır.
-- **Klavyeyle kullanım:** Menü, ders ve plan seçimi ile form klavyeyle tamamlanabilir.
+- **Klavyeyle kullanım:** Menü, ders paneli, üyelik adımları ve form klavyeyle tamamlanabilir.
 
 ## Teknolojiler
 
@@ -55,16 +59,21 @@ npm run preview
 npm test
 ```
 
-Testler sayfayı bilmeyen hesap ve veri fonksiyonlarını dener: 3D yerleşim, parçalanma, kaydırma zamanlaması, yuvarlanma ve düşüş, ders programı, fiyatlar, form doğrulama. `main` dalına her push'ta [GitHub Actions](.github/workflows/deploy.yml) testleri çalıştırır; testler geçerse siteyi yayınlar.
+Testler sayfayı bilmeyen hesap ve veri fonksiyonlarını dener: 3D yerleşim, parçalanma, kaydırma zamanlaması, yuvarlanma ve düşüş, ders programı, fiyat ve kazanç, üyelik günleri, adresteki seçimler, form doğrulama ve derlemede yazılan sayfa parçaları. `main` dalına her push'ta [GitHub Actions](.github/workflows/deploy.yml) testleri çalıştırır; testler geçerse siteyi yayınlar.
 
 ## Klasör yapısı
 
 ```text
-├─ index.html            sayfanın içeriği
+├─ index.html            ana sayfa
+├─ programlar/           üç program sayfası
+├─ uyelik/               üyelik sayfası
+├─ templates/            sayfalara derlemede yazılan parçalar: üst menü, footer, program ve plan içerikleri
 ├─ src/
-│  ├─ main.js            modülleri başlatır
-│  ├─ data/              ders programı ve fiyatlar
-│  ├─ ui/                menü, ders programı, planlar, form
+│  ├─ main.js            ana sayfanın modüllerini başlatır
+│  ├─ page.js            program sayfalarınınkini
+│  ├─ membership.js      üyelik sayfasınınkini
+│  ├─ data/              programlar, ders programı ve planlar
+│  ├─ ui/                menü, ders programı ve paneli, üyelik adımları, form
 │  ├─ three/             canlı 3D sahne, ışık, pozlar, kaydırma
 │  ├─ motion/            plaka ve dumbbell görsellerinin kaydırma hareketleri
 │  └─ styles/
@@ -104,8 +113,8 @@ blender --background --factory-startup --python blender/render_stills.py -- --en
 
 ## Bilinen sınırlar
 
-- Form bir demodur: yazılanlar hiçbir yere gönderilmez ve kaydedilmez.
+- Deneme formu ve üyelik örnektir: yazılanlar hiçbir yere gönderilmez ve kaydedilmez, ödeme alınmaz. Üyelik sayfası yenilenince ilk adıma dönülür.
 - Spor salonu, fiyatlar, ders programı ve adres kurgusaldır.
 - Bilgisayarda yalnızca Windows'ta, Chrome ile denendi; Edge'de sadece parçalı görünüme bakıldı. Telefon boyutları tarayıcıda taklit edildi, canlı site bir gerçek telefonda da denendi. Safari, Firefox ve ekran okuyucu ayrıca denenmedi.
 - Ekran kartı kullanılmayan bir Chrome'da parçalı görünümün alt ucu kesiliyordu. Önlem eklendi ve aynı ortamda düzeldiği görüldü. Denenen gerçek telefonda da alt uç tam görünüyor.
-- JavaScript kapalıysa ders programı ve fiyatlar görünmez.
+- JavaScript kapalıysa ana sayfadaki ders programı görünmez, üyelik adımları ve form çalışmaz. Program sayfaları ve fiyatlar görünür.
