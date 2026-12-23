@@ -19,6 +19,10 @@
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Siyah zeminde üç plakalı dumbbell ve Ağırlığı sen seç yazısı" />
     <meta name="twitter:card" content="summary_large_image" />
+    <!-- Başka sayfadan bir bölüme gelen kişi, sayfa o bölüme inene kadar başını görmez (sonu: body'nin altında). -->
+    <script>
+      if (location.hash) document.documentElement.classList.add('is-arriving');
+    </script>
     <link rel="stylesheet" href="./src/styles/tokens.css" />
     <link rel="stylesheet" href="./src/styles/base.css" />
     <link rel="stylesheet" href="./src/styles/sections.css" />
@@ -193,5 +197,29 @@
     </main>
 
     <!-- @footer -->
+    <script>
+      {
+        const root = document.documentElement;
+        const show = () => root.classList.remove('is-arriving');
+        const section = document.getElementById(location.hash.slice(1));
+        // Yenilemede ve geri dönüşte yeri tarayıcı bilir; yalnızca yeni gelişte bölüme inilir.
+        if (section && performance.getEntriesByType('navigation')[0]?.type === 'navigate') {
+          section.scrollIntoView();
+          // Yazı tipi ve bölümün görseli de hazır olsun ki içerik gözün önünde kaymasın. En çok 0,6 saniye beklenir.
+          const images = [...section.querySelectorAll('img')].map((image) => {
+            image.loading = 'eager';
+            return image.decode().catch(() => {});
+          });
+          const ready = Promise.all([document.fonts.ready, ...images]);
+          const limit = new Promise((resolve) => setTimeout(resolve, 600));
+          Promise.race([ready, limit]).then(() => {
+            section.scrollIntoView();
+            show();
+          });
+        } else {
+          show();
+        }
+      }
+    </script>
   </body>
 </html>

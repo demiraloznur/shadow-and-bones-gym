@@ -25,6 +25,11 @@ body {
   font: 400 var(--body-md) / 1.5 var(--font-body);
 }
 
+/* index.html: sayfa adresteki bölüme inene kadar */
+.is-arriving body {
+  visibility: hidden;
+}
+
 h1,
 h2,
 h3 {

@@ -12,15 +12,23 @@ let floor;
 
 export const still = stageBox.querySelector('img');
 
-/** Zemini yalnızca canlı model varken ekler; yoksa rest.webp kendi zeminiyle durur. */
+/** Zemini yalnızca canlı model varken ekler; yoksa rest.webp kendi zeminiyle durur. Görselin yerini alana kadar gizlidir. */
 export function goLive() {
   floor = new Image(still.width, still.height);
   floor.src = `${import.meta.env.BASE_URL}renders/rest-floor.webp`;
   floor.alt = '';
   floor.className = 'trial__floor';
   floor.style.opacity = 0;
+  floor.style.visibility = 'hidden';
   stageBox.prepend(floor);
 }
+
+/** Hazır görsel gizlenirken aynı anda çağrılır: zemin görselin üstüne binerse dumbbell saydam görünür. */
+export function revealFloor() {
+  floor.style.visibility = '';
+}
+
+export const floorReady = () => floor.decode().catch(() => {});
 
 export function goStill() {
   floor?.remove();

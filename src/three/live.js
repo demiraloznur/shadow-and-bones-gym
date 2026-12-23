@@ -169,8 +169,10 @@ export async function initLive() {
   draw();
   // Tuval görselin üstünde belirir, görsel ancak o zaman gizlenir: arada karanlık bir an olmaz.
   await canvas.animate({ opacity: [0, canvas.style.opacity] }, FADE_MS).finished;
+  await trial.floorReady();
   if (!stage) return;
   for (const image of stills) image.style.opacity = 0; // opacity alternatif metni ekran okuyucudan saklamaz
+  trial.revealFloor();
 
   // Aşağıdaki bölümlerin ışıkları, kişi oraya varmadan boş zamanda birer birer hazırlanır.
   for (const prepare of stage.prepare) {
