@@ -17,8 +17,10 @@ export function planCards() {
     <li class="plan${isFeatured ? ' plan--featured' : ''}">
       ${loadImage(plan, 'loading="lazy"')}
       <div class="plan__card">
-        <h3>${name}</h3>
-        <p class="plan__price">${formatPrice(price)}</p>
+        <div class="plan__title">
+          <h3>${name}</h3>
+          <p class="plan__price">${formatPrice(price)}</p>
+        </div>
         <ul>
           ${each(features, (feature) => `<li>${feature}</li>`)}
         </ul>
