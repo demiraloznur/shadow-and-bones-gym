@@ -8,9 +8,9 @@ export function currentSection(sections, line, isAtEnd) {
   return isAtEnd ? sections.at(-1).id : sections.findLast(({ top }) => top <= line)?.id;
 }
 
-/** Ana sayfada, ekrandaki bölümün menü bağlantısını işaretler. Menüde olmayan bölümde işaret yoktur. */
+/** Ana sayfada, ekrandaki bölümün üst menüdeki bağlantısını işaretler; deneme formunda bu "Ücretsiz dene" düğmesidir. */
 export function initCurrentSection() {
-  const links = document.querySelectorAll('.site-nav a');
+  const links = document.querySelectorAll('.site-nav a, .site-header .button');
   const sections = [...document.querySelectorAll('main > section[id], .site-footer')];
 
   const update = () => {

@@ -85,6 +85,12 @@
   white-space: nowrap;
 }
 
+.site-header .button[aria-current] {
+  text-decoration: underline 3px var(--color-accent);
+  text-decoration-skip-ink: none;
+  text-underline-offset: 6px;
+}
+
 .site-header .button:hover {
   background: var(--color-accent);
   color: var(--color-on-accent);
@@ -1170,6 +1176,23 @@ html:has(.lesson-panel[open]) body {
   margin: var(--space-xs) 0 0;
 }
 
+/* Gün solda, saat sağda; saatler alt alta aynı hizada. */
+.hours dd {
+  display: grid;
+  grid-template-columns: 9.5em auto;
+  justify-content: start;
+  white-space: nowrap;
+}
+
+.hours dd + dd {
+  margin-top: var(--space-sm);
+}
+
+.hours span:last-child {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
 .site-footer .button {
   flex: none;
   border-color: var(--color-accent);
@@ -1248,7 +1271,7 @@ html:has(.lesson-panel[open]) body {
 @media (min-width: 768px) {
   .site-footer__top {
     flex-direction: row;
-    align-items: center;
+    align-items: flex-start;
     justify-content: space-between;
   }
 
