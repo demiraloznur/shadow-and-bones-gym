@@ -1151,7 +1151,7 @@ html:has(.lesson-panel[open]) body {
 /* --- Footer --- */
 .site-footer {
   overflow: clip;
-  padding-top: var(--space-3xl);
+  padding-block: var(--space-3xl) var(--space-2xl);
 }
 
 .site-footer__top {
@@ -1260,7 +1260,7 @@ html:has(.lesson-panel[open]) body {
 
 .wordmark {
   width: fit-content;
-  margin-bottom: -0.12em; /* son satır alt kenarda hafifçe kesilir */
+  margin-bottom: -0.025em; /* harflerin altı, yukarı çık düğmesinin altıyla aynı çizgide */
   font: 800 var(--display-footer) / 0.85 var(--font-display);
   letter-spacing: -0.02em;
   background: linear-gradient(to bottom, var(--color-text) 15%, var(--color-accent) 85%);
@@ -1285,10 +1285,6 @@ html:has(.lesson-panel[open]) body {
     flex-direction: row-reverse;
     align-items: flex-end;
     justify-content: space-between;
-  }
-
-  .to-top {
-    margin-bottom: var(--space-lg);
   }
 }
 
@@ -1381,7 +1377,7 @@ html:has(.lesson-panel[open]) body {
   }
 
   .wordmark {
-    font-size: min(var(--display-footer), 21svh);
+    font-size: min(var(--display-footer), 30svh - 76px);
   }
 }
 
