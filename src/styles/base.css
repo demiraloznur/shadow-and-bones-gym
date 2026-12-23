@@ -67,6 +67,11 @@ select {
   outline-offset: 2px;
 }
 
+/* Panel ya da adım açılınca odağın geldiği başlık; tıklanacak bir şey değildir. */
+:is(h1, h2, h3):focus {
+  outline: none;
+}
+
 ::selection {
   background: var(--color-accent);
   color: var(--color-on-accent);

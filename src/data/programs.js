@@ -1,9 +1,10 @@
 /**
  * Programların tek kaynağı: program sayfaları, ana sayfadaki satırlar ve formdaki seçenekler buradan yazılır.
  * minutes: ders süresi. plates: açılıştaki plaka sayısı, programın ağırlığını anlatır.
+ * summary: ders panelindeki kısa açıklama.
  * lang: İngilizce hareket adı. Büyük harfe çevrilince "DEADLİFT" olmaz, ekran okuyucu doğru okur.
  * @typedef {{ name: string, amount: string, lang?: string }} Exercise
- * @typedef {{ id: string, name: string, audience: string, minutes: number, plates: number, workout: Exercise[] }} Program
+ * @typedef {{ id: string, name: string, audience: string, summary: string, minutes: number, plates: number, workout: Exercise[] }} Program
  */
 
 /** @type {Program[]} */
@@ -12,6 +13,7 @@ export const PROGRAMS = [
     id: 'temel',
     name: 'Temel',
     audience: 'Ağırlıkla ilk kez çalışanlar',
+    summary: 'Temel hareketleri hafif ağırlıkla ve doğru formla öğrenirsin.',
     minutes: 60,
     plates: 1,
     workout: [
@@ -25,6 +27,7 @@ export const PROGRAMS = [
     id: 'kuvvet',
     name: 'Kuvvet',
     audience: 'Temel hareketleri bilenler',
+    summary: 'Squat, bench press ve deadlift gibi büyük hareketlerde az tekrarla ağır çalışırsın.',
     minutes: 60,
     plates: 2,
     workout: [
@@ -38,6 +41,7 @@ export const PROGRAMS = [
     id: 'performans',
     name: 'Performans',
     audience: 'Hedefi olan sporcular',
+    summary: 'Power clean, kızak itme ve kürekle güç ve dayanıklılığı birlikte çalışırsın.',
     minutes: 75,
     plates: 3,
     workout: [

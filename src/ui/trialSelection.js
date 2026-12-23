@@ -7,11 +7,6 @@
 /** "Kuvvet" -> "kuvvet": dersteki program adını formdaki seçenek değerine çevirir. */
 const programValue = (selectedClass) => selectedClass.program.toLocaleLowerCase('tr');
 
-/** Seçili derse tekrar tıklanırsa seçim kalkar. */
-export function toggleClass(current, clicked) {
-  return current?.id === clicked.id ? null : clicked;
-}
-
 /** Ders seçilince program derse uyar. Seçim kalkınca program olduğu gibi kalır. */
 export function withClass(selection, selectedClass) {
   const program = selectedClass ? programValue(selectedClass) : selection.program;

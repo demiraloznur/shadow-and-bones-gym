@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { PROGRAMS, findProgram } from '../src/data/programs.js';
-import { DAYS, getClassesByDay, getClassesByProgram } from '../src/data/schedule.js';
+import { DAYS, describeClass, findClass, getClassesByDay, getClassesByProgram } from '../src/data/schedule.js';
 
 describe('program verisi', () => {
   it('üç programı süresi ve plaka sayısıyla, hafiften ağıra verir', () => {
@@ -21,6 +21,20 @@ describe('program verisi', () => {
   it('bilinmeyen programda undefined verir', () => {
     expect(findProgram('yoga')).toBeUndefined();
     expect(findProgram(null)).toBeUndefined();
+  });
+});
+
+describe('describeClass', () => {
+  it('dersin panelde yazan bilgilerini programından toplar', () => {
+    expect(describeClass(findClass('car-1830'))).toEqual({
+      when: 'Çarşamba 18:30',
+      program: findProgram('kuvvet'),
+    });
+    expect(describeClass(findClass('cmt-1400')).program.minutes).toBe(75);
+  });
+
+  it('her programın panelde yazacak kısa açıklaması vardır', () => {
+    expect(PROGRAMS.every(({ summary }) => summary?.endsWith('.'))).toBe(true);
   });
 });
 

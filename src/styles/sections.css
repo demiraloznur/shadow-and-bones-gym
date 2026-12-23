@@ -806,6 +806,73 @@ button.lesson[aria-pressed='true'] {
   }
 }
 
+/* --- Ders paneli --- */
+/* Panel açıkken arkadaki sayfa kaymaz. Kaybolan kaydırma çubuğunun yeri boş bırakılır, sayfa yana oynamaz. */
+html:has(.lesson-panel[open]) {
+  overflow: hidden;
+}
+
+html:has(.lesson-panel[open]) body {
+  padding-right: var(--scrollbar-width); /* lessonPanel.js ölçer */
+}
+
+.lesson-panel {
+  width: min(520px, 100% - 2 * var(--space-md));
+  max-height: calc(100% - 2 * var(--space-md));
+  margin: auto;
+  padding: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--color-surface);
+  border: 1px solid var(--color-accent);
+  color: var(--color-text);
+}
+
+.lesson-panel::backdrop {
+  background: rgb(0 0 0 / 0.75);
+}
+
+.lesson-panel__inner {
+  display: grid;
+  gap: var(--space-lg);
+  padding: var(--space-lg);
+}
+
+.lesson-panel h2 {
+  font-size: min(var(--headline-lg), 11vw);
+}
+
+.lesson-panel .contact {
+  display: flex;
+  gap: var(--space-2xl);
+}
+
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  width: fit-content;
+  min-height: 44px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.text-link:hover {
+  color: var(--color-accent);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm) var(--space-md);
+}
+
+@media (min-width: 768px) {
+  .lesson-panel__inner {
+    padding: var(--space-xl);
+  }
+}
+
 /* --- Üyelik --- */
 .plans {
   position: relative;

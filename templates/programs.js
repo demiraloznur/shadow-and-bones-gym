@@ -1,5 +1,5 @@
 import { PROGRAMS, findProgram } from '../src/data/programs.js';
-import { DAYS, getClassesByProgram } from '../src/data/schedule.js';
+import { dayName, getClassesByProgram } from '../src/data/schedule.js';
 
 const SITE = 'https://demiraloznur.github.io/shadow-and-bones-gym-3d/';
 const ARROW = '<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" /></svg>';
@@ -58,7 +58,7 @@ const exerciseHtml = ({ name, amount, lang }) => `
   </li>`;
 
 const weekClassHtml = ({ id, day, time, isFull }) => {
-  const when = `<h3>${DAYS.find(({ short }) => short === day).long}</h3> <time>${time}</time>`;
+  const when = `<h3>${dayName(day)}</h3> <time>${time}</time>`;
   return isFull
     ? `<li><div class="week__class week__class--full">${when} <p>Dolu</p></div></li>`
     : `<li><a class="week__class" href="%BASE_URL%?ders=${id}#ucretsiz-dene">${when} <p>Müsait ${ARROW}</p></a></li>`;

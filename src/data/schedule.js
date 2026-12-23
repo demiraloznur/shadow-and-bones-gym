@@ -1,3 +1,5 @@
+import { PROGRAMS } from './programs.js';
+
 /**
  * Ders programının tek kaynağı. Masaüstü ve mobil görünüm aynı veriyi kullanır.
  * @typedef {{ id: string, day: string, time: string, program: string, isFull: boolean }} Class
@@ -42,6 +44,14 @@ export function getClassesByDay(day) {
 /** Kimliği verilen dersi bulur. Yoksa undefined. */
 export function findClass(id) {
   return CLASSES.find((item) => item.id === id);
+}
+
+/** "Çar" -> "Çarşamba" */
+export const dayName = (day) => DAYS.find(({ short }) => short === day).long;
+
+/** Dersin panelde yazan bilgileri: günü, saati ve programı. */
+export function describeClass({ day, time, program }) {
+  return { when: `${dayName(day)} ${time}`, program: PROGRAMS.find(({ name }) => name === program) };
 }
 
 /** Bir programın haftalık derslerini gün sırasıyla verir. */

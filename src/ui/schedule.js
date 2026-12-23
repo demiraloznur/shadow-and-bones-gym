@@ -1,6 +1,5 @@
-import { DAYS, getClassesByDay } from '../data/schedule.js';
-import { emit } from './events.js';
-import { toggleClass } from './trialSelection.js';
+import { DAYS, findClass, getClassesByDay } from '../data/schedule.js';
+import { initLessonPanel } from './lessonPanel.js';
 
 const CHECK_ICON =
   '<svg class="lesson__check" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l6 6L20 6" /></svg>';
@@ -14,7 +13,7 @@ function lessonHtml({ id, time, program, isFull }) {
   // Dolu ders düğme değildir: tıklanamaz ve Tab ile durulmaz.
   return isFull
     ? `<li><div class="lesson lesson--full">${content}</div></li>`
-    : `<li><button class="lesson" type="button" aria-pressed="false" data-class-id="${id}">${content}</button></li>`;
+    : `<li><button class="lesson" type="button" aria-haspopup="dialog" aria-pressed="false" data-class-id="${id}">${content}</button></li>`;
 }
 
 function dayHtml({ short, long }) {
@@ -38,13 +37,14 @@ function pressOnly(container, pressedButton) {
 
 /**
  * Ders programını çizer. Mobilde gün seçici yalnızca seçili günü gösterir.
- * Ders seçilince "class:selected" olayı yayınlar; detail, seçilen Class'tır, seçim kalkınca null'dır.
- * Seçimi form da kaldırabilir, bu yüzden tablo görünümünü yalnızca bu olaydan günceller.
+ * Müsait derse tıklanınca ders panelini açar. Seçimi panel, form ya da adres değiştirebilir;
+ * tablo bunu "class:selected" olayından öğrenir (detail: seçilen Class, seçim kalkınca null).
  */
 export function initSchedule() {
   const section = document.querySelector('.schedule');
   const picker = section.querySelector('.day-picker');
   const days = section.querySelector('.days');
+  const openPanel = initLessonPanel();
   let selectedClass = null;
 
   picker.innerHTML = DAYS.map(dayButtonHtml).join('');
@@ -66,10 +66,7 @@ export function initSchedule() {
 
   days.addEventListener('click', (event) => {
     const button = event.target.closest('button');
-    if (!button) return;
-    const { day } = button.closest('.day').dataset;
-    const clicked = getClassesByDay(day).find((item) => item.id === button.dataset.classId);
-    emit('class:selected', toggleClass(selectedClass, clicked));
+    if (button) openPanel(findClass(button.dataset.classId), button.dataset.classId === selectedClass?.id);
   });
 
   document.addEventListener('class:selected', (event) => {

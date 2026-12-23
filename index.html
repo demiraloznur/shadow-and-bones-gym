@@ -121,6 +121,30 @@
         </div>
       </section>
 
+      <!-- Müsait derse tıklanınca açılır (src/ui/lessonPanel.js). -->
+      <dialog class="lesson-panel" aria-labelledby="ders-paneli-baslik">
+        <div class="lesson-panel__inner">
+          <h2 id="ders-paneli-baslik" data-panel="when" tabindex="-1" autofocus></h2>
+          <dl class="contact">
+            <div>
+              <dt>Program</dt>
+              <dd data-panel="program"></dd>
+            </div>
+            <div>
+              <dt>Ders süresi</dt>
+              <dd data-panel="minutes"></dd>
+            </div>
+          </dl>
+          <p data-panel="summary"></p>
+          <a class="text-link" data-panel="link"><span></span> <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" /></svg></a>
+          <div class="actions">
+            <a class="button button--primary" href="#ucretsiz-dene" data-panel="select" data-closes>Bu dersi dene</a>
+            <button class="button button--primary" type="button" data-panel="unselect" data-closes>Seçimi kaldır</button>
+            <button class="button button--secondary" type="button" data-closes>Kapat</button>
+          </div>
+        </div>
+      </dialog>
+
       <section class="section" id="uyelik">
         <div class="wrap">
           <h2 class="section-title">Yükünü belirle</h2>
