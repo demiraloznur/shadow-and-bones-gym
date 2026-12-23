@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { PROGRAMS, findProgram } from '../src/data/programs.js';
-import { DAYS, describeClass, findClass, getClassesByDay, getClassesByProgram } from '../src/data/schedule.js';
+import { DAYS, describeClass, findClass, getClassesByDay } from '../src/data/schedule.js';
 
 describe('program verisi', () => {
   it('üç programı süresiyle, hafiften ağıra verir', () => {
@@ -38,13 +38,7 @@ describe('describeClass', () => {
   });
 });
 
-describe('getClassesByProgram', () => {
-  it('programın haftalık derslerini gün sırasıyla verir', () => {
-    expect(getClassesByProgram('Temel').map((c) => `${c.day} ${c.time}`)).toEqual([
-      'Pzt 08:00', 'Sal 18:30', 'Çar 08:00', 'Per 18:30', 'Cum 08:00', 'Cmt 10:00',
-    ]);
-  });
-
+describe('ders programı', () => {
   it('programdaki her ders adı bir programa aittir', () => {
     const names = PROGRAMS.map((program) => program.name);
     const classes = DAYS.flatMap((day) => getClassesByDay(day.short));

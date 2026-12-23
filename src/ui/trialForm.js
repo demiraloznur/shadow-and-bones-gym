@@ -1,4 +1,4 @@
-import { classFromSearch, programFromSearch, withoutSelection } from './address.js';
+import { programFromSearch, withoutSelection } from './address.js';
 import { emit } from './events.js';
 import { initFormErrors } from './formErrors.js';
 import { writeRows } from './summary.js';
@@ -56,10 +56,8 @@ export function initTrialForm() {
   });
 
   // Program sayfasından gelen seçim. Adreste kalırsa yenilemede kişinin sonraki seçimini ezer.
-  const classInAddress = classFromSearch(location.search);
   const programInAddress = programFromSearch(location.search);
-  if (classInAddress) emit('class:selected', classInAddress);
-  else if (programInAddress) changeProgram(programInAddress);
+  if (programInAddress) changeProgram(programInAddress);
   history.replaceState(history.state, '', withoutSelection(location.href));
 
   fields.program.addEventListener('change', () => changeProgram(fields.program.value));

@@ -295,7 +295,7 @@ Canlı modelde parçalar birbirini karartmadığı için plakalar düz görünü
 - Üst menü, footer ve sayfa içerikleri `templates/` klasöründedir. Küçük bir Vite eklentisi bunları derlemede HTML'e yazar: ortak parçalar tek yerde durur, sayfalar JavaScript olmadan da okunur.
 - Program satırları kendi sayfasına gider. Program sayfalarında üç program aynı sırada durur, bulunulan program bağlantı değildir.
 - Ana sayfada derse tıklamak dersi hemen seçmez, ders panelini açar. "Bu dersi dene" seçer ve forma götürür; seçili derste onun yerine "Seçimi kaldır" vardır.
-- Adreste yalnızca kimlik taşınır: `?program=`, `?ders=` ve `?plan=`. İlk ikisi okununca silinir. Ad ve telefon hiçbir zaman adrese yazılmaz.
+- Adreste yalnızca kimlik taşınır: `?program=` ve `?plan=`. İlki okununca silinir. Ad ve telefon hiçbir zaman adrese yazılmaz.
 - "Planı seç" forma değil üyelik sayfasına gider. Deneme formu yalnızca deneme dersi içindir.
 - Üyelik başlangıcı bugünle birlikte 30 gün içinden seçilir, pazarlar hariç. Bitiş, son ayın aynı günüdür; o gün yoksa ayın son günüdür. Hesaplar yerel güne göredir, `toISOString` kullanılmaz.
 - Kart ya da ödeme alanı ve kayıt numarası yoktur.

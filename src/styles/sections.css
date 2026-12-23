@@ -515,13 +515,13 @@
   height: 28px;
 }
 
-a.program:hover,
+.program:hover,
 .program:focus-visible {
   background: var(--color-accent);
   color: var(--color-on-accent);
 }
 
-a.program:hover p,
+.program:hover p,
 .program:focus-visible p {
   color: var(--color-on-accent);
 }

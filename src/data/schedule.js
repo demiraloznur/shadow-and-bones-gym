@@ -47,14 +47,9 @@ export function findClass(id) {
 }
 
 /** "Çar" -> "Çarşamba" */
-export const dayName = (day) => DAYS.find(({ short }) => short === day).long;
+const dayName = (day) => DAYS.find(({ short }) => short === day).long;
 
 /** Dersin panelde yazan bilgileri: günü, saati ve programı. */
 export function describeClass({ day, time, program }) {
   return { when: `${dayName(day)} ${time}`, program: PROGRAMS.find(({ name }) => name === program) };
-}
-
-/** Bir programın haftalık derslerini gün sırasıyla verir. */
-export function getClassesByProgram(name) {
-  return CLASSES.filter((item) => item.program === name);
 }
