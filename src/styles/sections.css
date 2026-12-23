@@ -63,11 +63,18 @@
   min-height: 44px;
   font-weight: 500;
   color: var(--color-accent);
-  transition: color var(--transition-state);
+  text-decoration: underline 3px transparent;
+  text-decoration-skip-ink: none;
+  text-underline-offset: 10px;
+  transition:
+    color var(--transition-state),
+    text-decoration-color var(--transition-state);
 }
 
-.site-nav a:hover {
+/* Yazı beyaza döner, altında lime çizgi belirir: farenin olduğu ve sayfada bulunulan bölüm. */
+.site-nav a:is(:hover, :focus-visible, [aria-current]) {
   color: var(--color-text);
+  text-decoration-color: var(--color-accent);
 }
 
 .site-header .button {

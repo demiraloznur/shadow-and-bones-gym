@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { consentField, contactFields } from './fields.js';
+import { headerHtml } from './header.js';
 import { membershipHead, membershipMain, planCards } from './plans.js';
 import { programHead, programMain, programOptions, programRows } from './programs.js';
 
@@ -7,7 +8,7 @@ const file = (name) => readFileSync(new URL(name, import.meta.url), 'utf8');
 
 /** HTML'deki "<!-- @ad değer -->" işaretlerinin karşılıkları. */
 const PARTS = {
-  header: () => file('header.html'),
+  header: (_, path) => headerHtml(path),
   footer: () => file('footer.html'),
   'program-rows': programRows,
   'program-options': programOptions,
@@ -33,7 +34,7 @@ export function htmlParts() {
         // Ana sayfada bağlantı yalnızca "#programlar"dır: sayfa yeniden yüklenmez.
         const home = path === '/index.html' ? '' : '%BASE_URL%';
         return html
-          .replace(/<!-- @([a-z-]+)(?: ([a-z]+))? -->/g, (_, name, value) => PARTS[name](value))
+          .replace(/<!-- @([a-z-]+)(?: ([a-z]+))? -->/g, (_, name, value) => PARTS[name](value, path))
           .replaceAll('{{home}}', home);
       },
     },
