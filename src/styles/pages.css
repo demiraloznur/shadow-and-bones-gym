@@ -264,3 +264,149 @@ a.week__class:is(:hover, :focus-visible) {
     justify-self: end;
   }
 }
+
+/* --- Üyelik sayfası ---
+   Solda seçilen planın yükü, sağda adımlar. */
+.membership__inner {
+  display: grid;
+  gap: var(--space-xl);
+  padding-block: var(--space-xl) var(--section-y);
+}
+
+.membership__visual {
+  width: min(100%, 300px);
+  margin-inline: auto;
+  aspect-ratio: 1200 / 760; /* görsel gelene kadar yer tutar */
+}
+
+.membership h1 {
+  font-size: var(--headline-lg);
+  scroll-margin-top: var(--space-lg);
+}
+
+.steps {
+  display: flex;
+  gap: var(--space-md);
+  margin-bottom: var(--space-xl);
+  counter-reset: step;
+}
+
+.steps li {
+  flex: 1;
+  padding-top: var(--space-sm);
+  border-top: 2px solid var(--color-border);
+  color: var(--color-text-muted);
+  font-size: var(--label-sm);
+  font-weight: 600;
+  counter-increment: step;
+}
+
+.steps li::before {
+  content: counter(step) '. ';
+}
+
+.steps [aria-current] {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+fieldset.field {
+  min-width: 0;
+  gap: 0;
+  padding: 0;
+  border: 0;
+}
+
+.plan-option {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  min-height: 72px;
+  padding-inline: var(--space-sm);
+  border-bottom: 1px solid var(--color-border);
+  cursor: pointer;
+  transition: background-color var(--transition-state);
+}
+
+.plan-option:first-of-type {
+  border-top: 1px solid var(--color-border);
+}
+
+.plan-option:hover {
+  background: var(--color-surface);
+}
+
+.plan-option input {
+  appearance: none;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border: 1px solid var(--color-accent);
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.plan-option input:checked {
+  border-width: 7px;
+}
+
+.plan-option__name,
+.plan-option__price {
+  font: 800 1.75rem / 1 var(--font-display);
+}
+
+.plan-option__name {
+  text-transform: uppercase;
+}
+
+.plan-option__price {
+  margin-left: auto;
+}
+
+.plan-option:has(:checked) {
+  color: var(--color-accent);
+}
+
+.membership .field__error {
+  margin-top: var(--space-sm);
+}
+
+.summary div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 var(--space-md);
+  padding-block: var(--space-sm);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.summary dt {
+  color: var(--color-text-muted);
+}
+
+.summary dd {
+  margin: 0;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.form__note {
+  color: var(--color-text-muted);
+}
+
+@media (min-width: 1024px) {
+  .membership__inner {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-3xl);
+    align-items: start;
+    min-height: calc(100svh - var(--header-height));
+    padding-top: var(--space-3xl);
+  }
+
+  /* Adımlar uzunsa yük ekranda kalır. */
+  .membership__visual {
+    width: 100%;
+    position: sticky;
+    top: calc(var(--header-height) + var(--space-3xl));
+  }
+}

@@ -1,4 +1,6 @@
 import { readFileSync } from 'node:fs';
+import { consentField, contactFields } from './fields.js';
+import { membershipHead, membershipMain, planCards } from './plans.js';
 import { programHead, programMain, programOptions, programRows } from './programs.js';
 
 const file = (name) => readFileSync(new URL(name, import.meta.url), 'utf8');
@@ -11,10 +13,15 @@ const PARTS = {
   'program-options': programOptions,
   'program-head': programHead,
   'program-main': programMain,
+  'plan-cards': planCards,
+  'membership-head': membershipHead,
+  'membership-main': membershipMain,
+  'contact-fields': contactFields,
+  'consent-field': consentField,
 };
 
 /**
- * Ortak parçaları (üst menü, footer) ve programs.js verisini HTML'e derleme sırasında yazar.
+ * Ortak parçaları (üst menü, footer) ve src/data verisini HTML'e derleme sırasında yazar.
  * Böylece menü tek yerde durur, sayfalar JavaScript olmadan da eksiksizdir.
  */
 export function htmlParts() {

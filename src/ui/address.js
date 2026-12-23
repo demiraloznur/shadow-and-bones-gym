@@ -1,3 +1,4 @@
+import { findPlan } from '../data/plans.js';
 import { findProgram } from '../data/programs.js';
 import { findClass } from '../data/schedule.js';
 
@@ -12,6 +13,16 @@ export function programFromSearch(search) {
 export function classFromSearch(search) {
   const found = findClass(new URLSearchParams(search).get('ders'));
   return found && !found.isFull ? found : null;
+}
+
+/** "?plan=alti-aylik" -> o plan. Yoksa ya da bilinmiyorsa null. */
+export function planFromSearch(search) {
+  return findPlan(new URLSearchParams(search).get('plan')) ?? null;
+}
+
+/** Üyelik sayfasının seçilen planı gösteren adresi. */
+export function withPlan(href, planId) {
+  return `${new URL(href).pathname}?plan=${planId}`;
 }
 
 /** Adresten yalnızca program ve ders seçimini siler; bölüm (#) ve diğer değerler kalır. */

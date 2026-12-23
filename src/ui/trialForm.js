@@ -1,7 +1,8 @@
 import { classFromSearch, programFromSearch, withoutSelection } from './address.js';
 import { emit } from './events.js';
+import { initFormErrors } from './formErrors.js';
 import { classLine, planLine, withClass, withPlan, withProgram } from './trialSelection.js';
-import { validateTrialForm } from './validateTrialForm.js';
+import { validateTrialForm } from './validation.js';
 
 const SUCCESS_MESSAGE = 'Bu bir demo. Bilgilerin gönderilmedi ve kaydedilmedi.';
 
@@ -37,14 +38,14 @@ export function initTrialForm() {
     if (hadClass && !selection.selectedClass) emit('class:selected', null);
   }
 
-  function validate() {
-    return validateTrialForm({
+  const check = initFormErrors(form, fields, () =>
+    validateTrialForm({
       name: fields.name.value,
       phone: fields.phone.value,
       program: fields.program.value,
       consent: fields.consent.checked,
-    });
-  }
+    }),
+  );
 
   document.addEventListener('class:selected', (event) => {
     setSelection(withClass(selection, event.detail));
@@ -63,27 +64,14 @@ export function initTrialForm() {
 
   fields.program.addEventListener('change', () => changeProgram(fields.program.value));
 
-  // Hatalı alan düzeltilirken mesajı güncellenir; henüz hatası gösterilmemiş alana dokunulmaz.
-  form.addEventListener('input', (event) => {
+  form.addEventListener('input', () => {
     status.textContent = '';
-    const name = Object.keys(fields).find((key) => fields[key] === event.target);
-    if (name && event.target.getAttribute('aria-invalid') === 'true') {
-      showError(event.target, validate()[name]);
-    }
   });
 
   form.addEventListener('submit', (event) => {
     event.preventDefault();
     status.textContent = '';
-
-    const errors = validate();
-    for (const [name, field] of Object.entries(fields)) showError(field, errors[name]);
-
-    const [firstInvalid] = Object.keys(errors);
-    if (firstInvalid) {
-      fields[firstInvalid].focus();
-      return;
-    }
+    if (!check()) return;
 
     form.reset();
     changeProgram(fields.program.value);
@@ -96,19 +84,4 @@ export function initTrialForm() {
 function showLine(element, text) {
   element.textContent = text;
   element.hidden = !text;
-}
-
-/** Hatayı alanın altında gösterir ve ekran okuyucu için alana bağlar. Mesaj yoksa temizler. */
-function showError(field, message = '') {
-  const error = document.getElementById(`${field.id}-hata`);
-  error.querySelector('span').textContent = message;
-  error.hidden = !message;
-
-  if (message) {
-    field.setAttribute('aria-invalid', 'true');
-    field.setAttribute('aria-describedby', error.id);
-  } else {
-    field.removeAttribute('aria-invalid');
-    field.removeAttribute('aria-describedby');
-  }
 }

@@ -910,7 +910,6 @@ html:has(.lesson-panel[open]) body {
 .plan__price {
   font: 800 var(--headline-lg) / 1 var(--font-display);
   color: var(--color-accent);
-  min-height: 1em; /* fiyat yazılana kadar yer tutar */
 }
 
 .section-note {
@@ -989,11 +988,14 @@ html:has(.lesson-panel[open]) body {
   position: absolute;
 }
 
-.trial__form {
+.form {
   position: relative;
   z-index: var(--layer-content);
   display: grid;
   gap: var(--space-lg);
+}
+
+.trial__form {
   margin-top: var(--space-xl);
 }
 
@@ -1007,7 +1009,7 @@ html:has(.lesson-panel[open]) body {
   font-weight: 500;
 }
 
-.field input:not([type='checkbox']),
+.field input:not([type='checkbox'], [type='radio']),
 .field select {
   width: 100%;
   min-height: 48px;

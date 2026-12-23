@@ -9,7 +9,7 @@ export default defineConfig({
   plugins: [htmlParts()],
   build: {
     rolldownOptions: {
-      input: ['index.html', ...PROGRAMS.map(({ id }) => `programlar/${id}/index.html`)],
+      input: ['index.html', ...PROGRAMS.map(({ id }) => `programlar/${id}/index.html`), 'uyelik/index.html'],
     },
   },
 });

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { classFromSearch, programFromSearch, withoutSelection } from '../src/ui/address.js';
+import { classFromSearch, planFromSearch, programFromSearch, withPlan, withoutSelection } from '../src/ui/address.js';
 
 describe('adresteki program', () => {
   it('bilinen programı okur', () => {
@@ -22,6 +22,22 @@ describe('adresteki ders', () => {
 
   it.each(['', '?ders=', '?ders=paz-0800', '?program=kuvvet'])('ders yoksa ya da geçersizse null verir: "%s"', (search) => {
     expect(classFromSearch(search)).toBeNull();
+  });
+});
+
+describe('adresteki plan', () => {
+  it('bilinen planı okur', () => {
+    expect(planFromSearch('?plan=alti-aylik')).toMatchObject({ name: '6 Aylık', price: 9900 });
+  });
+
+  it.each(['', '?plan=', '?plan=haftalik', '?program=kuvvet'])('plan yoksa ya da geçersizse null verir: "%s"', (search) => {
+    expect(planFromSearch(search)).toBeNull();
+  });
+
+  it('planı adrese yazar, bölümü siler', () => {
+    const page = 'https://ornek.test/shadow-and-bones-gym-3d/uyelik/';
+    expect(withPlan(page, 'aylik')).toBe('/shadow-and-bones-gym-3d/uyelik/?plan=aylik');
+    expect(withPlan(`${page}?plan=aylik#hero`, 'yillik')).toBe('/shadow-and-bones-gym-3d/uyelik/?plan=yillik');
   });
 });
 

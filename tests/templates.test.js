@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { PROGRAMS } from '../src/data/programs.js';
 import { getClassesByProgram } from '../src/data/schedule.js';
+import { planCards } from '../templates/plans.js';
 import { programMain, programRows } from '../templates/programs.js';
 
 const count = (html, text) => html.split(text).length - 1;
@@ -13,6 +14,13 @@ describe('ana sayfadaki program satırları', () => {
     expect(html).toContain('<p>Ağırlıkla ilk kez çalışanlar için.</p>');
     expect(html).not.toContain('aria-current');
   });
+});
+
+it('ana sayfadaki plan kartları fiyatı yazar ve kendi planıyla üyelik sayfasına gider', () => {
+  const html = planCards();
+  const links = [...html.matchAll(/href="%BASE_URL%uyelik\/\?plan=([a-z-]+)"/g)].map((match) => match[1]);
+  expect(links).toEqual(['aylik', 'alti-aylik', 'yillik']);
+  expect([...html.matchAll(/₺[\d.]+/g)].map(String)).toEqual(['₺1.900', '₺9.900', '₺16.900']);
 });
 
 describe.each(PROGRAMS)('$name sayfası', ({ id, name }) => {

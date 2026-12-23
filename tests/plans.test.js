@@ -1,9 +1,10 @@
 import { expect, it } from 'vitest';
-import { PLANS, formatPrice } from '../src/data/plans.js';
+import { PLANS, findPlan, formatPrice, planCost } from '../src/data/plans.js';
 
 it('fiyatı lira işareti ve binlik noktayla yazar', () => {
   expect(formatPrice(1900)).toBe('₺1.900');
   expect(formatPrice(16900)).toBe('₺16.900');
+  expect(formatPrice(16900 / 12)).toBe('₺1.408');
 });
 
 it('üç planın adını ve örnek fiyatını içerir', () => {
@@ -12,4 +13,15 @@ it('üç planın adını ve örnek fiyatını içerir', () => {
     ['alti-aylik', '6 Aylık', 9900],
     ['yillik', 'Yıllık', 16900],
   ]);
+});
+
+it('aylık karşılığı ve Aylık plana göre kazancı hesaplar', () => {
+  expect(planCost(findPlan('aylik'))).toEqual({ monthly: 1900, saving: 0 });
+  expect(planCost(findPlan('alti-aylik'))).toEqual({ monthly: 1650, saving: 1500 });
+  expect(planCost(findPlan('yillik'))).toEqual({ monthly: expect.closeTo(1408.33), saving: 5900 });
+});
+
+it('bilinmeyen planda undefined verir', () => {
+  expect(findPlan('haftalik')).toBeUndefined();
+  expect(findPlan(null)).toBeUndefined();
 });
