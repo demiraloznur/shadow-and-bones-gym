@@ -1,8 +1,8 @@
 # SHADOW AND BONES GYM 3D: Uygulama Planı
 
-> **Claude Code için:** Görevleri sırayla uygula. Her görevin sonunda dur, sonucu göster, onay al, sonra devam et. `superpowers:executing-plans` skill'i kuruluysa onu kullan. Bitirdiğin adımın kutusunu `[x]` yap.
+> Bu dosya, projenin yapılırken izlenen planıdır. İlk sürüm tek sayfaydı ve Görev 1-7 onu anlatır. Site sonradan beş sayfaya çıktı; güncel kararlar sondaki [Yayından sonra](#yayından-sonra-kullanıcı-geri-bildirimi) ve [Gezilebilir site](#gezilebilir-site) bölümlerindedir.
 
-**Hedef:** Gerçekçi bir dumbbell'ın scroll ile parçalanıp birleştiği, Türkçe, tek sayfalık kurgusal spor salonu sitesi.
+**Hedef:** Gerçekçi bir dumbbell'ın scroll ile parçalanıp birleştiği, Türkçe, kurgusal spor salonu sitesi.
 
 **Kime, ne için:** Ziyaretçi salonu tanır ve ücretsiz deneme ister. Asıl amaç portfolyo: işe alımcı ilk 10 saniyede 3D ve front-end becerisini görmeli.
 
@@ -293,6 +293,8 @@ Canlı modelde parçalar birbirini karartmadığı için plakalar düz görünü
 
 - Site artık beş sayfadır: ana sayfa, `programlar/temel/`, `programlar/kuvvet/`, `programlar/performans/` ve `uyelik/`. Canlı 3D yalnızca ana sayfadadır.
 - Üst menü, footer ve sayfa içerikleri `templates/` klasöründedir. Küçük bir Vite eklentisi bunları derlemede HTML'e yazar: ortak parçalar tek yerde durur, sayfalar JavaScript olmadan da okunur.
+- Program sayfaları masaüstünde tek ekrana sığar, footer'ları yoktur.
+- Menüden gidilen bölümler masaüstünde ekrana tam oturur.
 - Program satırları kendi sayfasına gider. Program sayfalarında üç program aynı sırada durur, bulunulan program bağlantı değildir.
 - Ana sayfada derse tıklamak dersi hemen seçmez, ders panelini açar. "Bu dersi dene" seçer ve forma götürür; seçili derste onun yerine "Seçimi kaldır" vardır.
 - Adreste yalnızca kimlik taşınır: `?program=` ve `?plan=`. İlki okununca silinir. Ad ve telefon hiçbir zaman adrese yazılmaz.

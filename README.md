@@ -12,18 +12,38 @@ Kurgusal bir spor salonu için hazırlanmış, Türkçe bir portfolyo projesi. Z
 |---|---|
 | ![Hero: başlığın yanında duran dumbbell](docs/gorseller/hero.jpg) | ![Parçalı görünüm: kilitler, plakalar ve sap, etiketleriyle](docs/gorseller/parcali.jpg) |
 
+| Program sayfası | Üyelik adımları |
+|---|---|
+| ![Kuvvet programı: üç plaka, örnek antrenman ve deneme düğmesi](docs/gorseller/program.jpg) | ![Üyelik: yıllık plan seçili, aylık karşılığı ve kazancı görünüyor](docs/gorseller/uyelik.jpg) |
+
+Telefon boyunda:
+
+| Ana sayfa | Program | Üyelik |
+|---|---|---|
+| ![Telefon boyunda ana sayfa](docs/gorseller/telefon-ana.jpg) | ![Telefon boyunda Kuvvet programı](docs/gorseller/telefon-program.jpg) | ![Telefon boyunda üyelik planı seçimi](docs/gorseller/telefon-uyelik.jpg) |
+
 ## Özellikler
 
 - **Canlı 3D dumbbell:** Kaydırdıkça düzleşir, parçalarına ayrılır, formun yanında yeniden iner. Kaydırma hızı ele geçirilmez, geri kaydırınca aynı yoldan döner.
 - **Her ekrana göre yerleşim:** Modelin yeri HTML'deki kutulardan hesaplanır. Dar ekranda parçalı görünüm dikey durur.
-- **Yuvarlanan plakalar:** Dönüş miktarı, alınan yolun yarıçapa bölümüdür, bu yüzden plakalar kaymaz.
+- **Yuvarlanan plakalar:** Plakalar aldıkları yol kadar döner, kayıyormuş gibi görünmez.
 - **Program sayfaları:** Açılışta üç basamak plaka ve örnek antrenman birlikte durur, plakaya tıklayınca o programa geçilir. Düğme, deneme formunu o program seçili açar.
 - **Ders paneli:** Ana sayfada derse tıklayınca tarayıcının kendi `<dialog>` penceresi açılır. Escape ya da dışarı tıklamak kapatır, odak derse döner.
 - **Üyelik adımları:** Plan, bilgiler ve onay. Fiyat karşılığı, kazanç ve bitiş günü hesaplanır. Başlangıç için Bugün, Yarın ve Pazartesi hazırdır, başka gün takvimden seçilir. Tarayıcının geri düğmesi adımlar arasında çalışır.
 - **Kaldığın yere dönüş:** Başka sayfadan geri gelince ana sayfa aynı yerde, dumbbell aynı pozda açılır.
+- **Sayfa geçişleri:** Destekleyen tarayıcılarda yeni sayfa hazır olana kadar eskisi ekranda kalır, yazılar yerinden oynamaz.
 - **Bilgi toplamaz:** Formlar Türkçe hata mesajlarıyla doğrulanır, ama hiçbir şey gönderilmez ve saklanmaz. Ad ve telefon adrese yazılmaz.
 - **3D olmadan da eksiksiz:** WebGL yoksa, model yüklenemezse ya da hareket azaltma açıksa aynı modelden çizilmiş hazır görseller kalır.
 - **Klavyeyle kullanım:** Menü, ders paneli, üyelik adımları ve form klavyeyle tamamlanabilir.
+
+## Öne çıkan kararlar
+
+- **Hazır kareler yerine canlı 3D:** Parçalar ayrı ayrı hareket edebiliyor ve fareye tepki veriyor. Açıyı değiştirmek için her şeyi yeniden çizmek gerekmiyor.
+- **Her yerde aynı dumbbell:** Sabit görseller de aynı Blender modelinden çizildi. İlk tasarımda her bölümde farklı bir dumbbell vardı.
+- **Framework yok:** Önce temel JavaScript'i öğrenmek istedim. Bu boyuttaki bir site için React fazladan karmaşıklık olurdu.
+- **Ortak parçalar derlemede yazılıyor:** Üst menü, footer ve içerikler tek yerde duruyor. Küçük bir Vite eklentisi bunları sayfalara ekliyor, böylece programlar ve fiyatlar JavaScript olmadan da görünüyor.
+
+Diğer kararlar ve elenen seçenekler [uygulama planında](docs/plan.md).
 
 ## Teknolojiler
 
@@ -115,6 +135,5 @@ blender --background --factory-startup --python blender/render_stills.py -- --en
 
 - Deneme formu ve üyelik örnektir: yazılanlar hiçbir yere gönderilmez ve kaydedilmez, ödeme alınmaz. Üyelik sayfası yenilenince ilk adıma dönülür.
 - Spor salonu, fiyatlar, ders programı ve adres kurgusaldır.
-- Bilgisayarda yalnızca Windows'ta, Chrome ile denendi; Edge'de sadece parçalı görünüme bakıldı. Telefon boyutları tarayıcıda taklit edildi, canlı site bir gerçek telefonda da denendi. Safari, Firefox ve ekran okuyucu ayrıca denenmedi.
-- Ekran kartı kullanılmayan bir Chrome'da parçalı görünümün alt ucu kesiliyordu. Önlem eklendi ve aynı ortamda düzeldiği görüldü. Denenen gerçek telefonda da alt uç tam görünüyor.
+- Bilgisayarda yalnızca Windows'ta, Chrome ile denendi; Edge'de sadece parçalı görünüme bakıldı. Telefon boyutları tarayıcıda taklit edildi, canlı sitenin önceki bir sürümü gerçek bir telefonda da denendi, son sürüm denenmedi. Safari, Firefox ve ekran okuyucu ayrıca denenmedi.
 - JavaScript kapalıysa ana sayfadaki ders programı görünmez, üyelik adımları ve form çalışmaz. Program sayfaları ve fiyatlar görünür.
