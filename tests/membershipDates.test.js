@@ -1,5 +1,5 @@
 import { beforeAll, describe, expect, it } from 'vitest';
-import { endDay, formatDay, startDays } from '../src/ui/membershipDates.js';
+import { calendarOf, endDay, formatDay, quickDays, startDays } from '../src/ui/membershipDates.js';
 
 // Testler her bilgisayarda Türkiye saatiyle çalışır; GitHub'ın sunucusu UTC kullanır.
 beforeAll(() => {
@@ -31,6 +31,36 @@ describe('startDays', () => {
 
   it('bugün pazarsa pazartesiden başlar', () => {
     expect(startDays(new Date(2027, 0, 3, 12))[0]).toBe('2027-01-04');
+  });
+});
+
+describe('quickDays', () => {
+  const quick = (...date) => quickDays(new Date(...date)).map(({ name, day }) => `${name} ${day}`);
+
+  it('bugün, yarın ve gelecek pazartesidir', () => {
+    expect(quick(2026, 11, 30, 12)).toEqual(['Bugün 2026-12-30', 'Yarın 2026-12-31', 'Pazartesi 2027-01-04']);
+  });
+
+  it('pazartesi günü bugünü değil, gelecek haftayı verir', () => {
+    expect(quick(2026, 11, 28, 0, 30)).toEqual(['Bugün 2026-12-28', 'Yarın 2026-12-29', 'Pazartesi 2027-01-04']);
+  });
+
+  it('salon pazar kapalıdır: cumartesi yarını, pazar bugünü göstermez', () => {
+    expect(quick(2027, 0, 2, 12)).toEqual(['Bugün 2027-01-02', 'Pazartesi 2027-01-04']);
+    expect(quick(2027, 0, 3, 12)).toEqual(['Yarın 2027-01-04']);
+  });
+});
+
+describe('calendarOf', () => {
+  const calendar = calendarOf(['2026-12-30', '2026-12-31', '2027-01-01', '2027-01-02', '2027-01-04']);
+
+  it('ilk günü kendi sütununa koymak için boş gün sayısını verir', () => {
+    expect(calendar.emptyDays).toBe(2); // çarşamba
+  });
+
+  it('ayları başlıkta, ay geçişini ayın ilk gününde yazar', () => {
+    expect(calendar.title).toBe('Aralık 2026 – Ocak 2027');
+    expect(calendar.days.map(({ date, note }) => date + note)).toEqual(['30Ara', '31', '1Oca', '2', '4']);
   });
 });
 

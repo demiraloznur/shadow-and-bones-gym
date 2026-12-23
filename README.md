@@ -17,9 +17,9 @@ Kurgusal bir spor salonu için hazırlanmış, Türkçe bir portfolyo projesi. Z
 - **Canlı 3D dumbbell:** Kaydırdıkça düzleşir, parçalarına ayrılır, formun yanında yeniden iner. Kaydırma hızı ele geçirilmez, geri kaydırınca aynı yoldan döner.
 - **Her ekrana göre yerleşim:** Modelin yeri HTML'deki kutulardan hesaplanır. Dar ekranda parçalı görünüm dikey durur.
 - **Yuvarlanan plakalar:** Dönüş miktarı, alınan yolun yarıçapa bölümüdür, bu yüzden plakalar kaymaz.
-- **Program sayfaları:** Temel, Kuvvet ve Performans'ın örnek antrenmanı ve haftalık dersleri. Müsait derse tıklayınca ders, deneme formunda seçili gelir.
+- **Program sayfaları:** Açılışta üç basamak plaka ve örnek antrenman birlikte durur, plakaya tıklayınca o programa geçilir. Altında haftalık dersler vardır. Müsait derse tıklayınca ders, deneme formunda seçili gelir.
 - **Ders paneli:** Ana sayfada derse tıklayınca tarayıcının kendi `<dialog>` penceresi açılır. Escape ya da dışarı tıklamak kapatır, odak derse döner.
-- **Üyelik adımları:** Plan, bilgiler ve onay. Fiyat karşılığı, kazanç ve bitiş günü hesaplanır. Tarayıcının geri düğmesi adımlar arasında çalışır.
+- **Üyelik adımları:** Plan, bilgiler ve onay. Fiyat karşılığı, kazanç ve bitiş günü hesaplanır. Başlangıç için Bugün, Yarın ve Pazartesi hazırdır, başka gün takvimden seçilir. Tarayıcının geri düğmesi adımlar arasında çalışır.
 - **Kaldığın yere dönüş:** Başka sayfadan geri gelince ana sayfa aynı yerde, dumbbell aynı pozda açılır.
 - **Bilgi toplamaz:** Formlar Türkçe hata mesajlarıyla doğrulanır, ama hiçbir şey gönderilmez ve saklanmaz. Ad ve telefon adrese yazılmaz.
 - **3D olmadan da eksiksiz:** WebGL yoksa, model yüklenemezse ya da hareket azaltma açıksa aynı modelden çizilmiş hazır görseller kalır.

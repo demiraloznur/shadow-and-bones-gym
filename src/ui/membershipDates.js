@@ -21,6 +21,37 @@ export function startDays(now) {
     .map(toDay);
 }
 
+/** Hazır seçenekler: bugün, yarın ve gelecek pazartesi. Pazar kapalıdır; yarın pazartesiyse bir kez yazılır. */
+export function quickDays(now) {
+  const dayAfter = (count) => new Date(now.getFullYear(), now.getMonth(), now.getDate() + count);
+  const toMonday = (8 - now.getDay()) % 7 || 7;
+  return [
+    { name: 'Bugün', date: dayAfter(0) },
+    { name: 'Yarın', date: dayAfter(1) },
+    { name: 'Pazartesi', date: dayAfter(toMonday) },
+  ]
+    .filter(({ name, date }) => date.getDay() !== SUNDAY && !(name === 'Pazartesi' && toMonday === 1))
+    .map(({ name, date }) => ({ name, day: toDay(date) }));
+}
+
+/**
+ * Pazartesiden cumartesiye altı sütunlu takvim.
+ * emptyDays: ilk günden önceki boş sütunlar. note: ayın ilk açık gününde ayın kısa adı.
+ */
+export function calendarOf(days) {
+  const dates = days.map(toDate);
+  const months = dates.map((date) => date.toLocaleDateString('tr-TR', { month: 'long', year: 'numeric' }));
+  return {
+    title: [...new Set(months)].join(' – '),
+    emptyDays: dates[0].getDay() - 1,
+    days: days.map((day, i) => ({
+      day,
+      date: String(dates[i].getDate()),
+      note: months[i] === months[i - 1] ? '' : dates[i].toLocaleDateString('tr-TR', { month: 'short' }),
+    })),
+  };
+}
+
 /** Bitiş, son ayın aynı günüdür. O ayda o gün yoksa ayın son günüdür. */
 export function endDay(start, months) {
   const date = toDate(start);

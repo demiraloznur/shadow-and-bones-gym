@@ -1,5 +1,6 @@
 import { costRows, findPlan } from '../data/plans.js';
 import { planFromSearch, withPlan } from './address.js';
+import { initDayPicker } from './dayPicker.js';
 import { initFormErrors, showError } from './formErrors.js';
 import { endDay, formatDay, startDays } from './membershipDates.js';
 import { reachableStep } from './membershipSteps.js';
@@ -22,10 +23,14 @@ export function initMembership() {
   const detailsForm = page.querySelector('[data-step="2"]');
   const planInputs = [...planForm.querySelectorAll('input')];
   const endText = page.querySelector('[data-end]');
+  const start = initDayPicker(page.querySelector('#baslangic'), () => {
+    showError(start.element);
+    writeSummaries();
+  });
   const fields = {
     name: page.querySelector('#ad-soyad'),
     phone: page.querySelector('#telefon'),
-    start: page.querySelector('#baslangic'),
+    start: start.element,
     consent: page.querySelector('#aydinlatma'),
   };
 
@@ -38,7 +43,7 @@ export function initMembership() {
       {
         name: fields.name.value,
         phone: fields.phone.value,
-        start: fields.start.value,
+        start: start.value,
         consent: fields.consent.checked,
       },
       startDays(new Date()),
@@ -53,17 +58,9 @@ export function initMembership() {
     writeSummaries();
   }
 
-  /** Günler adım açılırken yazılır: sayfa gece yarısını geçerse liste eskimez. */
-  function writeDays() {
-    const chosen = fields.start.value;
-    const days = startDays(new Date());
-    fields.start.replaceChildren(new Option('Gün seç', ''), ...days.map((day) => new Option(formatDay(day), day)));
-    fields.start.value = days.includes(chosen) ? chosen : '';
-  }
-
   function writeSummaries() {
     const cost = plan ? costRows(plan) : [];
-    const end = plan && fields.start.value ? formatDay(endDay(fields.start.value, plan.months)) : '';
+    const end = plan && start.value ? formatDay(endDay(start.value, plan.months)) : '';
     endText.textContent = end && `Bitiş: ${end}`;
     const planSummary = page.querySelector('[data-summary="plan"]');
     planSummary.hidden = !plan;
@@ -72,7 +69,7 @@ export function initMembership() {
     writeRows(page.querySelector('[data-summary="full"]'), end ? [
       ['Plan', plan.name],
       ...cost,
-      ['Başlangıç', formatDay(fields.start.value)],
+      ['Başlangıç', formatDay(start.value)],
       ['Bitiş', end],
       ['Ad soyad', fields.name.value.trim()],
       ['Telefon', fields.phone.value.trim()],
@@ -83,7 +80,7 @@ export function initMembership() {
     const step = reachableStep(wanted, { hasPlan: plan !== null, isComplete: Object.keys(validate()).length === 0 });
     if (step === shownStep) return;
     shownStep = step;
-    if (step === 2) writeDays();
+    if (step === 2) start.update(); // sayfa gece yarısını geçerse günler eskimez
     writeSummaries();
     for (const section of sections) section.hidden = section.dataset.step !== String(step);
     markers.forEach((marker, i) => {
@@ -112,8 +109,6 @@ export function initMembership() {
     showError(planInputs[0], 'Bir plan seçmelisin');
     planInputs[0].focus();
   });
-
-  fields.start.addEventListener('change', writeSummaries);
 
   detailsForm.addEventListener('submit', (event) => {
     event.preventDefault();

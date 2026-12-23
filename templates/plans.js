@@ -78,12 +78,22 @@ export function membershipMain() {
               <h1 tabindex="-1">Bilgilerin</h1>
               <dl class="summary" data-summary="short"></dl>
               ${contactFields()}
-              <div class="field">
-                <label for="baslangic">Başlangıç günü</label>
-                <select id="baslangic" autocomplete="off"></select>
+              <fieldset class="field" id="baslangic" tabindex="-1">
+                <legend>Başlangıç günü</legend>
+                <div class="start-days">
+                  <div class="start-days__quick" data-quick></div>
+                  <button class="start-day start-day--more" type="button" aria-expanded="false" aria-controls="takvim">Başka gün<small></small></button>
+                </div>
+                <div class="calendar" id="takvim" hidden>
+                  <p></p>
+                  <div class="calendar__week" aria-hidden="true">
+                    ${each(['Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt'], (day) => `<span>${day}</span>`)}
+                  </div>
+                  <div class="calendar__days"></div>
+                </div>
                 ${errorHtml('baslangic')}
                 <p class="form__note" role="status" data-end></p>
-              </div>
+              </fieldset>
               ${consentField()}
               <div class="actions">
                 <button class="button button--primary" type="submit">Onayla</button>
