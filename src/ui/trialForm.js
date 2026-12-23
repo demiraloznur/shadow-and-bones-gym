@@ -1,3 +1,4 @@
+import { programFromSearch, withoutProgram } from './address.js';
 import { emit } from './events.js';
 import { classLine, planLine, withClass, withPlan, withProgram } from './trialSelection.js';
 import { validateTrialForm } from './validateTrialForm.js';
@@ -53,8 +54,11 @@ export function initTrialForm() {
     setSelection(withPlan(selection, event.detail));
   });
 
-  for (const link of document.querySelectorAll('.program')) {
-    link.addEventListener('click', () => changeProgram(link.dataset.program));
+  // Program sayfasından gelen seçim. Adreste kalırsa yenilemede kişinin sonraki seçimini ezer.
+  const programInAddress = programFromSearch(location.search);
+  if (programInAddress) {
+    changeProgram(programInAddress);
+    history.replaceState(history.state, '', withoutProgram(location.href));
   }
 
   fields.program.addEventListener('change', () => changeProgram(fields.program.value));

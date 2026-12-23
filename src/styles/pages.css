@@ -1,0 +1,199 @@
+/* Program sayfaları. Ortak bileşenler (menü, düğme, program satırı, footer) sections.css'tedir. */
+
+/* --- Açılış ---
+   Plakalar bölümün alt çizgisinde, yerde gibi durur. Program ağırlaştıkça sayıları ve boyları artar. */
+.opening {
+  overflow: clip;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.opening__inner {
+  display: grid;
+  gap: var(--space-xl);
+  padding-top: var(--space-2xl);
+}
+
+.opening h1 {
+  position: relative;
+  z-index: var(--layer-content); /* büyük plakaların önünde okunur kalır */
+  font-size: min(var(--display-hero), 17.5vw); /* 320px'te PERFORMANS sığsın */
+  letter-spacing: -0.02em;
+}
+
+.opening__content {
+  position: relative;
+  z-index: var(--layer-content);
+  display: grid;
+  gap: var(--space-xl);
+  justify-items: start;
+}
+
+.opening__plates {
+  order: 1; /* dar ekranda yazının ve düğmenin altında */
+  display: flex;
+  align-items: flex-end;
+}
+
+.opening__plates .plate {
+  flex: none;
+  width: var(--plate-size);
+  max-width: none;
+}
+
+.opening__plates .plate + .plate {
+  margin-left: calc(var(--plate-size) * var(--overlap));
+}
+
+.opening--temel {
+  --plate-size: 128px;
+}
+
+.opening--kuvvet {
+  --plate-size: 208px;
+  --overlap: -0.42;
+}
+
+.opening--performans {
+  --plate-size: 296px;
+  --overlap: -0.62;
+}
+
+@media (min-width: 768px) {
+  .opening--temel {
+    --plate-size: 180px;
+  }
+
+  .opening--kuvvet {
+    --plate-size: 320px;
+  }
+
+  .opening--performans {
+    --plate-size: 440px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .opening__inner {
+    position: relative;
+    grid-template-rows: auto 1fr;
+    min-height: min(calc(100svh - var(--header-height)), 760px);
+    padding-bottom: var(--space-3xl);
+  }
+
+  .opening__content {
+    align-self: end;
+  }
+
+  .opening .contact {
+    gap: var(--space-2xl); /* yazı büyük plakaya değmesin */
+  }
+
+  .opening__plates {
+    position: absolute;
+    right: var(--page-margin);
+    bottom: 0;
+  }
+
+  /* Tek küçük plaka, çevresi boş. */
+  .opening--temel {
+    --plate-size: min(20vw, 34svh, 272px);
+  }
+
+  .opening--temel .opening__plates {
+    right: 18%;
+  }
+
+  /* İki orta plaka, yan yana ağırlık. */
+  .opening--kuvvet {
+    --plate-size: min(33vw, 58svh, 460px);
+  }
+
+  /* Üç büyük plaka, sağdan taşar ve başlığın arkasına girer. */
+  .opening--performans {
+    --plate-size: min(42vw, 82svh, 660px);
+  }
+
+  .opening--performans .opening__plates {
+    right: -9vw;
+  }
+}
+
+/* --- Örnek antrenman --- */
+.workout {
+  margin-top: var(--space-2xl);
+  border-top: 1px solid var(--color-border);
+}
+
+.workout li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding-block: var(--space-md);
+  border-bottom: 1px solid var(--color-border);
+  font: 800 min(var(--headline-md), 7.4vw) / var(--leading-display) var(--font-display);
+}
+
+.workout__name {
+  text-transform: uppercase;
+}
+
+.workout__amount {
+  flex: none;
+  color: var(--color-accent);
+}
+
+/* --- Haftalık dersler ---
+   Buradaki dersler düğme değildir, bu yüzden ana sayfadaki siyah ders kutuları kullanılmaz. */
+.week {
+  display: grid;
+  margin-top: var(--space-xl);
+  border-top: 2px solid var(--color-on-accent);
+}
+
+.week li {
+  display: grid;
+  grid-template-columns: 1fr auto 4.5em;
+  align-items: baseline;
+  gap: var(--space-md);
+  padding-block: 12px;
+  border-bottom: 1px solid var(--color-on-accent);
+  font-weight: 600;
+}
+
+.week h3 {
+  font: inherit;
+  text-transform: none;
+}
+
+.week time {
+  font: 800 var(--headline-md) / 1 var(--font-display);
+}
+
+.week p {
+  text-align: right;
+}
+
+.week__full time {
+  opacity: 0.6;
+}
+
+@media (min-width: 1024px) {
+  .week {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: var(--space-md);
+    border-top: 0;
+  }
+
+  .week li {
+    grid-template-columns: 1fr;
+    gap: var(--space-sm);
+    padding-block: var(--space-md);
+    border-top: 2px solid var(--color-on-accent);
+    border-bottom: 0;
+  }
+
+  .week p {
+    text-align: left;
+  }
+}

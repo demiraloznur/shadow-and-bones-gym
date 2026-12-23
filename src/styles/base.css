@@ -151,7 +151,7 @@ select {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  html {
+  html.is-smooth {
     scroll-behavior: smooth;
   }
 }

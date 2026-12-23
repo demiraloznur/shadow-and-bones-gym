@@ -25,18 +25,13 @@ export const still = stageBox.querySelector('img');
 
 /** Bölümün boyu değişirken, okuyan kişinin önündeki içerik yerinden oynamaz. */
 function keepPlace(change) {
-  const hasPassed = section.getBoundingClientRect().top < parseFloat(getComputedStyle(pinned).top || 0);
+  const hasPassed = section.getBoundingClientRect().top < parseFloat(getComputedStyle(pinned).top);
   const before = nextSection.getBoundingClientRect().top;
   document.documentElement.style.overflowAnchor = 'none';
   change();
   const moved = nextSection.getBoundingClientRect().top - before;
   if (hasPassed && moved) window.scrollBy({ top: moved, behavior: 'instant' });
   document.documentElement.style.overflowAnchor = '';
-}
-
-/** Kaydırma animasyonuna yer açar. */
-export function expand() {
-  keepPlace(() => section.classList.add('is-tall'));
 }
 
 /** Bölümü normal yüksekliğine, hazır görseline ve hep görünen etiketlerine döndürür. */

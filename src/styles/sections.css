@@ -270,8 +270,8 @@
 }
 
 /*
-  Kaydırma animasyonu (src/three/approach.js açar).
-  is-tall: bölüm uzar, içi ekrana sabitlenir. is-live: görselin yerini canlı model alır.
+  Kaydırma animasyonu.
+  is-tall (index.html'deki kısa script açar): bölüm uzar, içi ekrana sabitlenir. is-live: görselin yerini canlı model alır.
 */
 .approach.is-tall {
   height: 250vh;
@@ -530,15 +530,15 @@
   width: var(--plate-size);
 }
 
-.program--small {
+.program--temel {
   --plate-size: 42px;
 }
 
-.program--medium {
+.program--kuvvet {
   --plate-size: 52px;
 }
 
-.program--large {
+.program--performans {
   --plate-size: 62px;
 }
 
@@ -564,15 +564,15 @@
     height: 40px;
   }
 
-  .program--small {
+  .program--temel {
     --plate-size: 76px;
   }
 
-  .program--medium {
+  .program--kuvvet {
     --plate-size: 100px;
   }
 
-  .program--large {
+  .program--performans {
     --plate-size: 128px;
   }
 }
@@ -846,7 +846,7 @@ button.lesson[aria-pressed='true'] {
   min-height: 1em; /* fiyat yazılana kadar yer tutar */
 }
 
-.plans__note {
+.section-note {
   margin-top: var(--space-lg);
   color: var(--color-text-muted);
 }

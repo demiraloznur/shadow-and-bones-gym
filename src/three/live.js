@@ -31,10 +31,9 @@ const idle = () => new Promise((resolve) => (window.requestIdleCallback ?? ((run
  * Herhangi bir adım başarısız olursa görseller ve normal bölüm yüksekliği geri gelir.
  */
 export async function initLive() {
-  if (reducedMotion.matches || !hasWebGL()) return;
-
-  // Yükseklik en başta ayrılır: yenilemede tarayıcı doğru yere döner, model gelince sayfa zıplamaz.
-  approach.expand();
+  if (reducedMotion.matches) return;
+  // Kaydırma yolunu index.html en başta ayırdı; model gelmeyecekse geri alınır.
+  if (!hasWebGL()) return approach.collapse();
 
   const heroBox = document.querySelector('[data-stage="hero"]');
   const stills = [heroBox.querySelector('img'), approach.still, trial.still];

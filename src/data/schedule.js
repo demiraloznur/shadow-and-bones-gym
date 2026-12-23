@@ -38,3 +38,8 @@ const CLASSES = [
 export function getClassesByDay(day) {
   return CLASSES.filter((item) => item.day === day);
 }
+
+/** Bir programın haftalık derslerini gün sırasıyla verir. */
+export function getClassesByProgram(name) {
+  return CLASSES.filter((item) => item.program === name);
+}
