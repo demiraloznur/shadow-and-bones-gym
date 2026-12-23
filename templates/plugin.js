@@ -7,7 +7,7 @@ const file = (name) => readFileSync(new URL(name, import.meta.url), 'utf8');
 const PARTS = {
   header: () => file('header.html'),
   footer: () => file('footer.html'),
-  'program-rows': () => programRows(),
+  'program-rows': programRows,
   'program-options': programOptions,
   'program-head': programHead,
   'program-main': programMain,

@@ -11,7 +11,7 @@ export const PROGRAMS = [
   {
     id: 'temel',
     name: 'Temel',
-    audience: 'Ağırlıkla ilk kez çalışanlar için.',
+    audience: 'Ağırlıkla ilk kez çalışanlar',
     minutes: 60,
     plates: 1,
     workout: [
@@ -24,7 +24,7 @@ export const PROGRAMS = [
   {
     id: 'kuvvet',
     name: 'Kuvvet',
-    audience: 'Temel hareketleri bilenler için.',
+    audience: 'Temel hareketleri bilenler',
     minutes: 60,
     plates: 2,
     workout: [
@@ -37,7 +37,7 @@ export const PROGRAMS = [
   {
     id: 'performans',
     name: 'Performans',
-    audience: 'Hedefi olan sporcular için.',
+    audience: 'Hedefi olan sporcular',
     minutes: 75,
     plates: 3,
     workout: [

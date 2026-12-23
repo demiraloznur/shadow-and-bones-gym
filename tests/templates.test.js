@@ -1,0 +1,42 @@
+import { describe, expect, it } from 'vitest';
+import { PROGRAMS } from '../src/data/programs.js';
+import { getClassesByProgram } from '../src/data/schedule.js';
+import { programMain, programRows } from '../templates/programs.js';
+
+const count = (html, text) => html.split(text).length - 1;
+const names = (html) => [...html.matchAll(/<h3>(.+?)<\/h3>/g)].map((match) => match[1]);
+
+describe('ana sayfadaki program satırları', () => {
+  it('üçü de bağlantıdır ve kimler için olduğunu yazar', () => {
+    const html = programRows();
+    expect(count(html, '<a class="program ')).toBe(3);
+    expect(html).toContain('<p>Ağırlıkla ilk kez çalışanlar için.</p>');
+    expect(html).not.toContain('aria-current');
+  });
+});
+
+describe.each(PROGRAMS)('$name sayfası', ({ id, name }) => {
+  const html = programMain(id);
+  const all = html.slice(html.indexOf('Tüm programlar'));
+
+  it('üç programı her sayfada aynı sırada gösterir', () => {
+    expect(names(all)).toEqual(['Temel', 'Kuvvet', 'Performans']);
+  });
+
+  it('bulunulan program bağlantı değildir, diğer ikisi bağlantıdır', () => {
+    expect(all).toMatch(new RegExp(`<div class="program program--${id} program--current" aria-current="page">`));
+    expect(count(all, 'Buradasın')).toBe(1);
+    expect(count(all, '<a class="program ')).toBe(2);
+    expect(all).not.toContain(`href="%BASE_URL%programlar/${id}/"`);
+  });
+
+  it('müsait dersler kimlikleriyle forma gider, dolu dersler bağlantı değildir', () => {
+    const links = [...html.matchAll(/\?ders=([a-z0-9-]+)#ucretsiz-dene/g)].map((match) => match[1]);
+    const available = getClassesByProgram(name).filter((item) => !item.isFull);
+    expect(links).toEqual(available.map((item) => item.id));
+  });
+
+  it('"Kimler için" altındaki metin "için" ile bitmez', () => {
+    expect(html).toMatch(/<dt>Kimler için<\/dt>\s*<dd>[^<]*(çalışanlar|bilenler|sporcular)<\/dd>/);
+  });
+});

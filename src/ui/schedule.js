@@ -75,5 +75,7 @@ export function initSchedule() {
   document.addEventListener('class:selected', (event) => {
     selectedClass = event.detail;
     pressOnly(days, days.querySelector(`[data-class-id="${selectedClass?.id}"]`));
+    // Program sayfasından gelen ders, mobilde başka bir günün altında gizli kalmasın.
+    if (selectedClass) showDay(picker.querySelector(`[data-day="${selectedClass.day}"]`));
   });
 }

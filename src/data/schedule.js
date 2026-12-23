@@ -39,6 +39,11 @@ export function getClassesByDay(day) {
   return CLASSES.filter((item) => item.day === day);
 }
 
+/** Kimliği verilen dersi bulur. Yoksa undefined. */
+export function findClass(id) {
+  return CLASSES.find((item) => item.id === id);
+}
+
 /** Bir programın haftalık derslerini gün sırasıyla verir. */
 export function getClassesByProgram(name) {
   return CLASSES.filter((item) => item.program === name);

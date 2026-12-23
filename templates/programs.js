@@ -7,17 +7,22 @@ const PLATE = '<img class="plate" src="/renders/plate-front.webp" width="874" he
 
 const each = (items, html) => items.map(html).join('\n');
 
-/** Ana sayfadaki ve program sayfalarının sonundaki satırlar. Plakalar ağırlaştıkça büyür. */
-export function programRows(programs = PROGRAMS) {
-  return each(programs, ({ id, name, audience }) => `
-    <li>
-      <a class="program program--${id}" href="%BASE_URL%programlar/${id}/">
+/**
+ * Ana sayfadaki ve program sayfalarının sonundaki satırlar. Plakalar ağırlaştıkça büyür.
+ * currentId: bulunulan programın sayfası. O satır bağlantı değildir.
+ */
+export function programRows(currentId) {
+  return each(PROGRAMS, ({ id, name, audience }) => {
+    const isCurrent = id === currentId;
+    const content = `
         ${PLATE} loading="lazy" />
         <h3>${name}</h3>
-        <p>${audience}</p>
-        ${ARROW}
-      </a>
-    </li>`);
+        <p>${audience} için.</p>
+        ${isCurrent ? '<span class="program__here">Buradasın</span>' : ARROW}`;
+    return isCurrent
+      ? `<li><div class="program program--${id} program--current" aria-current="page">${content}</div></li>`
+      : `<li><a class="program program--${id}" href="%BASE_URL%programlar/${id}/">${content}</a></li>`;
+  });
 }
 
 export function programOptions() {
@@ -28,7 +33,7 @@ export function programOptions() {
 export function programHead(id) {
   const { name, audience, minutes } = findProgram(id);
   const title = `${name} programı`;
-  const description = `${audience} ${minutes} dakikalık dersler, örnek antrenman ve haftalık ders saatleri.`;
+  const description = `${audience} için. ${minutes} dakikalık dersler, örnek antrenman ve haftalık ders saatleri.`;
   const url = `${SITE}programlar/${id}/`;
   return `
     <title>${title} | SHADOW AND BONES GYM</title>
@@ -52,17 +57,16 @@ const exerciseHtml = ({ name, amount, lang }) => `
     <span class="workout__amount">${amount}</span>
   </li>`;
 
-const weekClassHtml = ({ day, time, isFull }) => `
-  <li${isFull ? ' class="week__full"' : ''}>
-    <h3>${DAYS.find(({ short }) => short === day).long}</h3>
-    <time>${time}</time>
-    <p>${isFull ? 'Dolu' : 'Müsait'}</p>
-  </li>`;
+const weekClassHtml = ({ id, day, time, isFull }) => {
+  const when = `<h3>${DAYS.find(({ short }) => short === day).long}</h3> <time>${time}</time>`;
+  return isFull
+    ? `<li><div class="week__class week__class--full">${when} <p>Dolu</p></div></li>`
+    : `<li><a class="week__class" href="%BASE_URL%?ders=${id}#ucretsiz-dene">${when} <p>Müsait ${ARROW}</p></a></li>`;
+};
 
 /** Program sayfasının içeriği. Üç sayfa aynı düzeni paylaşır; açılış yerleşimi CSS'te programa göre değişir. */
 export function programMain(id) {
-  const program = findProgram(id);
-  const { name, audience, minutes, plates, workout } = program;
+  const { name, audience, minutes, plates, workout } = findProgram(id);
   return `
     <main id="icerik" tabindex="-1">
       <section class="opening opening--${id}" id="hero">
@@ -108,9 +112,9 @@ export function programMain(id) {
 
       <section class="section">
         <div class="wrap">
-          <h2 class="section-title">Diğer programlar</h2>
-          <ul class="programs__list">
-            ${programRows(PROGRAMS.filter((other) => other !== program))}
+          <h2 class="section-title">Tüm programlar</h2>
+          <ul class="programs__list programs__list--all">
+            ${programRows(id)}
           </ul>
         </div>
       </section>

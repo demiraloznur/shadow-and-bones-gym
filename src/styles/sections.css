@@ -508,13 +508,13 @@
   height: 28px;
 }
 
-.program:hover,
+a.program:hover,
 .program:focus-visible {
   background: var(--color-accent);
   color: var(--color-on-accent);
 }
 
-.program:hover p,
+a.program:hover p,
 .program:focus-visible p {
   color: var(--color-on-accent);
 }
