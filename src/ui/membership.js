@@ -1,4 +1,4 @@
-import { findPlan, formatPrice, planCost } from '../data/plans.js';
+import { costRows, findPlan } from '../data/plans.js';
 import { planFromSearch, withPlan } from './address.js';
 import { initFormErrors, showError } from './formErrors.js';
 import { endDay, formatDay, startDays } from './membershipDates.js';
@@ -144,16 +144,4 @@ export function initMembership() {
   // Yenilemede bilgiler gider, bu yüzden geçmişte de ilk adıma dönülür.
   if (place.step > 1) history.go(-place.depth);
   else history.replaceState(place, '');
-}
-
-/** @returns {[string, string][]} Planın tutarı, aylık karşılığı ve varsa kazancı */
-function costRows(plan) {
-  const { monthly, saving } = planCost(plan);
-  const about = Number.isInteger(monthly) ? '' : 'yaklaşık ';
-  const rows = [
-    ['Toplam', formatPrice(plan.price)],
-    ['Aylık karşılığı', `${about}${formatPrice(monthly)} / ay`],
-  ];
-  if (saving > 0) rows.push(['Aylık plana göre kazanç', formatPrice(saving)]);
-  return rows;
 }

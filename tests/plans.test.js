@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { PLANS, findPlan, formatPrice, planCost } from '../src/data/plans.js';
+import { PLANS, costRows, findPlan, formatPrice, planCost } from '../src/data/plans.js';
 
 it('fiyatı lira işareti ve binlik noktayla yazar', () => {
   expect(formatPrice(1900)).toBe('₺1.900');
@@ -24,4 +24,16 @@ it('aylık karşılığı ve Aylık plana göre kazancı hesaplar', () => {
 it('bilinmeyen planda undefined verir', () => {
   expect(findPlan('haftalik')).toBeUndefined();
   expect(findPlan(null)).toBeUndefined();
+});
+
+it('tutar satırlarında aylık karşılığını yalnızca fiyatla yazar', () => {
+  expect(costRows(findPlan('aylik'))).toEqual([
+    ['Toplam', '₺1.900'],
+    ['Aylık karşılığı', '₺1.900 / ay'],
+  ]);
+  expect(costRows(findPlan('yillik'))).toEqual([
+    ['Toplam', '₺16.900'],
+    ['Aylık karşılığı', '₺1.408 / ay'],
+    ['Aylık plana göre kazanç', '₺5.900'],
+  ]);
 });

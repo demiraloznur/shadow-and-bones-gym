@@ -45,3 +45,14 @@ export function planCost({ months, price }) {
 export function formatPrice(price) {
   return `₺${price.toLocaleString('tr-TR', { maximumFractionDigits: 0 })}`;
 }
+
+/** @returns {[string, string][]} Planın tutarı, aylık karşılığı ve varsa kazancı */
+export function costRows(plan) {
+  const { monthly, saving } = planCost(plan);
+  const rows = [
+    ['Toplam', formatPrice(plan.price)],
+    ['Aylık karşılığı', `${formatPrice(monthly)} / ay`],
+  ];
+  if (saving > 0) rows.push(['Aylık plana göre kazanç', formatPrice(saving)]);
+  return rows;
+}
