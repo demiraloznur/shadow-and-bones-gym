@@ -48,17 +48,23 @@ const weekClassHtml = ({ id, day, time, isFull }) => {
     : `<li><a class="week__class" href="%BASE_URL%?ders=${id}#ucretsiz-dene">${when} <p>Müsait ${ARROW}</p></a></li>`;
 };
 
-/** Program sayfasının içeriği. Üç sayfa aynı düzeni paylaşır; açılış yerleşimi CSS'te programa göre değişir. */
+/** Açılıştaki üç basamak: program ağırlaştıkça plaka büyür. Bulunulan program parlar, diğerleri bağlantıdır. */
+const loadSteps = (currentId) =>
+  each(PROGRAMS, ({ id, name }) => {
+    const content = `${PLATE} /><span>${name}</span>`;
+    return id === currentId
+      ? `<li><div class="load load--${id}" aria-current="page">${content}</div></li>`
+      : `<li><a class="load load--${id}" href="%BASE_URL%programlar/${id}/">${content}</a></li>`;
+  });
+
+/** Program sayfasının içeriği. Üç sayfa aynı düzeni paylaşır. */
 export function programMain(id) {
-  const { name, audience, minutes, plates, workout } = findProgram(id);
+  const { name, audience, minutes, workout } = findProgram(id);
   return `
     <main id="icerik" tabindex="-1">
-      <section class="opening opening--${id}" id="hero">
+      <section class="opening" id="hero">
         <div class="wrap opening__inner">
           <h1>${name}</h1>
-          <div class="opening__plates">
-            ${each(Array.from({ length: plates }), () => `${PLATE} />`)}
-          </div>
           <div class="opening__content">
             <dl class="contact">
               <div>
@@ -72,16 +78,18 @@ export function programMain(id) {
             </dl>
             <a class="button button--primary" href="%BASE_URL%?program=${id}#ucretsiz-dene">Bu programla dene ${ARROW}</a>
           </div>
-        </div>
-      </section>
-
-      <section class="section">
-        <div class="wrap">
-          <h2 class="section-title">Örnek antrenman</h2>
-          <ol class="workout">
-            ${each(workout, exerciseHtml)}
-          </ol>
-          <p class="section-note">Örnek antrenmandır, kişiye özel program değildir.</p>
+          <div class="opening__training">
+            <nav aria-label="Programlar">
+              <ul class="loads">
+                ${loadSteps(id)}
+              </ul>
+            </nav>
+            <h2>Örnek antrenman</h2>
+            <ol class="workout">
+              ${each(workout, exerciseHtml)}
+            </ol>
+            <p class="opening__note">Örnek antrenmandır, kişiye özel program değildir.</p>
+          </div>
         </div>
       </section>
 

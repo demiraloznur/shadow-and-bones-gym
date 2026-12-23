@@ -3,11 +3,11 @@ import { PROGRAMS, findProgram } from '../src/data/programs.js';
 import { DAYS, describeClass, findClass, getClassesByDay, getClassesByProgram } from '../src/data/schedule.js';
 
 describe('program verisi', () => {
-  it('üç programı süresi ve plaka sayısıyla, hafiften ağıra verir', () => {
-    expect(PROGRAMS.map(({ id, name, minutes, plates }) => [id, name, minutes, plates])).toEqual([
-      ['temel', 'Temel', 60, 1],
-      ['kuvvet', 'Kuvvet', 60, 2],
-      ['performans', 'Performans', 75, 3],
+  it('üç programı süresiyle, hafiften ağıra verir', () => {
+    expect(PROGRAMS.map(({ id, name, minutes }) => [id, name, minutes])).toEqual([
+      ['temel', 'Temel', 60],
+      ['kuvvet', 'Kuvvet', 60],
+      ['performans', 'Performans', 75],
     ]);
   });
 

@@ -1,128 +1,107 @@
 /* Program sayfaları. Ortak bileşenler (menü, düğme, program satırı, footer) sections.css'tedir. */
 
 /* --- Açılış ---
-   Plakalar bölümün alt çizgisinde, yerde gibi durur. Program ağırlaştıkça sayıları ve boyları artar. */
+   Solda programın adı ve düğme, sağda üç basamak ve altında örnek antrenman. */
 .opening {
-  overflow: clip;
   border-bottom: 1px solid var(--color-border);
 }
 
 .opening__inner {
   display: grid;
-  gap: var(--space-xl);
-  padding-top: var(--space-2xl);
+  gap: var(--space-2xl);
+  padding-block: var(--space-2xl);
 }
 
 .opening h1 {
-  position: relative;
-  z-index: var(--layer-content); /* büyük plakaların önünde okunur kalır */
   font-size: min(var(--display-hero), 17.5vw); /* 320px'te PERFORMANS sığsın */
   letter-spacing: -0.02em;
 }
 
 .opening__content {
-  position: relative;
-  z-index: var(--layer-content);
   display: grid;
   gap: var(--space-xl);
   justify-items: start;
 }
 
-.opening__plates {
-  order: 1; /* dar ekranda yazının ve düğmenin altında */
+.opening h2 {
+  margin-top: var(--space-xl);
+  font-size: var(--title-md);
+  color: var(--color-text-muted);
+}
+
+.opening__note {
+  margin-top: var(--space-md);
+  font-size: var(--label-sm);
+  color: var(--color-text-muted);
+}
+
+/* Üç basamak: plakalar aynı çizgide durur, program ağırlaştıkça büyür. */
+.loads {
   display: flex;
   align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-sm);
 }
 
-.opening__plates .plate {
-  flex: none;
-  width: var(--plate-size);
-  max-width: none;
-  /* Ortadaki delikten arkadaki plaka görünmesin. Delik, plakanın %13'üdür; göbek %18'e kadar örter. */
-  background: radial-gradient(circle closest-side, var(--color-background) 15%, transparent 15%);
+.load {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-sm);
+  min-height: 44px;
+  padding-bottom: 10px;
+  font: 800 min(1.5rem, 5.6vw) / var(--leading-display) var(--font-display);
+  text-transform: uppercase;
+  color: var(--color-text-muted);
 }
 
-.opening__plates .plate + .plate {
-  margin-left: calc(var(--plate-size) * var(--overlap));
+.load .plate {
+  width: calc(var(--load-size, 33vw) * var(--share));
+  opacity: 0.35;
+  transition: opacity var(--transition-state);
 }
 
-.opening--temel {
-  --plate-size: 128px;
+.load--temel {
+  --share: 0.6;
 }
 
-.opening--kuvvet {
-  --plate-size: 208px;
-  --overlap: -0.42;
+.load--kuvvet {
+  --share: 0.78;
 }
 
-.opening--performans {
-  --plate-size: 296px;
-  --overlap: -0.62;
+.load--performans {
+  --share: 1;
 }
 
-@media (min-width: 768px) {
-  .opening--temel {
-    --plate-size: 180px;
-  }
-
-  .opening--kuvvet {
-    --plate-size: 320px;
-  }
-
-  .opening--performans {
-    --plate-size: 440px;
-  }
+/* Menüdeki gibi: bulunulan ve üzerine gelinen programın altında lime çizgi. */
+.load span {
+  text-decoration: underline 3px transparent;
+  text-underline-offset: 8px;
+  transition: text-decoration-color var(--transition-state);
 }
 
-@media (min-width: 1024px) {
-  .opening__inner {
-    position: relative;
-    grid-template-rows: auto 1fr;
-    min-height: min(calc(100svh - var(--header-height)), 760px);
-    padding-bottom: var(--space-3xl);
-  }
+.load:is([aria-current], :hover, :focus-visible) span {
+  text-decoration-color: var(--color-accent);
+}
 
-  .opening__content {
-    align-self: end;
-  }
+a.load:is(:hover, :focus-visible) {
+  color: var(--color-text);
+}
 
-  .opening .contact {
-    gap: var(--space-2xl); /* yazı büyük plakaya değmesin */
-  }
+a.load:is(:hover, :focus-visible) .plate {
+  opacity: 0.75;
+}
 
-  .opening__plates {
-    position: absolute;
-    right: var(--page-margin);
-    bottom: 0;
-  }
+.load[aria-current] {
+  color: var(--color-accent);
+}
 
-  /* Tek küçük plaka, çevresi boş. */
-  .opening--temel {
-    --plate-size: min(20vw, 34svh, 272px);
-  }
-
-  .opening--temel .opening__plates {
-    right: 18%;
-  }
-
-  /* İki orta plaka, yan yana ağırlık. */
-  .opening--kuvvet {
-    --plate-size: min(33vw, 58svh, 460px);
-  }
-
-  /* Üç büyük plaka, sağdan taşar ve başlığın arkasına girer. */
-  .opening--performans {
-    --plate-size: min(42vw, 82svh, 660px);
-  }
-
-  .opening--performans .opening__plates {
-    right: -9vw;
-  }
+.load[aria-current] .plate {
+  opacity: 1;
 }
 
 /* --- Örnek antrenman --- */
 .workout {
-  margin-top: var(--space-2xl);
+  margin-top: var(--space-md);
   border-top: 1px solid var(--color-border);
 }
 
@@ -131,9 +110,9 @@
   align-items: baseline;
   justify-content: space-between;
   gap: var(--space-md);
-  padding-block: var(--space-md);
+  padding-block: var(--row-space, 12px);
   border-bottom: 1px solid var(--color-border);
-  font: 800 min(var(--headline-md), 7.4vw) / var(--leading-display) var(--font-display);
+  font: 800 var(--row-size, min(2.25rem, 7.4vw)) / var(--leading-display) var(--font-display);
 }
 
 .workout__name {
@@ -143,6 +122,59 @@
 .workout__amount {
   flex: none;
   color: var(--color-accent);
+}
+
+@media (min-width: 768px) {
+  .load {
+    --load-size: 200px;
+  }
+
+  .loads {
+    justify-content: flex-start;
+    gap: var(--space-xl);
+  }
+}
+
+@media (min-width: 1024px) {
+  .opening__inner {
+    grid-template-columns: 1fr min(48%, 620px);
+    grid-template-rows: auto 1fr;
+    column-gap: var(--space-2xl);
+    min-height: min(calc(100svh - var(--header-height)), 800px);
+  }
+
+  .opening__content {
+    grid-row: 2;
+    align-self: end;
+  }
+
+  /* Uzun ad (PERFORMANS) sağdaki sütunun üstüne taşar; plakalar daha aşağıdan başlar. */
+  .opening h1 {
+    width: 0;
+  }
+
+  .opening__training {
+    --row-size: clamp(1.5rem, 4svh, 2.25rem);
+    --row-space: clamp(4px, 1.1svh, 10px);
+    grid-area: 1 / 2 / span 2;
+    align-self: end;
+  }
+
+  .loads {
+    justify-content: space-between;
+  }
+
+  .load {
+    --load-size: min(17vw, 27svh, 230px);
+  }
+
+  .opening h2 {
+    margin-top: var(--space-md);
+  }
+
+  .opening .workout {
+    margin-top: var(--space-sm);
+  }
 }
 
 /* --- Haftalık dersler --- */

@@ -27,6 +27,19 @@ describe.each(PROGRAMS)('$name sayfası', ({ id, name }) => {
   const html = programMain(id);
   const all = html.slice(html.indexOf('Tüm programlar'));
 
+  const opening = html.slice(html.indexOf('<section class="opening'), html.indexOf('</section>'));
+
+  it('açılışta üç basamak vardır, bulunulan program parlar, diğer ikisi kendi sayfasına gider', () => {
+    expect([...opening.matchAll(/class="load load--([a-z]+)"/g)].map((match) => match[1])).toEqual(['temel', 'kuvvet', 'performans']);
+    expect(opening).toContain(`<div class="load load--${id}" aria-current="page">`);
+    expect(count(opening, '<a class="load ')).toBe(2);
+  });
+
+  it('örnek antrenman açılışın içindedir ve bir kez yazılır', () => {
+    expect(count(opening, '<ol class="workout">')).toBe(1);
+    expect(count(html, 'Örnek antrenman</h2>')).toBe(1);
+  });
+
   it('üç programı her sayfada aynı sırada gösterir', () => {
     expect(names(all)).toEqual(['Temel', 'Kuvvet', 'Performans']);
   });
