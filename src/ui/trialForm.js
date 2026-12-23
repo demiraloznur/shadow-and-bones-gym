@@ -1,17 +1,15 @@
 import { classFromSearch, programFromSearch, withoutSelection } from './address.js';
 import { emit } from './events.js';
 import { initFormErrors } from './formErrors.js';
-import { classLine, planLine, withClass, withPlan, withProgram } from './trialSelection.js';
+import { writeRows } from './summary.js';
+import { classLine, trialResult, withClass, withProgram } from './trialSelection.js';
 import { validateTrialForm } from './validation.js';
 
-const SUCCESS_MESSAGE = 'Bu bir demo. Bilgilerin gönderilmedi ve kaydedilmedi.';
-
-/** Formu çalıştırır. Hiçbir yere istek atmaz, hiçbir şey saklamaz. */
+/** Deneme dersi formunu çalıştırır. Hiçbir yere istek atmaz, hiçbir şey saklamaz. */
 export function initTrialForm() {
   const form = document.querySelector('.trial__form');
-  const status = form.querySelector('.trial__status');
-  const classText = form.querySelector('[data-selected-class]');
-  const planText = form.querySelector('[data-selected-plan]');
+  const result = document.querySelector('.trial__result');
+  const classText = form.querySelector('.trial__class');
 
   // Sıra, ekrandaki sıradır: odak ilk hatalı alana bu sırayla gider.
   const fields = {
@@ -21,14 +19,14 @@ export function initTrialForm() {
     consent: form.querySelector('#aydinlatma'),
   };
 
-  let selection = { program: fields.program.value, selectedClass: null, selectedPlan: null };
+  form.reset(); // tarayıcı yenilemede yazılanları geri koyabilir; bilgiler sayfayla birlikte silinmelidir
+  let selection = { program: fields.program.value, selectedClass: null };
 
   function setSelection(next) {
     selection = next;
-    status.textContent = ''; // yeni seçim, önceki gönderimin mesajını kaldırır
     fields.program.value = selection.program;
-    showLine(classText, classLine(selection.selectedClass));
-    showLine(planText, planLine(selection.selectedPlan));
+    classText.textContent = classLine(selection.selectedClass);
+    classText.hidden = !selection.selectedClass;
   }
 
   function changeProgram(program) {
@@ -36,6 +34,11 @@ export function initTrialForm() {
     setSelection(withProgram(selection, program));
     // Ders tablosu da seçimin kalktığını bilsin.
     if (hadClass && !selection.selectedClass) emit('class:selected', null);
+  }
+
+  function showResult(isShown) {
+    form.hidden = isShown;
+    result.hidden = !isShown;
   }
 
   const check = initFormErrors(form, fields, () =>
@@ -49,10 +52,7 @@ export function initTrialForm() {
 
   document.addEventListener('class:selected', (event) => {
     setSelection(withClass(selection, event.detail));
-  });
-
-  document.addEventListener('plan:selected', (event) => {
-    setSelection(withPlan(selection, event.detail));
+    if (event.detail) showResult(false); // sonuç ekranındayken yeni ders seçen kişi yeni talep açıyordur
   });
 
   // Program sayfasından gelen seçim. Adreste kalırsa yenilemede kişinin sonraki seçimini ezer.
@@ -64,24 +64,20 @@ export function initTrialForm() {
 
   fields.program.addEventListener('change', () => changeProgram(fields.program.value));
 
-  form.addEventListener('input', () => {
-    status.textContent = '';
-  });
-
   form.addEventListener('submit', (event) => {
     event.preventDefault();
-    status.textContent = '';
     if (!check()) return;
 
+    writeRows(result.querySelector('.summary'), trialResult(selection));
     form.reset();
-    changeProgram(fields.program.value);
     emit('class:selected', null);
-    emit('plan:selected', null);
-    status.textContent = SUCCESS_MESSAGE;
+    changeProgram(fields.program.value);
+    showResult(true);
+    result.querySelector('h3').focus();
   });
-}
 
-function showLine(element, text) {
-  element.textContent = text;
-  element.hidden = !text;
+  result.querySelector('button').addEventListener('click', () => {
+    showResult(false);
+    fields.name.focus();
+  });
 }

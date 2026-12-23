@@ -3,6 +3,7 @@ import { planFromSearch, withPlan } from './address.js';
 import { initFormErrors, showError } from './formErrors.js';
 import { endDay, formatDay, startDays } from './membershipDates.js';
 import { reachableStep } from './membershipSteps.js';
+import { writeRows } from './summary.js';
 import { validateMembership } from './validation.js';
 
 /**
@@ -64,7 +65,9 @@ export function initMembership() {
     const cost = plan ? costRows(plan) : [];
     const end = plan && fields.start.value ? formatDay(endDay(fields.start.value, plan.months)) : '';
     endText.textContent = end && `Bitiş: ${end}`;
-    writeRows(page.querySelector('[data-summary="plan"]'), cost);
+    const planSummary = page.querySelector('[data-summary="plan"]');
+    planSummary.hidden = !plan;
+    writeRows(planSummary, cost);
     writeRows(page.querySelector('[data-summary="short"]'), plan ? [['Plan', plan.name], ...cost.slice(0, 1)] : []);
     writeRows(page.querySelector('[data-summary="full"]'), end ? [
       ['Plan', plan.name],
@@ -153,18 +156,4 @@ function costRows(plan) {
   ];
   if (saving > 0) rows.push(['Aylık plana göre kazanç', formatPrice(saving)]);
   return rows;
-}
-
-/** Yazılar textContent ile konur: kişinin yazdığı ad HTML olarak çalışmaz. */
-function writeRows(list, rows) {
-  list.hidden = rows.length === 0;
-  list.replaceChildren(...rows.map(([label, value]) => {
-    const row = document.createElement('div');
-    const term = document.createElement('dt');
-    const description = document.createElement('dd');
-    term.textContent = label;
-    description.textContent = value;
-    row.append(term, description);
-    return row;
-  }));
 }

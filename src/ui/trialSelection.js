@@ -1,27 +1,23 @@
+import { findProgram } from '../data/programs.js';
+import { describeClass } from '../data/schedule.js';
+
 /**
- * Formdaki program, ders ve plan seçiminin kuralları. Sayfayı bilmez, bu yüzden tek başına test edilir.
+ * Formdaki program ve ders seçiminin kuralları. Sayfayı bilmez, bu yüzden tek başına test edilir.
  * @typedef {import('../data/schedule.js').Class} Class
- * @typedef {{ program: string, selectedClass: Class | null, selectedPlan: { name: string } | null }} Selection
+ * @typedef {{ program: string, selectedClass: Class | null }} Selection program: programın kimliği
  */
 
-/** "Kuvvet" -> "kuvvet": dersteki program adını formdaki seçenek değerine çevirir. */
-const programValue = (selectedClass) => selectedClass.program.toLocaleLowerCase('tr');
+const programOf = (selectedClass) => describeClass(selectedClass).program.id;
 
 /** Ders seçilince program derse uyar. Seçim kalkınca program olduğu gibi kalır. */
 export function withClass(selection, selectedClass) {
-  const program = selectedClass ? programValue(selectedClass) : selection.program;
-  return { ...selection, program, selectedClass };
+  return { program: selectedClass ? programOf(selectedClass) : selection.program, selectedClass };
 }
 
 /** Program seçili dersle çelişirse ders seçimi kalkar. */
-export function withProgram(selection, program) {
-  const { selectedClass } = selection;
-  const matches = selectedClass && programValue(selectedClass) === program;
-  return { ...selection, program, selectedClass: matches ? selectedClass : null };
-}
-
-export function withPlan(selection, selectedPlan) {
-  return { ...selection, selectedPlan };
+export function withProgram({ selectedClass }, program) {
+  const matches = selectedClass && programOf(selectedClass) === program;
+  return { program, selectedClass: matches ? selectedClass : null };
 }
 
 export function classLine(selectedClass) {
@@ -30,6 +26,10 @@ export function classLine(selectedClass) {
   return `Seçilen ders: ${day} ${time}, ${program}`;
 }
 
-export function planLine(selectedPlan) {
-  return selectedPlan ? `Seçilen plan: ${selectedPlan.name}` : '';
+/** Sonuç ekranının satırları. */
+export function trialResult({ program, selectedClass }) {
+  return [
+    ['Program', findProgram(program).name],
+    ['Ders', selectedClass ? describeClass(selectedClass).when : 'Seçilmedi'],
+  ];
 }

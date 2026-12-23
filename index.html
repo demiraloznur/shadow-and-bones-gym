@@ -163,10 +163,7 @@
           <div>
             <h2 class="section-title">İlk antrenman bizden</h2>
             <form class="form trial__form" novalidate>
-              <div class="trial__selection">
-                <p data-selected-class hidden></p>
-                <p data-selected-plan hidden></p>
-              </div>
+              <p class="trial__class" hidden></p>
               <!-- @contact-fields -->
               <div class="field">
                 <label for="program">Program</label>
@@ -180,9 +177,16 @@
               </div>
               <!-- @consent-field -->
               <button class="button button--primary" type="submit">Randevu iste</button>
-              <!-- Sayfa açılırken boş durmalı: ekran okuyucu yalnızca sonradan yazılan metni duyurur. -->
-              <p class="trial__status" role="status"></p>
             </form>
+            <!-- Form gönderilince onun yerine görünür. -->
+            <div class="form trial__result" hidden>
+              <h3 tabindex="-1">Deneme talebin hazır</h3>
+              <dl class="summary"></dl>
+              <p>Bu bir örnek proje. Bilgilerin gönderilmedi ve kaydedilmedi.</p>
+              <div class="actions">
+                <button class="button button--primary" type="button">Yeni talep</button>
+              </div>
+            </div>
           </div>
         </div>
       </section>
