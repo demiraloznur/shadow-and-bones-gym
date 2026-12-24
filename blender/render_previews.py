@@ -46,13 +46,17 @@ def area(name, location, target, size, power, color=COLD):
     bpy.context.collection.objects.link(light)
 
 
-def lights(view, span, power=1.0):
-    """Üst soldan yumuşak ana ışık, arkada soğuk beyaz kenar ışıkları. s: sahnenin büyüklüğü."""
+def lights(view, span, power=1.0, front_boost=1.0):
+    """
+    Üst soldan yumuşak ana ışık, arkada soğuk beyaz kenar ışıkları.
+    s: sahnenin büyüklüğü; front_boost: yalnızca önden gelen ışığın çarpanı, kenar ışıkları değişmez
+    """
     s = span / 0.46
     p = s * s * power
     o = (0, 0, 0)
     closeup = view == "closeup"
     front = p if closeup else 0.45 * p  # geniş açılarda ön ışık kısık: lastik siyah kalır
+    front *= front_boost
     side_power = (9 if closeup else 5) * p
     if view == "plate":
         # Ana ışık öbür görsellerdeki gibi sol üstten ve yatık gelir: pütürler gölge düşürür.
@@ -112,7 +116,7 @@ def stage(name, view, options):
     world = bpy.data.worlds.new("siyah")
     next(n for n in world.node_tree.nodes if n.type == "BACKGROUND").inputs[0].default_value = (0, 0, 0, 1)
     scene.world = world
-    lights(name, view.get("light_span", view["frame"]), view.get("power", 1.0))
+    lights(name, view.get("light_span", view["frame"]), view.get("power", 1.0), view.get("front_boost", 1.0))
 
     scene.render.resolution_x, scene.render.resolution_y = view["size"]
     scene.render.resolution_percentage = options.scale

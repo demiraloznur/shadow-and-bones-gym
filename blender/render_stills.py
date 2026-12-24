@@ -25,7 +25,7 @@ from build_dumbbell import PLATES, Nodes, mix_color, srgb  # noqa: E402
 
 TARGET = os.path.join(HERE, "..", "public", "renders")
 LOADS = ("plate_5", "plate_2_5", "plate_1_25")
-LOAD_VIEW = dict(size=(1200, 760), turn=30, tilt=8, roll=0, distance=1.8, frame=0.44)
+LOAD_VIEW = dict(size=(1200, 760), turn=30, tilt=8, roll=0, distance=1.8, frame=0.44, power=1.5, front_boost=5)
 
 
 def load_view(count):
