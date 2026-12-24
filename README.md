@@ -8,9 +8,9 @@
 
 Kurgusal bir spor salonu için hazırlanmış, Türkçe bir portfolyo projesi. Ziyaretçi programları inceler, ders saatlerinden birini seçip ücretsiz deneme formunu doldurur ya da bir üyelik planının adımlarını tamamlar. Ana sayfada 3D dumbbell ona eşlik eder.
 
-| Hero | Parçalı görünüm |
+| Açılış | Parçalı görünüm |
 |---|---|
-| ![Hero: başlığın yanında duran dumbbell](docs/gorseller/hero.jpg) | ![Parçalı görünüm: kilitler, plakalar ve sap, etiketleriyle](docs/gorseller/parcali.jpg) |
+| ![Açılış: başlığın yanında duran dumbbell](docs/gorseller/hero.jpg) | ![Parçalı görünüm: kilitler, plakalar ve sap, etiketleriyle](docs/gorseller/parcali.jpg) |
 
 | Program sayfası | Üyelik adımları |
 |---|---|
@@ -24,7 +24,7 @@ Telefon boyunda:
 
 ## Özellikler
 
-- **Canlı 3D dumbbell:** Kaydırdıkça düzleşir, parçalarına ayrılır, formun yanında yeniden iner. Kaydırma hızı ele geçirilmez, geri kaydırınca aynı yoldan döner.
+- **Canlı 3D dumbbell:** Kaydırdıkça düzleşir, parçalarına ayrılır, formun yanında yeniden iner. Sayfa kendi hızında kayar, geri kaydırınca aynı yoldan döner.
 - **Her ekrana göre yerleşim:** Modelin yeri HTML'deki kutulardan hesaplanır. Dar ekranda parçalı görünüm dikey durur.
 - **Yuvarlanan plakalar:** Plakalar aldıkları yol kadar döner, kayıyormuş gibi görünmez.
 - **Program sayfaları:** Açılışta üç basamak plaka ve örnek antrenman birlikte durur, plakaya tıklayınca o programa geçilir. Düğme, deneme formunu o program seçili açar.
