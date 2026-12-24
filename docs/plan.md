@@ -1,4 +1,4 @@
-# SHADOW AND BONES GYM 3D: Uygulama Planı
+# SHADOW AND BONES GYM: Uygulama Planı
 
 > Bu dosya, projenin yapılırken izlenen planıdır. İlk sürüm tek sayfaydı ve Görev 1-7 onu anlatır. Site sonradan beş sayfaya çıktı; güncel kararlar sondaki [Yayından sonra](#yayından-sonra-kullanıcı-geri-bildirimi) ve [Gezilebilir site](#gezilebilir-site) bölümlerindedir.
 
@@ -49,11 +49,11 @@
 ## 4. Klasör yapısı
 
 ```text
-shadow-and-bones-gym-3d/
+shadow-and-bones-gym/
 ├─ README.md
 ├─ docs/                     bu plan ve README görselleri
 ├─ index.html
-├─ vite.config.js            base: '/shadow-and-bones-gym-3d/'
+├─ vite.config.js            base: '/shadow-and-bones-gym/'
 ├─ design/                   Stitch referansları (siteye dahil değil)
 ├─ blender/
 │  ├─ build_dumbbell.py      modeli ve malzemeleri kurar, .blend kaydeder

@@ -21,14 +21,14 @@ describe('adresteki plan', () => {
   });
 
   it('planı adrese yazar, bölümü siler', () => {
-    const page = 'https://ornek.test/shadow-and-bones-gym-3d/uyelik/';
-    expect(withPlan(page, 'aylik')).toBe('/shadow-and-bones-gym-3d/uyelik/?plan=aylik');
-    expect(withPlan(`${page}?plan=aylik#hero`, 'yillik')).toBe('/shadow-and-bones-gym-3d/uyelik/?plan=yillik');
+    const page = 'https://ornek.test/shadow-and-bones-gym/uyelik/';
+    expect(withPlan(page, 'aylik')).toBe('/shadow-and-bones-gym/uyelik/?plan=aylik');
+    expect(withPlan(`${page}?plan=aylik#hero`, 'yillik')).toBe('/shadow-and-bones-gym/uyelik/?plan=yillik');
   });
 });
 
 it('program seçimini adresten siler, bölümü ve diğer değerleri korur', () => {
-  const site = 'https://ornek.test/shadow-and-bones-gym-3d/';
-  expect(withoutSelection(`${site}?program=kuvvet#ucretsiz-dene`)).toBe('/shadow-and-bones-gym-3d/#ucretsiz-dene');
-  expect(withoutSelection(`${site}?a=1&program=kuvvet#ucretsiz-dene`)).toBe('/shadow-and-bones-gym-3d/?a=1#ucretsiz-dene');
+  const site = 'https://ornek.test/shadow-and-bones-gym/';
+  expect(withoutSelection(`${site}?program=kuvvet#ucretsiz-dene`)).toBe('/shadow-and-bones-gym/#ucretsiz-dene');
+  expect(withoutSelection(`${site}?a=1&program=kuvvet#ucretsiz-dene`)).toBe('/shadow-and-bones-gym/?a=1#ucretsiz-dene');
 });

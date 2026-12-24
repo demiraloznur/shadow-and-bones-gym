@@ -1,8 +1,8 @@
-# SHADOW AND BONES GYM 3D
+# SHADOW AND BONES GYM
 
 > A website for a fictional gym, built around a 3D adjustable dumbbell that comes apart as you scroll. Program pages, a lesson panel and a three-step membership flow run entirely in the browser: nothing is sent or stored. It uses plain JavaScript, Three.js and GSAP ScrollTrigger, and the dumbbell is modelled with Blender Python scripts. The site is in Turkish and stays complete without WebGL, and with reduced motion turned on.
 
-**Canlı site:** https://demiraloznur.github.io/shadow-and-bones-gym-3d/
+**Canlı site:** https://demiraloznur.github.io/shadow-and-bones-gym/
 
 ![Sayfa kaydırıldıkça dumbbell'ın parçalarına ayrılması ve formun yanında yere inmesi](docs/gorseller/animasyon.gif)
 
@@ -58,13 +58,13 @@ Diğer kararlar ve elenen seçenekler [uygulama planında](docs/plan.md).
 Node.js 22.12 ya da üstü gerekir.
 
 ```bash
-git clone https://github.com/demiraloznur/shadow-and-bones-gym-3d.git
-cd shadow-and-bones-gym-3d
+git clone https://github.com/demiraloznur/shadow-and-bones-gym.git
+cd shadow-and-bones-gym
 npm install
 npm run dev
 ```
 
-Terminalde yazan adresi aç (genelde http://localhost:5173/shadow-and-bones-gym-3d/).
+Terminalde yazan adresi aç (genelde http://localhost:5173/shadow-and-bones-gym/).
 
 Yayın sürümünü denemek için:
 

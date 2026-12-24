@@ -634,22 +634,11 @@
 }
 
 .legend__swatch {
-  display: grid;
-  place-items: center;
   width: 28px;
   height: 28px;
   background: var(--color-on-accent);
 }
 
-.legend__swatch--selected {
-  background: var(--color-text);
-}
-
-.legend__swatch--selected svg {
-  width: 18px;
-}
-
-.legend__swatch--selected svg,
 .lesson__check {
   fill: none;
   stroke: var(--color-on-accent);

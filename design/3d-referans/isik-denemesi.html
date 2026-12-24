@@ -11,7 +11,7 @@ panel([-.85,0,-.5],[.18,1.1],8,cold);panel([.85,0,-.5],[.18,1.1],8,cold);
 if(ex){panel([-.9,.5,1.6],[.5,.9],15,warm);panel([.9,.5,1.6],[.5,.9],15,warm)}
 const pm=new THREE.PMREMGenerator(r); const s=new THREE.Scene(); s.environment=pm.fromScene(env,0,.01,10).texture; s.environmentIntensity=+q.get('i')||0.7;
 const d=ex?3:1.8,f=ex?1.04:.47; const cam=new THREE.PerspectiveCamera(2*Math.atan(f/2/d*H/W)*180/Math.PI,W/H,.05,10);cam.position.z=d;
-const g=(await new GLTFLoader().loadAsync('/shadow-and-bones-gym-3d/models/dumbbell.glb')).scene; const D=Math.PI/180;
+const g=(await new GLTFLoader().loadAsync('/shadow-and-bones-gym/models/dumbbell.glb')).scene; const D=Math.PI/180;
 const off={plate_5:.154,plate_2_5:.2185,plate_1_25:.274,collar:.313};
 g.traverse(o=>{const m=o.name.match(/^(.*)_([LR])$/); if(m&&off[m[1]]){const k=m[2]=='R'?1:-1;o.position.x+=k*off[m[1]]*ex;o.rotation.y=-k*24*ex*D} if(o.isMesh)for(const t of ['normalMap','roughnessMap','map']) if(o.material[t]) o.material[t].anisotropy=8});
 g.rotation.order=q.get('order')||'ZXY'; g.rotation.set((ex?4:0)*D,(ex?0:20)*D,(ex?0:-25)*D); s.add(g); r.render(s,cam); console.log(JSON.stringify(r.info.render)); window.done=1;

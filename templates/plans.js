@@ -71,8 +71,8 @@ export function membershipMain() {
               <dl class="summary" data-summary="plan" aria-live="polite" hidden></dl>
               <div class="actions">
                 <button class="button button--primary" type="submit">Devam et</button>
+                <p class="form__note">Fiyatlar örnektir.</p>
               </div>
-              <p class="form__note">Fiyatlar örnektir.</p>
               <noscript>Üyelik adımlarını görmek için tarayıcında JavaScript'i açmalısın.</noscript>
             </form>
 

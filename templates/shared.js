@@ -1,4 +1,4 @@
-const SITE = 'https://demiraloznur.github.io/shadow-and-bones-gym-3d/';
+const SITE = 'https://demiraloznur.github.io/shadow-and-bones-gym/';
 
 export const ARROW = '<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" /></svg>';
 
