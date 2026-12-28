@@ -4,12 +4,28 @@ import { aboutHead, aboutMain } from '../templates/about.js';
 const html = aboutMain();
 const text = html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
 
-it('ismin hikâyesi: başlık ve üç ayrı satır', () => {
+it('başlık sitenin adıdır ve İngilizce okunur', () => {
   expect(html.match(/<h1/g)).toHaveLength(1);
-  expect(text).toContain('Gölge ve kemik');
-  for (const line of ['Gölge, kimsenin görmediği tekrarlar.', 'Kemik, bütün yükü taşıyan temel.', 'Burada ikisiyle de çalışırız.']) {
-    expect(html).toContain(`<p>${line}</p>`);
-  }
+  expect(html).toContain('<h1 lang="en">Shadow <br />and Bones</h1>');
+});
+
+it('ismin hikâyesi üç adımdır, düğme son adımdadır', () => {
+  const steps = html.split('<div class="story__step">').slice(1);
+  expect(steps.map((step) => step.match(/<h2>([^<]+)<\/h2>\s*<p>([^<]+)</).slice(1))).toEqual([
+    [
+      'Gölge, kimsenin görmediği tekrarlar.',
+      'Canın istemediği hâlde geldiğin günler. Bırakmak üzereyken tamamladığın son set. Kimse alkışlamaz ama güç orada birikir.',
+    ],
+    [
+      'Kemik, bütün yükü taşıyan temel.',
+      'Plaka eklemek kolaydır, onu taşıyacak temeli kurmak zaman ister. Bu yüzden önce tekniği öğretir, ağırlığı sonra artırırız.',
+    ],
+    [
+      'Burada ikisiyle de çalışırız.',
+      "Temel'de hareketi öğrenir, Kuvvet'te yükü artırır, Performans'ta sınırını zorlarsın. Ağırlığı sen seçersin, antrenörün yanında olur.",
+    ],
+  ]);
+  expect(steps.map((step) => step.includes('#programlar'))).toEqual([false, false, true]);
 });
 
 it('"Programları gör" ana sayfadaki programlara, aynı sekmede gider', () => {

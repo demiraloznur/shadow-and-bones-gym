@@ -295,6 +295,7 @@ Canlı modelde parçalar birbirini karartmadığı için plakalar düz görünü
 - Üst menü, footer ve sayfa içerikleri `templates/` klasöründedir. Küçük bir Vite eklentisi bunları derlemede HTML'e yazar: ortak parçalar tek yerde durur, sayfalar JavaScript olmadan da okunur.
 - Program sayfaları masaüstünde tek ekrana sığar, footer'ları yoktur.
 - Üst menüde beş bağlantı vardır. 1024 pikselden dar ekranda yan yana sığmadıkları için menü düğmesi kullanılır.
+- Hakkımızda'nın başlığı sitenin adıdır: SHADOW AND BONES. İsmin hikâyesi üç adımdır; plaka ekranda kalır, dönüşü ve gölgesi kaydırmaya bağlıdır. Hareket azaltma açıksa yarısı gölgede, sabit durur.
 - Hakkımızda'da ekip ya da antrenör bölümü yoktur, uydurma bilgi yazılmaz.
 - Menüden gidilen bölümler masaüstünde ekrana tam oturur.
 - Program satırları kendi sayfasına gider. Program sayfalarında üç program aynı sırada durur, bulunulan program bağlantı değildir.

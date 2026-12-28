@@ -1,4 +1,28 @@
-import { ARROW, pageHead } from './shared.js';
+import { ARROW, each, pageHead } from './shared.js';
+
+// İsmin hikâyesi. Plakanın ışığı her adımda değişir (src/motion/story.js).
+const STORY = [
+  {
+    title: 'Gölge, kimsenin görmediği tekrarlar.',
+    text: 'Canın istemediği hâlde geldiğin günler. Bırakmak üzereyken tamamladığın son set. Kimse alkışlamaz ama güç orada birikir.',
+  },
+  {
+    title: 'Kemik, bütün yükü taşıyan temel.',
+    text: 'Plaka eklemek kolaydır, onu taşıyacak temeli kurmak zaman ister. Bu yüzden önce tekniği öğretir, ağırlığı sonra artırırız.',
+  },
+  {
+    title: 'Burada ikisiyle de çalışırız.',
+    text: "Temel'de hareketi öğrenir, Kuvvet'te yükü artırır, Performans'ta sınırını zorlarsın. Ağırlığı sen seçersin, antrenörün yanında olur.",
+    action: `<a class="button button--primary" href="%BASE_URL%#programlar">Programları gör ${ARROW}</a>`,
+  },
+];
+
+const stepHtml = ({ title, text, action = '' }) => `
+  <div class="story__step">
+    <h2>${title}</h2>
+    <p>${text}</p>
+    ${action}
+  </div>`;
 
 export function aboutHead() {
   return pageHead({
@@ -20,15 +44,14 @@ export function aboutMain() {
     <main id="icerik" tabindex="-1">
       <section class="story" id="hero">
         <div class="wrap story__inner">
-          <h1>Gölge <br />ve kemik</h1>
-          <div class="story__plate">
-            <img src="/renders/plate-front.webp" width="874" height="874" alt="Bir yarısı ışıkta, diğer yarısı gölgede duran ağırlık plakası" />
+          <h1 lang="en">Shadow <br />and Bones</h1>
+          <div class="story__stage">
+            <div class="story__plate">
+              <img src="/renders/plate-front.webp" width="874" height="874" alt="Bir kısmı ışıkta, bir kısmı gölgede duran ağırlık plakası" />
+            </div>
           </div>
-          <div class="story__content">
-            <p>Gölge, kimsenin görmediği tekrarlar.</p>
-            <p>Kemik, bütün yükü taşıyan temel.</p>
-            <p>Burada ikisiyle de çalışırız.</p>
-            <a class="button button--primary" href="%BASE_URL%#programlar">Programları gör ${ARROW}</a>
+          <div class="story__steps">
+            ${each(STORY, stepHtml)}
           </div>
         </div>
       </section>

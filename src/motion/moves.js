@@ -27,3 +27,18 @@ export function fallAt(t, from) {
 export function swayAt(t, maxDegrees) {
   return maxDegrees * (1 - 2 * t);
 }
+
+/** Kaydırmanın hangi adımda olduğu: stops[1]'de 1, iki durağın tam ortasında kesirli. */
+export function stepAt(y, stops) {
+  return stops.slice(1).reduce((step, stop, i) => step + progressBetween(y, stops[i], stop), 0);
+}
+
+const SHADOW_EDGES = [88, -8, 50]; // gölge plakanın yüzde kaçına uzanır: karanlık, aydınlık, yarı yarıya
+const TURN = 150; // iki adım arasındaki dönüş (derece)
+
+/** Hakkımızda'daki plakanın adıma göre gölgesi ve dönüşü. Her adımda biraz dinlenir. */
+export function lightAt(step) {
+  const from = Math.min(Math.floor(step), SHADOW_EDGES.length - 2);
+  const t = ease(step - from);
+  return { edge: SHADOW_EDGES[from] + (SHADOW_EDGES[from + 1] - SHADOW_EDGES[from]) * t, angle: (from + t) * TURN };
+}

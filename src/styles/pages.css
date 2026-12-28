@@ -489,41 +489,56 @@ fieldset.field {
 }
 
 /* --- Hakkımızda ---
-   Açılışta ismin hikâyesi: solda yazı, sağda yarısı gölgede kalan plaka. Plakanın gölgesi yazıya bakar. */
+   İsmin hikâyesi üç adımdır. Yazılar kayar, plaka ekranda kalır; gölgesini ve dönüşünü src/motion/story.js değiştirir. */
 .story {
+  --title-size: min(var(--display-hero), 22vw); /* 320px'te AND BONES sığsın */
   overflow-x: clip;
   border-bottom: 1px solid var(--color-border);
 }
 
 .story__inner {
-  display: grid;
-  gap: var(--space-lg);
-  padding-block: var(--space-2xl);
-}
-
-.story h1,
-.story__content {
-  position: relative;
-  z-index: var(--layer-content);
+  padding-top: var(--space-2xl);
 }
 
 .story h1 {
-  font-size: var(--display-hero);
+  font-size: var(--title-size);
   letter-spacing: -0.02em;
   white-space: nowrap;
 }
 
+/* Dar ekranda plaka menünün altında kalır, yazılar onun altından geçer. */
+.story__stage {
+  position: sticky;
+  z-index: var(--layer-content);
+  top: var(--header-height);
+  display: grid;
+  place-items: center;
+  margin-inline: calc(-1 * var(--page-margin));
+  padding-block: var(--space-md);
+  background: var(--color-background);
+}
+
+.story__stage::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  height: var(--space-lg);
+  background: linear-gradient(var(--color-background), transparent);
+}
+
 .story__plate {
+  --shadow-edge: 50%; /* gölgenin soldan uzandığı yer; hareket yoksa yarı yarıya */
   position: relative;
-  justify-self: center;
-  width: min(100%, 340px);
+  width: min(68vw, 32svh);
 }
 
 .story__plate img {
   width: 100%;
 }
 
-/* Gölge: soldan ortaya kadar koyu. Üstündeki ince çizgi, karanlıkta kalan kenarı seçtirir. */
+/* Gölge ve karanlıkta kalan kenarı seçtiren ince çizgi. */
 .story__plate::before,
 .story__plate::after {
   content: '';
@@ -534,25 +549,42 @@ fieldset.field {
 }
 
 .story__plate::before {
-  background: linear-gradient(100deg, rgb(0 0 0 / 0.9) 44%, transparent 56%);
+  background: linear-gradient(100deg, rgb(0 0 0 / 0.9) calc(var(--shadow-edge) - 6%), transparent calc(var(--shadow-edge) + 6%));
 }
 
 .story__plate::after {
   border: 2px solid var(--color-text-muted);
-  mask: linear-gradient(100deg, rgb(0 0 0 / 0.55) 30%, transparent 54%);
+  mask: linear-gradient(100deg, rgb(0 0 0 / 0.55) calc(var(--shadow-edge) - 20%), transparent calc(var(--shadow-edge) + 4%));
 }
 
-.story__content {
-  font-size: min(var(--body-lg), 5vw); /* 320px'te her cümle tek satır */
+.story__step {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: var(--space-md);
+  min-height: 62svh;
+  padding-block: var(--space-xl);
 }
 
-.story__content p + p {
-  margin-top: var(--space-xs);
+.story__step:first-child {
+  align-content: start;
 }
 
-.story__content .button {
-  margin-top: var(--space-lg);
-  font-size: var(--body-md);
+.story__step h2 {
+  max-width: 13em;
+  font-size: var(--headline-md);
+  text-wrap: balance;
+}
+
+.story__step p {
+  max-width: 46ch;
+  font-size: min(var(--body-lg), 5vw);
+  color: var(--color-text-muted);
+}
+
+.story__step .button {
+  margin-top: var(--space-sm);
+  scroll-margin-top: 45svh; /* klavyeyle gelince plakanın altında kalmaz */
 }
 
 .maker__inner {
@@ -581,40 +613,57 @@ fieldset.field {
 }
 
 @media (min-width: 768px) {
+  .story {
+    --screen: calc(100svh - var(--header-height));
+    --title-size: clamp(4.5rem, min(10.5vw, (100svh - 370px) / 2.24), 9.5rem);
+    --title-top: clamp(24px, 9svh - 28px, 88px);
+  }
+
   .story__inner {
+    display: grid;
     grid-template-columns: 1fr auto;
+    grid-template-rows: auto 1fr;
     column-gap: var(--space-2xl);
-    align-items: center;
+    padding-top: 0;
   }
 
   .story h1 {
-    align-self: end;
+    padding-top: var(--title-top);
   }
 
-  .story__content {
-    grid-row: 2;
+  .story__stage {
+    grid-area: 1 / 2 / span 2;
     align-self: start;
+    height: var(--screen);
+    margin-inline: 0;
+    padding-block: 0;
+  }
+
+  .story__stage::after {
+    content: none;
   }
 
   .story__plate {
-    grid-area: 1 / 2 / span 2;
-    width: 44vw;
+    width: min(41vw, 100svh - 138px, 700px);
+  }
+
+  .story__step {
+    min-height: var(--screen);
+  }
+
+  /* Başlıkla birlikte ilk ekranı doldurur. */
+  .story__step:first-child {
+    min-height: calc(var(--screen) - var(--title-top) - 2.24 * var(--title-size));
+  }
+
+  .story__step .button {
+    scroll-margin-top: 0;
   }
 }
 
 @media (min-width: 1024px) {
-  .story__inner {
-    min-height: min(calc(100svh - var(--header-height) - 2px), 900px); /* 2px: menünün ve bölümün alt çizgisi */
-    padding-block: var(--space-xl);
-  }
-
-  /* İki satır başlık, üç satır yazı ve düğme birlikte ekrana sığar. */
-  .story h1 {
-    font-size: clamp(4.75rem, min(11.67vw, (100svh - 334px) / 2.24), 10.5rem);
-  }
-
-  .story__plate {
-    width: min(46vw, 100svh - 138px, 760px);
+  .story__step:not(:first-child) h2 {
+    font-size: var(--headline-lg);
   }
 
   .maker__inner {

@@ -1,23 +1,11 @@
 import { fallAt, progressBetween, rollAngle, rollInAt, swayAt } from './moves.js';
+import { placeOf, runMoves } from './runMoves.js';
 
 // Ekran yüksekliğine oranla: hareketin bittiği yer (üstten) ve sürdüğü kaydırma yolu.
 const ROLL = { endsAt: 0.55, length: 0.8, alwaysInPlace: true };
 const FALL = { endsAt: 0.75, length: 0.3, stagger: 0.25 }; // stagger: ekranın sağ ucundaki bu kadar geç düşer
 const SWAY = 10; // Üyelik dumbbell'larının en fazla yatması (derece)
 const EMPTY_TOP = 0.08; // yük görsellerinin üstündeki boşluk, boyuna oranla
-
-const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-
-/** Elemanın sayfadaki yeri. Animasyonun kendi kaydırmasını (transform) saymaz. */
-function placeOf(element) {
-  let left = 0;
-  let top = 0;
-  for (let node = element; node; node = node.offsetParent) {
-    left += node.offsetLeft;
-    top += node.offsetTop;
-  }
-  return { left, top, width: element.offsetWidth, height: element.offsetHeight };
-}
 
 /**
  * Hareketin başladığı ve bittiği kaydırma konumu.
@@ -87,52 +75,7 @@ function planDumbbells() {
   });
 }
 
-/**
- * Programlar, Ders saatleri ve Üyelik görsellerini kaydırmaya bağlar. WebGL gerektirmez.
- * CSS her şeyi son yerinde gösterir; bu modül çalışmazsa sayfa eksiksiz kalır.
- */
-export async function initSectionMotion() {
-  if (reducedMotion.matches) return;
-
-  let trackScroll;
-  try {
-    ({ trackScroll } = await import('../three/scroll.js'));
-  } catch (error) {
-    console.warn('Kaydırma animasyonları yüklenemedi, görseller yerinde duruyor.', error);
-    return;
-  }
-  if (reducedMotion.matches) return;
-
-  let moves = [];
-  let frame = 0;
-
-  function draw() {
-    frame = 0;
-    for (const move of moves) {
-      const style = move.styleAt(scroll.y);
-      const key = Object.values(style).join();
-      if (key !== move.drawn) Object.assign(move.element.style, style);
-      move.drawn = key;
-    }
-  }
-
-  function requestDraw() {
-    frame ||= requestAnimationFrame(draw);
-  }
-
-  const scroll = trackScroll(() => document.documentElement.scrollHeight - window.innerHeight, requestDraw);
-  const sizes = new ResizeObserver(() => {
-    for (const { element } of moves) element.removeAttribute('style');
-    moves = [...programPlates(), ...schedulePlate(), ...planDumbbells()];
-    scroll.refresh();
-    draw();
-  });
-  sizes.observe(document.body);
-
-  reducedMotion.addEventListener('change', () => {
-    sizes.disconnect();
-    scroll.kill();
-    cancelAnimationFrame(frame);
-    for (const { element } of moves) element.removeAttribute('style');
-  }, { once: true });
+/** Programlar, Ders saatleri ve Üyelik görsellerini kaydırmaya bağlar. */
+export function initSectionMotion() {
+  return runMoves(() => [...programPlates(), ...schedulePlate(), ...planDumbbells()]);
 }

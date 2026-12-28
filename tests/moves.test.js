@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { fallAt, progressBetween, rollAngle, rollInAt, swayAt } from '../src/motion/moves.js';
+import { fallAt, lightAt, progressBetween, rollAngle, rollInAt, stepAt, swayAt } from '../src/motion/moves.js';
 
 const steps = Array.from({ length: 101 }, (_, i) => i / 100);
 const toRadians = (degrees) => (degrees * Math.PI) / 180;
@@ -58,5 +58,29 @@ describe('swayAt', () => {
     expect(swayAt(0, 7)).toBe(7);
     expect(swayAt(0.5, 7)).toBe(0);
     expect(swayAt(1, 7)).toBe(-7);
+  });
+});
+
+describe('stepAt', () => {
+  it('kaydırmanın hangi adımda olduğunu verir, uçlarda durur', () => {
+    const stops = [100, 300, 900];
+    expect([0, 100, 200, 300, 600, 900, 2000].map((y) => stepAt(y, stops))).toEqual([0, 0, 0.5, 1, 1.5, 2, 2]);
+  });
+});
+
+describe('lightAt', () => {
+  it('ilk adımda plaka neredeyse karanlık, ikincide tamamen aydınlık, sonda yarı yarıyadır', () => {
+    expect(lightAt(0).edge).toBeGreaterThan(80);
+    expect(lightAt(0).edge).toBeLessThan(100);
+    expect(lightAt(1).edge).toBeLessThan(0);
+    expect(lightAt(2).edge).toBe(50);
+  });
+
+  it('plaka hep aynı yöne döner, ışık atlamadan ilerler', () => {
+    for (let i = 1; i <= 200; i += 1) {
+      const [before, after] = [lightAt((i - 1) / 100), lightAt(i / 100)];
+      expect(after.angle).toBeGreaterThanOrEqual(before.angle);
+      expect(Math.abs(after.edge - before.edge)).toBeLessThan(3);
+    }
   });
 });
