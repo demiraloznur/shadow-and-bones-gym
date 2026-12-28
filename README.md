@@ -1,12 +1,10 @@
 # SHADOW AND BONES GYM
 
-> A website for a fictional gym, built around a 3D adjustable dumbbell that comes apart as you scroll. Program pages, a lesson panel and a three-step membership flow run entirely in the browser: nothing is sent or stored. It uses plain JavaScript, Three.js and GSAP ScrollTrigger, and the dumbbell is modelled with Blender Python scripts. The site is in Turkish and stays complete without WebGL, and with reduced motion turned on.
+Kurgusal bir spor salonu için hazırlanmış, Türkçe bir portfolyo projesi. Ziyaretçi programları inceler, ders saatlerinden birini seçip ücretsiz deneme formunu doldurur ya da bir üyelik planının adımlarını tamamlar. Ana sayfada 3D dumbbell ona eşlik eder.
 
 **Canlı site:** https://demiraloznur.github.io/shadow-and-bones-gym/
 
 ![Sayfa kaydırıldıkça dumbbell'ın parçalarına ayrılması ve formun yanında yere inmesi](docs/gorseller/animasyon.gif)
-
-Kurgusal bir spor salonu için hazırlanmış, Türkçe bir portfolyo projesi. Ziyaretçi programları inceler, ders saatlerinden birini seçip ücretsiz deneme formunu doldurur ya da bir üyelik planının adımlarını tamamlar. Ana sayfada 3D dumbbell ona eşlik eder.
 
 | Açılış | Parçalı görünüm |
 |---|---|
@@ -25,22 +23,28 @@ Telefon boyunda:
 ## Özellikler
 
 - **Canlı 3D dumbbell:** Kaydırdıkça düzleşir, parçalarına ayrılır, formun yanında yeniden iner. Sayfa kendi hızında kayar, geri kaydırınca aynı yoldan döner.
-- **Her ekrana göre yerleşim:** Modelin yeri HTML'deki kutulardan hesaplanır. Dar ekranda parçalı görünüm dikey durur.
-- **Yuvarlanan plakalar:** Plakalar aldıkları yol kadar döner, kayıyormuş gibi görünmez.
 - **Program sayfaları:** Açılışta üç basamak plaka ve örnek antrenman birlikte durur, plakaya tıklayınca o programa geçilir. Düğme, deneme formunu o program seçili açar.
-- **Ders paneli:** Ana sayfada derse tıklayınca tarayıcının kendi `<dialog>` penceresi açılır. Escape ya da dışarı tıklamak kapatır, odak derse döner.
 - **Üyelik adımları:** Plan, bilgiler ve onay. Fiyat karşılığı, kazanç ve bitiş günü hesaplanır. Başlangıç için Bugün, Yarın ve Pazartesi hazırdır, başka gün takvimden seçilir. Tarayıcının geri düğmesi adımlar arasında çalışır.
-- **Kaldığın yere dönüş:** Başka sayfadan geri gelince ana sayfa aynı yerde, dumbbell aynı pozda açılır.
-- **Sayfa geçişleri:** Destekleyen tarayıcılarda yeni sayfa hazır olana kadar eskisi ekranda kalır, yazılar yerinden oynamaz.
 - **Bilgi toplamaz:** Formlar Türkçe hata mesajlarıyla doğrulanır, ama hiçbir şey gönderilmez ve saklanmaz. Ad ve telefon adrese yazılmaz.
 - **3D olmadan da eksiksiz:** WebGL yoksa, model yüklenemezse ya da hareket azaltma açıksa aynı modelden çizilmiş hazır görseller kalır.
 - **Klavyeyle kullanım:** Menü, ders paneli, üyelik adımları ve form klavyeyle tamamlanabilir.
+
+<details>
+<summary>Diğer ayrıntılar</summary>
+
+- **Her ekrana göre yerleşim:** Modelin yeri HTML'deki kutulardan hesaplanır. Dar ekranda parçalı görünüm dikey durur.
+- **Yuvarlanan plakalar:** Plakalar aldıkları yol kadar döner, kayıyormuş gibi görünmez.
+- **Ders paneli:** Ana sayfada derse tıklayınca tarayıcının kendi `<dialog>` penceresi açılır. Escape ya da dışarı tıklamak kapatır, odak derse döner.
+- **Kaldığın yere dönüş:** Başka sayfadan geri gelince ana sayfa aynı yerde, dumbbell aynı pozda açılır.
+- **Sayfa geçişleri:** Destekleyen tarayıcılarda yeni sayfa hazır olana kadar eskisi ekranda kalır, yazılar yerinden oynamaz.
+
+</details>
 
 ## Öne çıkan kararlar
 
 - **Hazır kareler yerine canlı 3D:** Parçalar ayrı ayrı hareket edebiliyor ve fareye tepki veriyor. Açıyı değiştirmek için her şeyi yeniden çizmek gerekmiyor.
 - **Her yerde aynı dumbbell:** Sabit görseller de aynı Blender modelinden çizildi. İlk tasarımda her bölümde farklı bir dumbbell vardı.
-- **Framework yok:** Önce temel JavaScript'i öğrenmek istedim. Bu boyuttaki bir site için React fazladan karmaşıklık olurdu.
+- **Framework yok:** Beş sayfalık, sunucusuz bir site için React fazladan karmaşıklık olurdu.
 - **Ortak parçalar derlemede yazılıyor:** Üst menü, footer ve içerikler tek yerde duruyor. Küçük bir Vite eklentisi bunları sayfalara ekliyor, böylece programlar ve fiyatlar JavaScript olmadan da görünüyor.
 
 Diğer kararlar ve elenen seçenekler [uygulama planında](docs/plan.md).
@@ -137,3 +141,7 @@ blender --background --factory-startup --python blender/render_stills.py -- --en
 - Spor salonu, fiyatlar, ders programı ve adres kurgusaldır.
 - Bilgisayarda yalnızca Windows'ta, Chrome ile denendi; Edge'de sadece parçalı görünüme bakıldı. Telefon boyutları tarayıcıda taklit edildi, canlı sitenin önceki bir sürümü gerçek bir telefonda da denendi, son sürüm denenmedi. Safari, Firefox ve ekran okuyucu ayrıca denenmedi.
 - JavaScript kapalıysa ana sayfadaki ders programı görünmez, üyelik adımları ve form çalışmaz. Program sayfaları ve fiyatlar görünür.
+
+## In English
+
+A website for a fictional gym, built around a 3D adjustable dumbbell that comes apart as you scroll. Program pages, a lesson panel and a three-step membership flow run entirely in the browser: nothing is sent or stored. It uses plain JavaScript, Three.js and GSAP ScrollTrigger, and the dumbbell is modelled with Blender Python scripts. The site is in Turkish and stays complete without WebGL, and with reduced motion turned on.
