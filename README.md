@@ -14,11 +14,15 @@ Kurgusal bir spor salonu için hazırlanmış, Türkçe bir portfolyo projesi. Z
 |---|---|
 | ![Kuvvet programı: üç plaka, örnek antrenman ve deneme düğmesi](docs/gorseller/program.jpg) | ![Üyelik: yıllık plan seçili, aylık karşılığı ve kazancı görünüyor](docs/gorseller/uyelik.jpg) |
 
+| Hakkımızda: başlangıç | Hakkımızda: hikâyenin sonu |
+|---|---|
+| ![Hakkımızda: SHADOW AND BONES başlığı ve neredeyse karanlıkta duran plaka](docs/gorseller/hakkimizda.jpg) | ![Hakkımızda: son adımda yarısı ışıkta, yarısı gölgede duran plaka](docs/gorseller/hakkimizda-son.jpg) |
+
 Telefon boyunda:
 
-| Ana sayfa | Program | Üyelik |
-|---|---|---|
-| ![Telefon boyunda ana sayfa](docs/gorseller/telefon-ana.jpg) | ![Telefon boyunda Kuvvet programı](docs/gorseller/telefon-program.jpg) | ![Telefon boyunda üyelik planı seçimi](docs/gorseller/telefon-uyelik.jpg) |
+| Ana sayfa | Program | Üyelik | Hakkımızda |
+|---|---|---|---|
+| ![Telefon boyunda ana sayfa](docs/gorseller/telefon-ana.jpg) | ![Telefon boyunda Kuvvet programı](docs/gorseller/telefon-program.jpg) | ![Telefon boyunda üyelik planı seçimi](docs/gorseller/telefon-uyelik.jpg) | ![Telefon boyunda Hakkımızda: aydınlanmış plaka ve ikinci adım](docs/gorseller/telefon-hakkimizda.jpg) |
 
 ## Özellikler
 
