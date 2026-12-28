@@ -1,4 +1,4 @@
-/* Program sayfaları. Ortak bileşenler (menü, düğme, program satırı, footer) sections.css'tedir. */
+/* Program, üyelik ve Hakkımızda sayfaları. Ortak bileşenler (menü, düğme, program satırı, footer) sections.css'tedir. */
 
 /* --- Açılış ---
    Solda programın adı ve düğme, sağda üç basamak ve altında örnek antrenman. */
@@ -485,5 +485,141 @@ fieldset.field {
     margin-block: calc(-1 * var(--step-top)) calc(-1 * var(--space-lg));
     position: sticky;
     top: var(--header-height);
+  }
+}
+
+/* --- Hakkımızda ---
+   Açılışta ismin hikâyesi: solda yazı, sağda yarısı gölgede kalan plaka. Plakanın gölgesi yazıya bakar. */
+.story {
+  overflow-x: clip;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.story__inner {
+  display: grid;
+  gap: var(--space-lg);
+  padding-block: var(--space-2xl);
+}
+
+.story h1,
+.story__content {
+  position: relative;
+  z-index: var(--layer-content);
+}
+
+.story h1 {
+  font-size: var(--display-hero);
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.story__plate {
+  position: relative;
+  justify-self: center;
+  width: min(100%, 340px);
+}
+
+.story__plate img {
+  width: 100%;
+}
+
+/* Gölge: soldan ortaya kadar koyu. Üstündeki ince çizgi, karanlıkta kalan kenarı seçtirir. */
+.story__plate::before,
+.story__plate::after {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  border-radius: 50%;
+}
+
+.story__plate::before {
+  background: linear-gradient(100deg, rgb(0 0 0 / 0.9) 44%, transparent 56%);
+}
+
+.story__plate::after {
+  border: 2px solid var(--color-text-muted);
+  mask: linear-gradient(100deg, rgb(0 0 0 / 0.55) 30%, transparent 54%);
+}
+
+.story__content {
+  font-size: min(var(--body-lg), 5vw); /* 320px'te her cümle tek satır */
+}
+
+.story__content p + p {
+  margin-top: var(--space-xs);
+}
+
+.story__content .button {
+  margin-top: var(--space-lg);
+  font-size: var(--body-md);
+}
+
+.maker__inner {
+  display: grid;
+  gap: var(--space-xl);
+  padding-block: var(--section-y);
+}
+
+.maker__content {
+  display: grid;
+  gap: var(--space-lg);
+  max-width: 60ch;
+  font-size: var(--body-lg);
+}
+
+.maker h2 {
+  text-wrap: balance;
+}
+
+.maker .button {
+  font-size: var(--body-md);
+}
+
+.maker {
+  border-bottom: 1px solid var(--color-border);
+}
+
+@media (min-width: 768px) {
+  .story__inner {
+    grid-template-columns: 1fr auto;
+    column-gap: var(--space-2xl);
+    align-items: center;
+  }
+
+  .story h1 {
+    align-self: end;
+  }
+
+  .story__content {
+    grid-row: 2;
+    align-self: start;
+  }
+
+  .story__plate {
+    grid-area: 1 / 2 / span 2;
+    width: 44vw;
+  }
+}
+
+@media (min-width: 1024px) {
+  .story__inner {
+    min-height: min(calc(100svh - var(--header-height) - 2px), 900px); /* 2px: menünün ve bölümün alt çizgisi */
+    padding-block: var(--space-xl);
+  }
+
+  /* İki satır başlık, üç satır yazı ve düğme birlikte ekrana sığar. */
+  .story h1 {
+    font-size: clamp(4.75rem, min(11.67vw, (100svh - 334px) / 2.24), 10.5rem);
+  }
+
+  .story__plate {
+    width: min(46vw, 100svh - 138px, 760px);
+  }
+
+  .maker__inner {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-3xl);
+    align-items: center;
   }
 }

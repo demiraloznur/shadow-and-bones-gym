@@ -100,7 +100,10 @@
   .site-header .button {
     font-size: var(--label-sm);
   }
+}
 
+/* Beş bağlantı tablette marka ve düğmeyle yan yana sığmaz; orada da menü düğmesi kullanılır. */
+@media (max-width: 1023.98px) {
   .site-nav {
     display: none;
     position: absolute;
@@ -126,7 +129,7 @@
   }
 }
 
-@media (min-width: 768px) {
+@media (min-width: 1024px) {
   .menu-button {
     display: none;
   }

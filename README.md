@@ -30,6 +30,7 @@ Telefon boyunda:
 - **Program sayfaları:** Açılışta üç basamak plaka ve örnek antrenman birlikte durur, plakaya tıklayınca o programa geçilir. Düğme, deneme formunu o program seçili açar.
 - **Ders paneli:** Ana sayfada derse tıklayınca tarayıcının kendi `<dialog>` penceresi açılır. Escape ya da dışarı tıklamak kapatır, odak derse döner.
 - **Üyelik adımları:** Plan, bilgiler ve onay. Fiyat karşılığı, kazanç ve bitiş günü hesaplanır. Başlangıç için Bugün, Yarın ve Pazartesi hazırdır, başka gün takvimden seçilir. Tarayıcının geri düğmesi adımlar arasında çalışır.
+- **Hakkımızda:** İsmin hikâyesini yarısı ışıkta, yarısı gölgede duran bir plaka anlatır. Altında siteyi yapan kişi ve bağlantıları vardır.
 - **Kaldığın yere dönüş:** Başka sayfadan geri gelince ana sayfa aynı yerde, dumbbell aynı pozda açılır.
 - **Sayfa geçişleri:** Destekleyen tarayıcılarda yeni sayfa hazır olana kadar eskisi ekranda kalır, yazılar yerinden oynamaz.
 - **Bilgi toplamaz:** Formlar Türkçe hata mesajlarıyla doğrulanır, ama hiçbir şey gönderilmez ve saklanmaz. Ad ve telefon adrese yazılmaz.
@@ -87,10 +88,11 @@ Testler sayfayı bilmeyen hesap ve veri fonksiyonlarını dener: 3D yerleşim, p
 ├─ index.html            ana sayfa
 ├─ programlar/           üç program sayfası
 ├─ uyelik/               üyelik sayfası
-├─ templates/            sayfalara derlemede yazılan parçalar: üst menü, footer, program ve plan içerikleri
+├─ hakkimizda/           Hakkımızda sayfası
+├─ templates/            sayfalara derlemede yazılan parçalar: üst menü, footer, program, plan ve Hakkımızda içerikleri
 ├─ src/
 │  ├─ main.js            ana sayfanın modüllerini başlatır
-│  ├─ page.js            program sayfalarınınkini
+│  ├─ page.js            program sayfalarının ve Hakkımızda'nınkini
 │  ├─ membership.js      üyelik sayfasınınkini
 │  ├─ data/              programlar, ders programı ve planlar
 │  ├─ ui/                menü, ders programı ve paneli, üyelik adımları, form
@@ -136,4 +138,4 @@ blender --background --factory-startup --python blender/render_stills.py -- --en
 - Deneme formu ve üyelik örnektir: yazılanlar hiçbir yere gönderilmez ve kaydedilmez, ödeme alınmaz. Üyelik sayfası yenilenince ilk adıma dönülür.
 - Spor salonu, fiyatlar, ders programı ve adres kurgusaldır.
 - Bilgisayarda yalnızca Windows'ta, Chrome ile denendi; Edge'de sadece parçalı görünüme bakıldı. Telefon boyutları tarayıcıda taklit edildi, canlı sitenin önceki bir sürümü gerçek bir telefonda da denendi, son sürüm denenmedi. Safari, Firefox ve ekran okuyucu ayrıca denenmedi.
-- JavaScript kapalıysa ana sayfadaki ders programı görünmez, üyelik adımları ve form çalışmaz. Program sayfaları ve fiyatlar görünür.
+- JavaScript kapalıysa ana sayfadaki ders programı görünmez, üyelik adımları ve form çalışmaz, 1024 pikselden dar ekranda menü açılmaz. Program sayfaları, Hakkımızda ve fiyatlar görünür.

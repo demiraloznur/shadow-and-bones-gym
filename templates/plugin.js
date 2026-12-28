@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs';
+import { aboutHead, aboutMain } from './about.js';
 import { consentField, contactFields } from './fields.js';
 import { headerHtml } from './header.js';
 import { membershipHead, membershipMain, planCards } from './plans.js';
@@ -19,6 +20,8 @@ const PARTS = {
   'plan-cards': planCards,
   'membership-head': membershipHead,
   'membership-main': membershipMain,
+  'about-head': aboutHead,
+  'about-main': aboutMain,
   'contact-fields': contactFields,
   'consent-field': consentField,
 };

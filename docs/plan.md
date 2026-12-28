@@ -1,6 +1,6 @@
 # SHADOW AND BONES GYM: Uygulama Planı
 
-> Bu dosya, projenin yapılırken izlenen planıdır. İlk sürüm tek sayfaydı ve Görev 1-7 onu anlatır. Site sonradan beş sayfaya çıktı; güncel kararlar sondaki [Yayından sonra](#yayından-sonra-kullanıcı-geri-bildirimi) ve [Gezilebilir site](#gezilebilir-site) bölümlerindedir.
+> Bu dosya, projenin yapılırken izlenen planıdır. İlk sürüm tek sayfaydı ve Görev 1-7 onu anlatır. Site sonradan çok sayfalı oldu; güncel kararlar sondaki [Yayından sonra](#yayından-sonra-kullanıcı-geri-bildirimi) ve [Gezilebilir site](#gezilebilir-site) bölümlerindedir.
 
 **Hedef:** Gerçekçi bir dumbbell'ın scroll ile parçalanıp birleştiği, Türkçe, kurgusal spor salonu sitesi.
 
@@ -291,9 +291,11 @@ Canlı modelde parçalar birbirini karartmadığı için plakalar düz görünü
 
 Önceki kararlarla çelişirse bu bölüm geçerlidir.
 
-- Site artık beş sayfadır: ana sayfa, `programlar/temel/`, `programlar/kuvvet/`, `programlar/performans/` ve `uyelik/`. Canlı 3D yalnızca ana sayfadadır.
+- Site altı sayfadır: ana sayfa, `programlar/temel/`, `programlar/kuvvet/`, `programlar/performans/`, `uyelik/` ve `hakkimizda/`. Canlı 3D yalnızca ana sayfadadır.
 - Üst menü, footer ve sayfa içerikleri `templates/` klasöründedir. Küçük bir Vite eklentisi bunları derlemede HTML'e yazar: ortak parçalar tek yerde durur, sayfalar JavaScript olmadan da okunur.
 - Program sayfaları masaüstünde tek ekrana sığar, footer'ları yoktur.
+- Üst menüde beş bağlantı vardır. 1024 pikselden dar ekranda yan yana sığmadıkları için menü düğmesi kullanılır.
+- Hakkımızda'da ekip ya da antrenör bölümü yoktur, uydurma bilgi yazılmaz.
 - Menüden gidilen bölümler masaüstünde ekrana tam oturur.
 - Program satırları kendi sayfasına gider. Program sayfalarında üç program aynı sırada durur, bulunulan program bağlantı değildir.
 - Ana sayfada derse tıklamak dersi hemen seçmez, ders panelini açar. "Bu dersi dene" seçer ve forma götürür; seçili derste onun yerine "Seçimi kaldır" vardır.

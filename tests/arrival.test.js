@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
 import { htmlParts } from '../templates/plugin.js';
 
-const PAGES = ['index.html', 'uyelik/index.html', 'programlar/temel/index.html', 'programlar/kuvvet/index.html', 'programlar/performans/index.html'];
+const PAGES = ['index.html', 'hakkimizda/index.html', 'uyelik/index.html', 'programlar/temel/index.html', 'programlar/kuvvet/index.html', 'programlar/performans/index.html'];
 
 it.each(PAGES)('%s yazı tipleri hazır olmadan görünmez', (page) => {
   const source = readFileSync(new URL(`../${page}`, import.meta.url), 'utf8');
